@@ -1,0 +1,56 @@
+sympy 1.14.0
+
+[1] E(r) = Qp/(2*pi*epsilon*r)
+    DeltaV = int E dr = log((r_out/r_in)**(Qp/(2*pi*epsilon)))
+    planar limit (Q'=2 pi r_in sigma, r_in->oo): sigma*t/epsilon
+    E(r_in)/(V/t)  = x/log(x + 1)  series: 1 + x/2 - x**2/12 + O(x**3)
+    E(r_out)/(V/t) = x/((x + 1)*log(x + 1))  series: 1 - x/2 + 5*x**2/12 + O(x**3)
+    checked on x in {0.1,0.5,1,2}: E(r_in) > V/t > E(r_out)  (dimensionless, not product values)
+    unit of E (numeric factor 1/(2 pi) is from the formula): volt/(2*pi*meter)
+    unit of DeltaV: volt
+
+[2] d ln(alpha)/d ln(E) = B/E_p
+    solve exp(-b d/(1-d)) = exp(-L) for d: [L/(L + b)]
+    disturb 46.3 %: L = -ln(1-p) = 0.621757, factor (1-p) = 0.5370
+      b=5: delta=11.06% (first order L/b=12.44%); b=10: delta=5.854% (first order L/b=6.218%); b=20: delta=3.015% (first order L/b=3.109%); b=40: delta=1.531% (first order L/b=1.554%)
+    Z-int 37.3 %: L = -ln(1-p) = 0.466809, factor (1-p) = 0.6270
+      b=5: delta=8.539% (first order L/b=9.336%); b=10: delta=4.460% (first order L/b=4.668%); b=20: delta=2.281% (first order L/b=2.334%); b=40: delta=1.154% (first order L/b=1.167%)
+    NOTE: b values are an illustrative grid; b and the M_d-alpha proportionality are UNKNOWN for the paper.
+
+[3] p=0.463: L=0.62176, GUM u(L)=5.38e-04 (c=1.8622), MC mean=0.62176 sd=5.38e-04
+
+[3] p=0.373: L=0.46681, GUM u(L)=4.60e-04 (c=1.5949), MC mean=0.46681 sd=4.61e-04
+    rounding uncertainty is negligible; the unknown metric definition dominates (not quantifiable).
+
+[4] d ln(Ig)/d ln(Isub) at fixed lambda = phi_b/phi_i
+    => at one location and fixed lambda, a peak-field change moves injection and impact ionization
+       in the same direction; separating them needs different fields in place or time (e.g. phase-wise bias).
+
+[5] s/Lg=0.02: fraction remaining under gate numeric=0.97743242 closed=0.97743242, escaped=0.0225676
+    s/Lg=0.1: remaining=0.88716208, escaped=0.112838
+    s/Lg=0.3: remaining=0.66411173, escaped=0.335888
+    s/Lg=1.0: remaining=0.27090329, escaped=0.729097
+    small tau (=sqrt(Dt)/Lg) leading term of escaped fraction: 2*tau/sqrt(pi) (exp(-1/(4 tau^2)) and erfc terms are beyond all orders)
+    verified escaped/(2 tau/sqrt(pi)) -> 1 for tau in {1e-3,1e-2,5e-2}
+    reflecting (zero-flux) cut at the gate edges: escaped fraction = 0 for all t (no path).
+    => continuous CTL: escape grows ~ sqrt(Dt)/Lg (worse as Lg shrinks); cut removes the path,
+       but charge injected BEYOND the cut position at program time is not addressed by this model.
+
+[6] d ln M_d / dT = E_a/(T_K**2*k_B) + B(T_K)*Derivative(E(T_K), T_K)/E(T_K)**2 - Derivative(B(T_K), T_K)/E(T_K)
+    = Ea/(k T^2) [seed supply, >=0] - B'(T)/E [ionization, <0 if B'>0] + B E'(T)/E^2 [channel potential/field, sign UNKNOWN]
+    seed fixed (Ea=0), field fixed: T*dlnM/dT = -1 -> sign -
+    thermally activated seed dominates: T*dlnM/dT = 4 -> sign +
+    seed fixed, boosting weakens with T (E'<0): T*dlnM/dT = -3 -> sign -
+    seed activated, boosting weakens with T: T*dlnM/dT = 0 -> sign 0
+    => a negative T coefficient is guaranteed only if seed supply is T-independent and the peak field does not rise with T;
+       a positive or zero net coefficient does NOT by itself reject impact ionization.
+    => discrimination needs a seed estimate that is independent of impact ionization (see [7]),
+       a measured/corrected channel potential, and field-step and hold-time dependence.
+
+[7] M_d / I_product = c  ; d/dT = 0  ; d/dE = 0
+    M_d / S_calibrated: d ln/dT = -Derivative(B(T_K), T_K)/E  ; d ln/dE = B(T_K)/E**2
+    I_product / S_calibrated = A_0*w*exp(-B(T_K)/E) -> multiplication signature (only if both are measurable on the same path)
+    if seed depends on the field step (BTBT/GIDL seed), extrapolating S from E_0 biases ln(M_d/S) by log(S(E)/S(E_0))
+    => seed must be field-independent at the step (thermal generation) or measured on a separate structure; otherwise inconclusive.
+
+ALL ASSERTIONS PASSED (arithmetic only; not a review verdict)

@@ -1,0 +1,65 @@
+sympy 1.14.0
+[1] symbolic integral = sqrt(2)*sqrt(pi)*A*sigma
+[1] numeric = 5.7652e+18 cm^-3 (source: ~0.6e19) ; relative gap to 0.6e19 = -3.91 %
+[1b] fraction of the Gaussian below E_T = 0 eV: Phi(-4.2) = 1.33e-5
+[2a] n_STL change at fixed total trapped charge = -16.67 %
+[2b] n_STL change at fixed n_DTL            = -19.61 %
+[2c] n_STL/n_DTL ratio: 0.82 -> 0.2195 ; 0.85 -> 0.1765
+[3] R_Deep step 1: tau change vs 0.82 = 3.935 %, dVth change vs 0.82 = -25.93 %
+[3] R_Deep step 2: tau change vs 0.82 = 35.84 %, dVth change vs 0.82 = -33.33 %
+[3b] tau 0.82 in hours = 0.9932 ; 0.85 in hours = 1.349
+[3c] dVth*(STL fraction) check: dVth/(1-R) = [1.500, 1.250, 1.200] (V per unit STL fraction; constant would mean dVth_sat proportional to STL share)
+[4] kT(25 C) = 0.0256926 eV
+[4a] e_n(1.8 eV)/e_n(0.84 eV) = 5.92e-17
+[4b] e_n(mu+sigma=1.04)/e_n(mu-sigma=0.64) = 1.73e-7 ; mu+2sigma vs mu-2sigma = 3.00e-14
+[4c] emissivity change per +0.1 eV of E_T = 0.0204
+[4d] PF lowering at F = 1 MV/cm, eps_r = 15/2 (ASSUMPTION): 0.2771 eV ; scales as sqrt(F); exp(dphi/kT) = 4.83E+4
+[4d] PF lowering at F = 1 MV/cm, eps_r = 4 (ASSUMPTION): 0.3795 eV ; scales as sqrt(F); exp(dphi/kT) = 2.60E+6
+[4e] 1/tau(0.82) = 0.0002797 s^-1 ; implied nu0*exp(beta sqrt F/kT) if tau = 1/e_n at E_T = mu: 4.42e+10 s^-1 (INFERENCE ONLY: SEF tau is not 1/e_n of one level)
+[5] radii (nm): channel outer 28 , r_TOX 33 , r_CTL 39 , r_BOX 47 (r_TOX = TOX outer radius, consistent with Eq. 10 charge between r_TOX and r_CTL)
+[5a] Eq. 2 flux factor r_TOX/(r_TOX + t_CTL/2) = 11/12 = 0.9167
+[5b] radius ratios: r_TOX/r_ch = 1.179 , r_CTL/r_TOX = 1.182 , r_BOX/r_CTL = 1.205
+[5c] CTL volume per cell pi(r_CTL^2-r_TOX^2)L_WL = 29858. nm^3 = 2.986e-17 cm^3
+[5d] deep-trap sites per cell (3.5e19 cm^-3 * V) = 1045. ; shallow (0.6e19) = 179.1
+[6a] E_CTL(r) form: coefficient of r = rho/(2*eps_CTL) ; constant/r term present -> matches source Eq. 6 form F(r) = -C/r - q n_t r/(2 eps_CTL) with rho = -q n_t
+[6b] Gauss check in CTL: (1/r)d(rE)/dr - rho/eps_CTL = 0
+[6c] flux per length through TOX vs BOX differ by the trapped line charge pi rho (r_CTL^2-r_TOX^2): True
+[6d] per n_t = 1e19 cm^-3 (coefficient, ASSUMED eps), MV/cm: E_TOX at channel side = 1.861 , at TOX/CTL = 1.579 , E_BOX at CTL/BOX = -1.234 , at gate = -1.024
+[6e] zero-field radius inside CTL (nm): 36.24 (CTL spans 33 - 39 nm)
+[6e'] check E_CTL(r0) = 0
+[6e''] E inside CTL per 1e19 cm^-3 (MV/cm): at r_TOX+ = 0.8211 , at r_CTL- = -0.6415 ; |E| is linear in n_t (superposition, fixed electrodes at 0 V)
+[6c'] gate-to-channel potential with this D0 (must be 0) = -0.e-113 V
+[6f] fraction of image charge on channel side = 0.5199 ; on gate side = 0.4801
+[6g] planar sheet-at-centroid estimate of E_TOX per 1e19 cm^-3: 1.651 MV/cm ; coax/planar at channel side = 1.127 , at TOX/CTL = 0.9564
+[7a] Eq. 7 with C_NG in F, V_CTL in cm^3 -> centimeter**(-3)
+[7b] Eq. 14 with Table 4 units (C_CTL in F/cm^2, VOL in cm^3) -> dimension of dVth: elementary_charge*centimeter**2/farad (= V*cm^2, not V: Table 4 unit of C_CTL (F/cm^2) inconsistent with Eq. 14 unless C_CTL is in F)
+[7c] Eq. 13 exponent 4 sqrt(2m) E_T^1.5/(3 q hbar F): unit-free after SI reduction -> True (dimensionless, as required for an exponent)
+[7d] Eq. 4 PF term sqrt(q^3 F/(pi eps)) in joule -> True
+[8] dVth = 27/100 V: C_NG = 2.558E-17 F, N_e = 43.11, u_c = 1.36 (k=1, GUM, model-form error NOT included), Poisson sqrt(N)/N = 0.152
+[8] dVth = 9/50 V: C_NG = 2.558E-17 F, N_e = 28.74, u_c = 0.968 (k=1, GUM, model-form error NOT included), Poisson sqrt(N)/N = 0.187
+[8b] MC (2e5, seed 20261120): mean 43.108, sd 1.358, 95% equal-tail [40.72, 45.55]
+[8c] difference 0.27 V -> 0.18 V in electrons: 14.37
+[8d] implied mean Delta n_t for 0.27 V (Eq. 7 with this C_NG) = 1.444e+18 cm^-3 ; vs N_T total 4.1e19: 3.52 %
+[9] one ISPP step = tPGM + tVerify = 20 us ; a k-step program lasts 20k us; 1 ms interval = 50 steps of another cell
+[9b] steps per 1 V of Vpgm: 1st program 1.67 , 2nd program 5
+[10] source Eq. 6 (as rendered) vs own Poisson solution with inner electrode at r_f and eps_TOX on r_f..r_TOX: max relative difference over 20 random parameter sets = 4.63e-14
+[11] A: inner electrode at channel/TOX surface r=28 nm (channel excluded)
+     per 1e19 cm^-3 (MV/cm): E(28 nm)=1.8610, E(33- TOX side)=1.5790, E_CTL(33+)=0.82109, E_CTL(39-)=-0.64149, E_BOX(39+)=-1.2336, E(47)=-1.0237; zero-field radius 36.244 nm; inner-electrode image share 0.5199
+[11] B: inner electrode at r_f=20 nm, eps_TOX on 20-33 nm (source Eq. 6 boundary)
+     per 1e19 cm^-3 (MV/cm): E(28 nm)=1.0522, E(33- TOX side)=0.89279, E_CTL(33+)=0.46425, E_CTL(39-)=-0.94343, E_BOX(39+)=-1.8143, E(47)=-1.5055; zero-field radius 34.871 nm; inner-electrode image share 0.2940
+[11] C: inner electrode at r_f=20 nm, depleted channel eps_Si=11.7 on 20-28 nm (sensitivity only)
+     per 1e19 cm^-3 (MV/cm): E(28 nm)=0.49381, E(33- TOX side)=1.2570, E_CTL(33+)=0.65362, E_CTL(39-)=-0.78319, E_BOX(39+)=-1.5061, E(47)=-1.2498; zero-field radius 35.606 nm; inner-electrode image share 0.4139
+[11b] planar sheet-at-centroid E in the 13 nm inner oxide-equivalent layer (case B geometry) per 1e19 cm^-3: 1.103 MV/cm
+[12] Eq. 8 as printed at t=0 with n_init = n0: 0 (should be n0); t->oo: n0 (should be 0)
+[12b] candidate corrected forms agree with Eq. 5 solution: True ; d/dt alt2 + e_n alt2 = 0
+[13a] Fig.9 approx: STL interval loss -32.5 %; STL recovery in 2nd program 6.29e+17 cm^-3 vs DTL gain 2.00e+18 cm^-3
+[13b] Fig.9 approx R_Deep: reprogram 0.866 ; one-shot 0.828 ; hypothetical 'STL refilled to pre-interval level' with same DTL 0.839
+[13c] one-shot R_Deep for STL 4.4e18..4.8e18 (+/-0.2e18 around the reading): [0.834, 0.828, 0.822] (Fig.10 short-interval plateau reads ~0.822; difference within reading uncertainty is not established)
+[13f] with bbox-centre STL readings (4.663 / 3.143 / 3.787e18): R_Deep reprogram 0.863 ; refilled 0.837 ; interval loss -32.6 %
+[14] Fig.7 measurement/model by decade position: [(-3.01, 1.095703125), (-2.7, 1.09423828125), (-2.01, 1.248779296875), (-1.69, 1.264892578125), (-1.31, 1.247802734375), (-1.0, 1.210693359375), (-0.7, 1.25341796875), (-0.3, 1.20849609375), (-0.01, 1.1611328125), (0.31, 1.14892578125), (0.69, 1.122314453125), (1.0, 1.10400390625)]
+[14b] max ratio 1.264892578125 at 10^ -1.69 s ; first-marker time: frame left edge col 533.5 -> 1.95e-5 s; first squares sit at about 10^-4.6..-4.4 s (fragments near the axis, approximate)
+[13d] Fig.12 approx gain n=2->4: 0.0100 =  18.9 % of the Fig.10 span (0.822 -> 0.875)
+[13e] 2-cell interval estimate if interval = ~21 steps x 20 us: 0.420 ms (INFERENCE; the source states only that one cell's PGM time becomes the other's interval)
+[11c] case C: E_TOX(28+) = 1.4814 MV/cm per 1e19 cm^-3
+[11d] case B coax/planar: at 28 nm 0.9536 , at 33 nm 0.8091
+[11e] case B: E(20 nm) = 1.4731 MV/cm per 1e19 cm^-3 ; coax/planar = 1.335 ; E(28)/E(20) = 20/28 = 0.7143 (1/r in a charge-free layer)

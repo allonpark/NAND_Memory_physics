@@ -1,0 +1,36 @@
+sympy 1.14.0
+[0] units
+    Q'/(eps r)  -> volt/meter
+    Q'/eps      -> volt
+    rho*tan(theta) -> metre (tan dimensionless): skew has unit of length
+
+[1] orthonormal frame check: 1 1 0 0
+    z(s,phi) = -rho*sin(theta)*cos(phi) + s*cos(theta)
+    axial coordinate of the edge of a horizontal plane z=h: s = (h + rho*sin(theta)*cos(phi))/cos(theta)
+    peak-to-peak axial skew of one gate edge around the circumference: 2*rho*tan(theta)
+    gate-covered axial length at fixed phi (slab thickness L): L/cos(theta)
+    horizontal-cut semi-axes: rho/cos(theta) , rho
+    critical angle for skew = L_c: [atan(L_c/(2*rho_p))]
+    d(theta_c)/d(rho) = -2*L_c/(L_c**2 + 4*rho_p**2)  (negative: larger radius -> smaller tolerable tilt)
+    u(skew) (independent inputs, linear) = 2*sqrt(rho_p**2*u_theta**2/cos(theta_p)**4 + u_rho**2*tan(theta_p)**2)
+
+[2] check sum of layer drops equals V: 0
+    lim_{r0->oo} E0/E_planar = 1
+    E0/E_planar = 1 + c1/r0 + O(1/r0^2), c1 = (eps_B*eps_N*t_T**2 + eps_B*eps_T*t_N**2 + 2*eps_B*eps_T*t_N*t_T + eps_N*eps_T*t_B**2 + 2*eps_N*eps_T*t_B*t_N + 2*eps_N*eps_T*t_B*t_T)/(2*(eps_B*eps_N*t_T + eps_B*eps_T*t_N + eps_N*eps_T*t_B))
+    d ln(E0/E_pl) / d ln r0 to first order: -epsilon*(eps_B*eps_N*t_T**2 + eps_B*eps_T*t_N**2 + 2*eps_B*eps_T*t_N*t_T + eps_N*eps_T*t_B**2 + 2*eps_N*eps_T*t_B*t_N + 2*eps_N*eps_T*t_B*t_T)/(2*(eps_B*eps_N*t_T + eps_B*eps_T*t_N + eps_N*eps_T*t_B))  (= -c1/r0, c1>0: magnitude falls as 1/r0)
+    r0*dlnE0/dr0 over grid: max = -0.0104827  min = -0.624941  (all < 0 => E0 falls with r0)
+    |r0*dln(E0/E_pl)/dr0| at r0 = 1,2,5,20,100 (t=1, eps 1:2:2): [0.3989, 0.2939, 0.1696, 0.05568, 0.01220] (monotone decreasing)
+    C' = 2 pi / S ; lim_{r0->oo} dC'/dr0 = 2*pi*eps_B*eps_N*eps_T/(eps_B*eps_N*t1 + eps_B*eps_T*t2 + eps_N*eps_T*t3)
+    lim_{r0->oo} C'/(2 pi r0) = 1/(t_T/eps_T + t_N/eps_N + t_B/eps_B)  (planar sheet capacitance per area)
+
+[3] taper: radius change across one gate dr = L_g tan(alpha)
+    first-order spread of E0/E_pl across one cell = |d g/d r0| * dr = L_g*(eps_B*eps_N*t_T**2 + eps_B*eps_T*t_N**2 + 2*eps_B*eps_T*t_N*t_T + eps_N*eps_T*t_B**2 + 2*eps_N*eps_T*t_B*t_N + 2*eps_N*eps_T*t_B*t_T)*tan(alpha)/(2*r0**2*(eps_B*eps_N*t_T + eps_B*eps_T*t_N + eps_N*eps_T*t_B))  -> scales as r0^-2
+    lim_{r0->oo} d ln C'/d ln r0 = 1  => relative C' change across the cell ~ dr/r0 = L_g tan(alpha)/r0 (falls with r0)
+    absolute C' change across the cell (planar limit) = (lim dC'/dr0) * dr = 2*pi*C_sheet*L_g*tan(alpha): independent of r0
+    note: in [2] the symbol 'epsilon' denotes 1/r0, not a permittivity
+
+[4] radius scaling (leading order, fixed thicknesses, fixed angle):
+    tilt skew  2 rho tan(theta)                     ~ rho^+1  (grows with radius)
+    taper: within-cell spread of E0/E_pl          ~ rho^-2
+    taper: within-cell relative C' change          ~ rho^-1
+    taper: within-cell absolute C' change          ~ rho^0

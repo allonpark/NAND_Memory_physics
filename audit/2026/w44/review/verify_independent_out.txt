@@ -1,0 +1,94 @@
+
+===== A. coaxial base relation
+dV = log(((r_i + t)/r_i)**(Qp/(2*pi*eps)))
+E(r_in)/(V/t): 1 + x/2 - x**2/12 + O(x**3)
+E(r_out)/(V/t): 1 - x/2 + 5*x**2/12 + O(x**3)
+planar limit dV(Qp=2 pi r_i sigma): sigma*t/eps
+
+===== B. item 1
+p=0.463 L=0.6218 alpha ratio=0.537 u(L)=5.38e-04
+   b=5: delta=11.06%  back-substitution 1-exp(-b d/(1-d))=0.4630
+   b=10: delta=5.854%  back-substitution 1-exp(-b d/(1-d))=0.4630
+   b=20: delta=3.015%  back-substitution 1-exp(-b d/(1-d))=0.4630
+   b=40: delta=1.531%  back-substitution 1-exp(-b d/(1-d))=0.4630
+p=0.373 L=0.4668 alpha ratio=0.627 u(L)=4.60e-04
+   b=5: delta=8.539%  back-substitution 1-exp(-b d/(1-d))=0.3730
+   b=10: delta=4.46%  back-substitution 1-exp(-b d/(1-d))=0.3730
+   b=20: delta=2.281%  back-substitution 1-exp(-b d/(1-d))=0.3730
+   b=40: delta=1.154%  back-substitution 1-exp(-b d/(1-d))=0.3730
+escaped fraction tau=0.02: closed=0.02256758 numeric=0.02256758 2tau/sqrt(pi)=0.02256758
+escaped fraction tau=0.1: closed=0.11283792 numeric=0.11283792 2tau/sqrt(pi)=0.11283792
+escaped fraction tau=0.5: closed=0.51393504 numeric=0.51393504 2tau/sqrt(pi)=0.56418958
+
+===== C. item 2 : radial polarization, V_FB, short circuit
+rho_b = -P0/r
+total bound charge per length = 0
+V_FB(const|P|) = -P0*r1/eF + P0*r2/eF + Qt1*log(r1)/(2*pi*eF) - Qt1*log(r2)/(2*pi*eF) + Qt1*log(r2)/(2*pi*eB) - Qt1*log(r3)/(2*pi*eB) + Qt2*log(r2)/(2*pi*eB) - Qt2*log(r3)/(2*pi*eB)
+residual MW fraction (full comp. at r1, no GBL) = (y - log(y + 1))/y series y/2 - y**2/3 + O(y**3)
+lev r1 series - report = 0  ; lev r2 series = -b*x/2 + 1
+(lev2-lev1)/x = (2*b*e1 - b + 1)/(2*(b*e1 + 1))
+
+-- short circuit (V_G=0), full compensation at r1, no GBL --
+exact no-IL: E eF/P0 = t_F/(r ln(1+y)) - 1 ; series at r=r1(1+u y):
+   y*(1/2 - u) + O(y**2)
+ y=0.2 w=0.0: E eF/P0 at r1=+0.0970 at r2=-0.0859 | report -(r-r1)/r1: r1=+0.0000 r2=-0.2000 | V_G residual=-2.5e-18
+ y=0.2 w=0.05: E eF/P0 at r1=+0.0346 at r2=-0.1378 | report -(r-r1)/r1: r1=+0.0000 r2=-0.2000 | V_G residual=-5.4e-19
+ y=0.2 w=0.2: E eF/P0 at r1=+0.0110 at r2=-0.1575 | report -(r-r1)/r1: r1=+0.0000 r2=-0.2000 | V_G residual=-3.9e-18
+ y=0.2 w=0.6: E eF/P0 at r1=+0.0029 at r2=-0.1642 | report -(r-r1)/r1: r1=+0.0000 r2=-0.2000 | V_G residual=-2.8e-18
+ y=0.02 w=0.2: E eF/P0 at r1=+0.0001 at r2=-0.0195 | report -(r-r1)/r1: r1=+0.0000 r2=-0.0200 | V_G residual=6.5e-19
+ t_IL/t_F=0.0 y=0.2: E eF/P0(r1)=+0.09696  first-order (y/2)*f=+0.10000  (f=1.000)
+ t_IL/t_F=0.25 y=0.2: E eF/P0(r1)=+0.03459  first-order (y/2)*f=+0.03842  (f=0.384)
+ t_IL/t_F=1.0 y=0.2: E eF/P0(r1)=+0.01096  first-order (y/2)*f=+0.01349  (f=0.135)
+ t_IL/t_F=0.0 y=0.02: E eF/P0(r1)=+0.00997  first-order (y/2)*f=+0.01000  (f=1.000)
+ t_IL/t_F=0.25 y=0.02: E eF/P0(r1)=+0.00380  first-order (y/2)*f=+0.00384  (f=0.384)
+ t_IL/t_F=1.0 y=0.02: E eF/P0(r1)=+0.00132  first-order (y/2)*f=+0.00135  (f=0.135)
+report expression equals Q_ch=0 (flat band, D=P0 r1/r) field: at r2,y=0.2: -0.1667 -> V_G = 0.01768 * P0 r1/eF (nonzero)
+
+-- switching boundary-field ratio, random grid --
+min channel ratio 1.0156361243696868  max gate ratio 0.9881449080968373
+
+===== D. item 3
+g0 = 1 
+c1 = (eB*eN*tT**2/2 + eB*eT*tN**2/2 + eN*eT*tB**2/2 + eT*(eB*tN*tT + eN*tB*tN + eN*tB*tT))/(eB*eN*tT + eB*eT*tN + eN*eT*tB)
+min c1 on grid 0.20757329965532811  ; |dln g/dln r0| non-monotone cases 0
+s(phi) = (h + rho*sin(theta)*cos(phi))/cos(theta)  skew = 2*rho*tan(theta)
+d thc/d rho = -2*Lc/(Lc**2 + 4*rho**2)
+skew partials: 2*tan(theta) , 2*rho/cos(theta)**2
+R=10: dlnC/dlnr0=0.8813
+R=100: dlnC/dlnr0=0.9854
+R=1000: dlnC/dlnr0=0.9985
+
+===== E. item 4
+T 1e-10 t_delay 1.0000000000000001e-11
+ BW 1000000000.0 N*= 10.0 1/(BW td)= 100.0
+ BW 100000000.0 N*= 100.0 1/(BW td)= 1000.0
+fixed-constant Eq12 plateau ratio 1.4999999999999998
+continuity constants {10: 20.0, 100: 2000.0}  ratio 150.0
+figure reading Fig.9 absolute (approx): 0.1GHz/1GHz = [36.7, 31.4, 50.0]
+figure reading Fig.9 period plateau ratio = 1.22
+F5 fractions 0.25 0.7499999999999999 0.07525749891599529
+D10 0.1 0.953
+D10 0.5 0.811
+D10 1 0.693
+D11 independent: dV_FB = -Qs*log(r_g)/(2*pi*eps) + Qs*log(r_t)/(2*pi*eps)  ; for electrons Qs=-1: log(r_g)/(2*pi*eps) - log(r_t)/(2*pi*eps) (positive)
+
+===== F. item 5
+Eq1 integral 5.7652450316513e+18
+R 0.82->0.85 fixed total -0.16666666666666666 fixed nDTL -0.19607843137254896
+Table3 tau 0.35836549756670566 0.03935224030877649 dVth -0.33333333333333337 -0.2592592592592593 [1.5, 1.25, 1.2]
+Fig.9 approx read: R one-shot 0.828  reprogram final 0.866  if STL refilled to 1st-program 0.45: 0.842
+inner electrode r=28 nm: E(TOX r=28)=1.861 E(TOX r=33)=1.579 MV/cm; CTL edges 0.821/-0.641; zero at 36.24 nm
+   channel-side induced fraction 0.52
+inner electrode r=20 nm: E(TOX r=28)=1.052 E(TOX r=33)=0.893 MV/cm; CTL edges 0.464/-0.943; zero at 34.87 nm
+   channel-side induced fraction 0.294
+planar TOX 1.6509775281370302 ratios 1.1272023550856474 0.95641411946661
+source Eq6 C = -14.669095681128358  own C(inner r_f=20nm) = -14.66909568112836  rel diff -1.2109518391685965e-16
+own C(inner 28nm) = -15.846658321998694  rel diff vs r_f=20: 0.08027506715258916
+  F at r=33: source-C +0.464  28nm +0.821 MV/cm
+  F at r=36: source-C -0.268  28nm +0.059 MV/cm
+  F at r=39: source-C -0.943  28nm -0.641 MV/cm
+Eq8 printed at t=0: 0.0 (physical: 6.0 )
+PF lowering er=7.5: 0.277 eV factor 4.83e+04
+PF lowering er=4.0: 0.379 eV factor 2.60e+06
+C_NG 2.5582143752584047e-17 electrons 43.11121924149652 28.740812827664346 dn 1.4438896559348913e+18 deep 1045.0193802901088 shallow 179.14617947830433 flux 0.9166666666666666
+e(1.8)/e(0.84) 5.924355261767108e-17 STL +-sigma 1.7322096579993283e-07 per 0.1eV 0.020400936963105513

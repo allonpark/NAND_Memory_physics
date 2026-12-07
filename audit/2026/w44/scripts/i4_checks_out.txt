@@ -1,0 +1,44 @@
+sympy 1.14.0
+[1] SR-CHECK T = 100*picosecond ; tdelay = T/(2s) = 10*picosecond (source text: 'approximately 0.1 ns' period, '10 ps' propagation delay)
+[2] SR-CHECK BW = 1 GHz: 1/BW = nanosecond ; cycles to reach 1/BW = 10 (source: ~10 cycles for 1 GHz, ~100 cycles for 0.1 GHz)
+[2] SR-CHECK BW = 1/10 GHz: 1/BW = 10*nanosecond ; cycles to reach 1/BW = 100 (source: ~10 cycles for 1 GHz, ~100 cycles for 0.1 GHz)
+[2] SR-CHECK BW = f_ref/10 with f_ref = 10 GHz -> 1000000000*hertz
+[3] SR-CHECK tau range decades = 4
+[3] EI tau_lo / tdelay = 10 ; tau_lo / T = 1 -> the simulated tau range starts one decade ABOVE the inverter delay and at one oscillation period
+[3] EI largest window in Figs. 5, 9-11 (N = 1e4 cycles) -> N*T = microsecond = tau_hi of the BASELINE log-uniform distribution (Fig. 5 setup). Fig. 8 tau axis (rendered p.11) ends at 1e-7 s, so Fig. 8 does not reach tau_hi
+[3] EI if tau_hi were 1 s (as in the manifest), N*T = 1 s would need 10000000000 cycles per run (not plausible for transient SPICE) -> supports reading '1 us'
+[4a] SR-CHECK Eq.5 with tmin=td, tmax=N*T, normalised by T^2 (k->1, prefactor dropped): log((2*N*s)**(k**2)) -> matches log(2Ns)
+[4b] SR-CHECK Eq.9 at N=2 minus Eq.11 = 0 (cycle-to-cycle = period jitter at N=2, as the source states)
+[4c] SR-CHECK Eqs.(12)(13) argument 1/(BW*tdelay) is dimensionless; value at 1 GHz: 100 (stacked fraction on the rendered p.14; dimensionally consistent)
+[4c] EI 1/(BW*tdelay) at BW=1 GHz = 100
+[4c] EI 1/(BW*tdelay) at BW=1/10 GHz = 1000
+[4d] EI Eq.12/13 plateau ratio (0.1 GHz vs 1 GHz) with ONE shared constant = ln(1000)/ln(100) = log(1000)/log(100) = 1.500
+[4e] EI constant ratio needed for continuity at N=N*: absolute N_star**alpha/s ; period 1/s
+[4e] EI N*=10: absolute ratio = 20 ; period ratio = 1/5
+[4e] EI N*=100: absolute ratio = 2000 ; period ratio = 1/5
+[4f] EI if the absolute plateau equals Eq.7 evaluated at N* (continuity), 0.1 GHz/1 GHz plateau ratio = 150 = 150.00 (alpha = 2) vs 1.50 from Eq.12 alone
+[4f] EI same for period jitter (Eq.9 at N*): 1.500 = Eq.13 ratio -> period FORMULAS agree with each other
+[4g] FIG-READ absolute plateau ratio 0.1 GHz / 1 GHz ~ 29.5 to 55.6 -> neither 1.5 (fixed-constant Eq.12) nor 150 (continuity with Eq.7)
+[4g] FIG-READ period plateau ratio ~ 1.220 -> not the 1.5 of Eq.13 with one shared constant
+[4g] FIG-READ Fig.5 PLL (baseline, text says BW = 1 GHz): absolute flattens only near N ~ 100-200 at ~6-7e-3, like the 0.1 GHz curve of Fig.9; period plateau ~1.37e-5 near N ~ 25-50, like the 1 GHz curve.
+[4g] FIG-READ Fig.5 c2c: rises up to N ~ 100 (VCO ~3.5e-6 -> 4.9e-6, PLL ~5.3e-6 -> 7.6e-6), then flat; text says c2c is independent of N
+[4g] FIG-READ Fig.11 (PLL fits): 1/BW marker at N ~ 1e2 and plateaus ~6.5e-3 (abs), ~1.66e-5 (period), matching the 0.1 GHz curves of Fig.9, not 1 GHz. Cause of the Fig.5/9/11 mismatch: UNKNOWN
+[5] EI rule-consistent tmin for the log-uniform setup = 100*picosecond (tau_lo > tdelay) whereas Eqs. 7/9/11 use tmin = tdelay = 10*picosecond
+[5] EI period: tmax/tmin with tmin=tau_lo is N*T/tau_lo = N -> log(N) (cf. Sec 4.2.2 'proportional to log N'); with tmin=tdelay it is 2sN = 10N
+[5] EI cycle-to-cycle: tmax/tmin = 4 s tdelay/tau_lo = 2  vs 4s = 20
+[6] EI normalisation of log-uniform pdf = 1
+[6] EI fraction of traps with tau in [x1, x2] (a<=x1<x2<=b) = log(x1/x2)/log(a/b) -> proportional to log(x2/x1): one route to the log in Eq.5 (source cites a reference for Eq.5; not derived in text)
+[6] EI with a=100 ps, b=1 us: window [tau_lo, 1/BW=1 ns] holds 0.250 of traps; [1 ns, 1 us] holds 0.750 ; [tau_lo, 2T] (cycle-to-cycle) holds 0.0753
+[7] EI harmonic mean / corner time constant = 2 (source defines tau as the harmonic mean; the usual Lorentzian corner is half of it)
+[8a] coaxial: integral of E_i(r) from r_in to r_out = log((r_out/r_in)**(Q'/(2*pi*epsilon))) (= Q'/(2 pi eps) ln(r_out/r_in))
+[8b] coaxial / planar (same Q' per unit length, planar sheet density Q'/(2 pi r_in)) = log(((r_in + t)/r_in)**(r_in/t))
+[8b] limit r_in -> oo: 1
+[8b] t/r_in = 1/10: factor = 0.9531
+[8b] t/r_in = 1/2: factor = 0.8109
+[8b] t/r_in = 1: factor = 0.6931
+[8c] flat-band gate shift for a signed charge sheet Q' at r_t, gate at r_g > r_t (one dielectric): log((r_t/r_g)**(Q_s/(2*pi*epsilon)))
+[8c] electrons (Q' = -|Q'|): log((r_t/r_g)**(-Q'/(2*pi*epsilon))) > 0 (V_FB rises)
+[8c] d|dVfb|/d r_t = -Q'/(2*pi*epsilon*r_t) < 0: same |Q'| nearer the channel (smaller r_t) gives a larger |shift|
+[8c] planar limit check: r_g = r_t + x, r_t -> oo, per-area sigma = Q'/(2 pi r_t): -x/epsilon * sigma  (= -sigma*x/eps; sigma = Q'/(2 pi r_t) sheet density, x = r_g - r_t sheet-to-gate distance)
+[8c] conditions: no other volume charge between r_t and r_g; uniform sheet, not a single point trap
+done

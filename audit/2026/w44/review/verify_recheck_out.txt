@@ -1,0 +1,14 @@
+A TOX28/33 1.8610 1.5790 CTL33/39 0.8211 -0.6415 BOX39/47 -1.2336 -1.0237 zero 36.24 image 52.0%
+B TOX28/33 1.0522 0.8928 CTL33/39 0.4643 -0.9434 BOX39/47 -1.8143 -1.5055 zero 34.87 image 29.4%
+C TOX28/33 1.4814 1.2570 CTL33/39 0.6536 -0.7832 BOX39/47 -1.5061 -1.2498 zero 35.61 image 41.4%
+planar B 1.103389624940669 ratios at r=20(inner edge) & 33:
+  r=20 E=1.473 ratio=1.335
+  r=28 E=1.052 ratio=0.954
+  r=33 E=0.893 ratio=0.809
+Eq6 C max rel diff 2.220446049250313e-16
+Fig9 STL 4.53e+18 3.04e+18 3.7e+18 one-shot 4.6e+18 DTL final 2.39e+19 one 2.216e+19
+R re 0.866 one 0.828 refilled 0.841 drop -0.330
+dlnM/dT - claim = 0
+t_I/t_F 0.0 mean E eF/P0 0.000000  claim -(y/2)(1-f) -0.000000
+t_I/t_F 0.25 mean E eF/P0 -0.003066  claim -(y/2)(1-f) -0.003079
+t_I/t_F 1.0 mean E eF/P0 -0.004302  claim -(y/2)(1-f) -0.004325
