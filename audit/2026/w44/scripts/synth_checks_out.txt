@@ -1,0 +1,21 @@
+sympy 1.14.0
+[1] window 2026-10-26 .. 2026-11-01 -> {1: 'new_this_week', 2: 'new_this_week', 3: 'new_this_week', 4: 'new_this_week', 5: 'archive_gap'}
+[1] full_text 2 / 5 (goal >= 3 not met)
+[1] write dates: search/verify 2026-11-20 is 19 days after window end; synthesis written 2026-12-03 is 32 days after
+[2] E(r_in)/(V/t) = x/log(x + 1) ; E(r_out)/(V/t) = x/((x + 1)*log(x + 1))
+[2] x - ln(1+x) > 0 and ln(1+x) - x/(1+x) > 0 for x > 0  =>  E(r_in) > V/t > E(r_out)
+[2] planar limit x->0: 1 1
+[2] units E: volt/meter ; dV: volt
+[3] STL change, fixed total: -16.67 % ; fixed n_DTL: -19.61 %
+[3] tau 0.82->0.85: 35.84 % ; dVth: -33.33 %
+[3] tau range in hours: 0.993 to 1.35
+[4] p = 463/1000 L = 0.6218
+[4] p = 373/1000 L = 0.4668
+[5] T = 100.000000000000 ps ; t_delay = 10.0000000000000 ps ; 1/BW (1 GHz) = 10 T ; 1/BW (0.1 GHz) = 100 T
+[6] dE_c/d ln t = T*k_B ; dE_c/dT = k_B*log(nu_0*t) (both > 0 when nu0*t > 1): longer or hotter interval empties deeper traps
+[6] units: k_B*T -> 8.617e-5*electronvolt per K (energy)
+[7] abs plateau ratio 0.1 GHz / 1 GHz from readings: 29.5 to 55.6 ; period ratio: 1.22 ; Eq.12 fixed-constant prediction: 1.50
+[8] R_Deep reprogram (STL 3.716e18, DTL 2.393e19): 0.866 ; one-shot (4.624e18, 2.221e19): 0.828 ; if STL refilled to 4.576e18: 0.839 ; STL interval change: -32.5 %
+[9] last update 2026-12-08 is 37 days after window end
+[10] E(28)/E(20) = 20/28 = 0.7143 ; E(28) = 1.052 MV/cm ; E(20)/planar = 1.336 ; E(28)/planar = 0.9540
+done

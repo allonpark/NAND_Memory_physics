@@ -1,0 +1,197 @@
+# W44 (ISO 2026-W44, Mon 2026-10-26 .. Sun 2026-11-01, Asia/Seoul) source manifest DRAFT (re-verified)
+# Verification/discovery date: 2026-11-20 (retrospective). An older hint list from 2026-10-26 was re-checked from scratch;
+# old files are preserved in superseded_2026-10-26/ and are NOT used as evidence.
+# READ-ONLY w.r.t. the repo (git fetch only). No commit/push/PR.
+# Evidence tags: SOURCE_REPORTED / AUTHOR_INTERPRETATION / ENGINEERING_INFERENCE / UNKNOWN / EXTRAPOLATION_ONLY
+# "not read" = figures (images) were not read; no number is taken from a figure.
+manifest:
+  week: 2026-W44
+  window: "2026-10-26..2026-11-01 (Asia/Seoul)"
+  discovery_date: 2026-11-20
+  summary:
+    count: 5
+    new_this_week: 4
+    archive_gap: 1          # S5
+    full_text: 2            # S4, S5
+    abstract_only: 3        # S1, S2, S3
+    vnand_direct: [S1, S3, S5]  # cylindrical/vertical NAND; S2 = FeFET-based NAND flash gate-stack (3D NAND adjacent); S4/S5 = CMOS-level, indirect
+  honesty_notes:
+    - "Goal of >=3 full_text NOT met (2/5 after the 2026-11-20 S5 swap). Reason: every in-window item that is directly about 3D NAND / CTL / HV reliability sits behind a paywall (IOP, Springer closed) or a bot block (MDPI 403 Access Denied, AIP 403, ScienceDirect not attempted). No bypass was attempted; only plain HTTP GET of public landing pages/OA PDFs."
+    - "Online dates = Crossref published-online cross-checked against the publisher landing page text for S1-S4 (all agree). Former S5 (demoted, not in this report): MDPI page returns 403, so the date rests on Crossref published-online (2026-10-31) + OpenAlex (2026-10-31); publisher page NOT viewed (confidence medium-high)."
+    - "OpenAlex publication_date is NOT trusted for this window: it gave 2026-10-08 for S1 (= acceptance/Crossref-created date; publisher says 2026-10-26) and 2026-10-29 for 10.1088/1361-6463/aebb47 whose publisher epub is 2026-11-09. Crossref 'created'/'deposited' were never used as publication dates."
+    - "Two papers (10.1016/j.surfin.2026.111273, 10.1016/j.mee.2026.112549) were listed by OpenAlex as 2026-11-01 but Crossref has no published-online and created 2026-11-12 / 2026-11-17: online date unverifiable -> excluded (see rejected.md)."
+    - "No Elsevier/ScienceDirect item was selected; sciencedirect_lookup.py was not needed (no API key anyway)."
+    - "No selected DOI/title appears in used_sources.md or in any origin/* branch (git grep on DOI suffix and title phrases, 2026-11-20 after git fetch --all)."
+    - "Items directly about charge-trap / 3D NAND exist in the window: S1 (V-NAND HCI), S2 (FeFET NAND charge trapping), S3 (3D NAND etch-angle electrical model) -> requirement of >=2 met, but all three are abstract_only."
+
+sources:
+  - id: S1
+    title: "Reliable HCI-based programming in V-NAND flash memory: co-optimization of SWL waveform and trap-cut architecture"
+    authors: ["Byeongjun Joo", "Choasub Kim", "Donggi Lee", "Soojin Kim", "Sungyung Hwang", "Seungjae Baik", "Hyoungsub Kim", "Jongwook Jeon"]
+    venue: "Semiconductor Science and Technology 41(10), article 105017 (IOP Publishing)"
+    doi: "10.1088/1361-6641/aeb1e8"
+    url: "https://doi.org/10.1088/1361-6641/aeb1e8"
+    publication_date: "2026-10-26 (publisher page: 'Published 26 October 2026'). Crossref published-print = 2026-10-01 (issue date, earlier than epub; UNKNOWN why, not used)"
+    online_date: "2026-10-26 (Crossref published-online and assertion date_epub both 2026-10-26; IOP landing page 'Published 26 October 2026')"
+    online_date_note: "Conflict: OpenAlex 2026-10-08 and Crossref 'created' 2026-10-08 equal the acceptance date (page: Accepted 8 October 2026). Trusted: publisher page + Crossref published-online. Page also lists Received 27 June 2026, Revised 13 September 2026."
+    search_date: 2026-11-20   # first seen as a candidate in the 2026-10-26 hint list
+    selection_class: new_this_week
+    source_access: abstract_only
+    access_basis: "IOP landing page fetched with plain HTTP GET 2026-11-20 (no captcha shown this time): shows abstract + 'Access this article ... not registered by an institution'. Crossref abstract identical. Body, figures, tables, equations not available -> not read."
+    read_ranges: "Abstract only (IOP landing page text + Crossref abstract field, both read in full). Body: not read. Figures: not read."
+    resolve_evidence:
+      - "doi.org HEAD 2026-11-20 -> 302 https://iopscience.iop.org/article/10.1088/1361-6641/aeb1e8"
+      - "Crossref /works HTTP 200: title, 8 authors, vol 41 iss 10 art 105017 match IOP page"
+    facts_read:
+      - {tag: SOURCE_REPORTED, loc: "abstract", text: "HCI-based programming is presented as a high-efficiency alternative to FN-tunneling programming for next-generation V-NAND, limited by coupled trade-offs: program disturb, Z-interference, retention degradation."}
+      - {tag: SOURCE_REPORTED, loc: "abstract", text: "Method: TCAD simulation calibrated to experimental PN-junction data and V-NAND reference data; proposal = switch word-line (SWL) waveform engineering + trap-cut storage-node architecture."}
+      - {tag: SOURCE_REPORTED, loc: "abstract", text: "Hold-phase program disturb is attributed to localized lateral electric-field crowding followed by impact ionization."}
+      - {tag: SOURCE_REPORTED, loc: "abstract", text: "Negative SWL bias only in the set-up phase and SWL back to 0 V in the hold phase gives 46.3% disturb reduction under the most stringent victim-state conditions (simulation)."}
+      - {tag: SOURCE_REPORTED, loc: "abstract", text: "Z-interference and lateral charge migration are attributed to hot electrons spreading into the continuous spacer charge-trap layer beyond the gate boundary; a physically segmented trap-cut structure gives 37.3% Z-interference improvement vs the conventional FN baseline and improved long-term retention."}
+      - {tag: SOURCE_REPORTED, loc: "abstract (last sentence)", text: "Experimental validation of the proposed scheme is stated to be future work (simulation-only evidence for the proposal)."}
+    key_conditions: "UNKNOWN (body not read): bias magnitudes, SWL voltages, geometry (cylindrical vs other), temperature, retention time, definition of 'victim state' and of the percentage metrics."
+    why_it_fits: "Directly V-NAND: competing mechanisms FN vs HCI programming; impact-ionization-driven disturb (T02 adjacency); lateral migration in a continuous CTL and Z-interference (T01 CTL retention). Gives a falsifiable design claim."
+    vnand_directness: "direct (title/abstract name V-NAND, spacer CTL, SWL). Geometry details UNKNOWN."
+    extrapolation_warnings:
+      - "EXTRAPOLATION_ONLY: 46.3% and 37.3% are TCAD outputs for one calibrated structure; not product-general and not experimentally validated for the proposed scheme (authors' own statement)."
+      - "Do not describe field-crowding location, trap-cut geometry or bias values beyond the abstract until a full text is obtained (e.g. user-supplied PDF in inbox/)."
+      - "Evidence grade for any report use: at most C (physics-consistent hypothesis) from abstract alone."
+    overlap_check: "Reserved in used_sources.md W44-candidate table (not used). origin/main audit/2026/w41 rejected.md/fixlog.md mention it only as 'unpublished, not read, date UNKNOWN' (this verification resolves the date). Not in W40-W43 sources."
+
+  - id: S2
+    title: "Mutually reinforcing effect between ferroelectric polarization and charge trapping in FeFET-based NAND flash memory"
+    authors: ["Xin Gong", "Bao Zhang", "Jingwen Hou", "Tianhao Zheng", "Lei Liu", "Kechao Tang", "Zhiliang Xia", "Qi Wang", "Yimao Cai", "Zongliang Huo"]
+    venue: "Science China Information Sciences 69(12), article 222401 (Springer; subscription)"
+    doi: "10.1007/s11432-025-4989-8"
+    url: "https://doi.org/10.1007/s11432-025-4989-8"
+    publication_date: "2026-10-28 (Springer page 'Published: 28 October 2026'); issue 2026-12 (Crossref published-print)"
+    online_date: "2026-10-28 (Crossref published-online 2026-10-28; Springer page, Received 31 Oct 2025, Accepted 03 June 2026)"
+    online_date_note: "Crossref created/deposited 2026-11-03 is a registry date and not used. OpenAlex 2026-10-28 agrees."
+    search_date: 2026-11-20
+    selection_class: new_this_week
+    source_access: abstract_only
+    access_basis: "Springer landing page via plain HTTP GET: abstract shown, 'This is a preview of subscription content'. OpenAlex oa_status closed. No full text read."
+    read_ranges: "Abstract only (Springer landing page; matches Crossref metadata). Body, equations, figures, tables: not read."
+    resolve_evidence:
+      - "doi.org HEAD 2026-11-20 -> 302 https://link.springer.com/article/10.1007/s11432-025-4989-8"
+      - "Crossref HTTP 200: title, 10 authors, vol 69 iss 12 art 222401, published-online 2026-10-28"
+    facts_read:
+      - {tag: SOURCE_REPORTED, loc: "abstract", text: "Goal stated: support the application of ferroelectric materials in 3D NAND flash by clarifying the coupling between ferroelectric polarization and charge trapping that enlarges the memory window (MW) in a gate-stack FeFET."}
+      - {tag: SOURCE_REPORTED, loc: "abstract", text: "Based on Gauss's law a mutual reinforcement is derived: charge trapping efficiency rises through ultrafast polarization switching, and the trapped charge in turn raises remanent polarization."}
+      - {tag: SOURCE_REPORTED, loc: "abstract", text: "MW enlarges consistently for dominant gate-side injection; for dominant channel-side injection it depends on a competition between trapping enhancement and a MW-counteracting effect."}
+      - {tag: SOURCE_REPORTED, loc: "abstract", text: "With engineering optimization the coupling mechanism can intensify the MW of an FeFET by more than 50% (value as stated; baseline/conditions UNKNOWN)."}
+    key_conditions: "UNKNOWN: device geometry (planar gate stack vs cylindrical), thicknesses, biases, whether the 50% is simulation or measurement. Abstract says 'gate-stack FeFET'; coaxial geometry is not claimed."
+    why_it_fits: "Charge trapping inside a ferroelectric gate stack aimed at 3D NAND: a competing/complementary charge-storage mechanism to conventional CTL, with closed-form dependence on injection side. Useful as a contrast case for T01 (CTL charge/damage)."
+    vnand_directness: "adjacent (3D NAND-oriented FeFET gate stack, not the conventional ONO CTL VNAND cell)."
+    extrapolation_warnings:
+      - "Gauss's-law picture in the abstract is a 1-D style argument; for cylindrical coaxial VNAND the field/area factors differ (ENGINEERING_INFERENCE) - do not transfer planar E=V/t."
+      - "Abstract only: no number beyond '>50%' may be quoted; the figure/table values are not read."
+    overlap_check: "No hit in used_sources.md or any origin/* branch (DOI suffix 's11432-025-4989', title phrases). Differs from archive item arXiv:2512.15988 (Vertical NAND ferroelectric perspective, W42)."
+
+  - id: S3
+    title: "Accurate Model of Electrical Characteristics for Nonvertically Etched 3D NAND Flash"
+    authors: ["Shiwen Wu", "Rui Wu", "Guokun Ma", "Nanchang Liang", "Xiaoshan Liu", "Lin Lv", "Hao Wang"]
+    venue: "Journal of Electronic Materials (Springer; online-first, volume/issue/pages not yet assigned in Crossref on 2026-11-20)"
+    doi: "10.1007/s11664-026-13221-1"
+    url: "https://doi.org/10.1007/s11664-026-13221-1"
+    publication_date: "2026-10-31 (Springer page 'Published: 31 October 2026'; Crossref published-online 2026-10-31)"
+    online_date: "2026-10-31 (Received 17 June 2026, Accepted 15 September 2026 per Springer page)"
+    online_date_note: "Crossref created = deposited = 2026-10-31 (same day, consistent). OpenAlex 2026-10-31 agrees."
+    search_date: 2026-11-20
+    selection_class: new_this_week
+    source_access: abstract_only
+    access_basis: "Springer landing page via plain HTTP GET: abstract + figure list (Fig. 1-8 titles not captured) + 'preview of subscription content'. OpenAlex oa_status closed."
+    read_ranges: "Abstract only. Body, equations, figures, tables: not read."
+    resolve_evidence:
+      - "doi.org HEAD 2026-11-20 -> 302 https://link.springer.com/article/10.1007/s11664-026-13221-1"
+      - "Crossref HTTP 200: title, 7 authors, published-online 2026-10-31, 19 references"
+    facts_read:
+      - {tag: SOURCE_REPORTED, loc: "abstract", text: "Tilted (non-vertical) channel holes caused by mismatched etch rates are described as an unavoidable fabrication issue in 3D NAND; a reliable method to evaluate electrical performance of such cells is called a critical challenge."}
+      - {tag: SOURCE_REPORTED, loc: "abstract", text: "Etch angle significantly degrades cell electrical characteristics, especially for cells with a larger tunneling-layer radius."}
+      - {tag: SOURCE_REPORTED, loc: "abstract", text: "A mathematical model correlating structural dimensions with electrical characteristics is built; it identifies the tunneling-layer radius as the primary factor and is said to predict the characteristics of nonvertically etched structures accurately."}
+      - {tag: SOURCE_REPORTED, loc: "abstract", text: "Proposed use: risk assessment across etch angles, applicable to ultra-high-stack 3D NAND."}
+    key_conditions: "UNKNOWN: which electrical characteristics (Vth, window, disturb?), how 'accurately' is quantified, TCAD vs measurement, angle range, tunneling-layer thickness/radius values."
+    why_it_fits: "Directly links channel-hole geometry (tilt, tunneling-layer radius) to cell electrical behavior in a cylindrical stack - supports the 'cylindrical coaxial, not planar' premise and a process-to-reliability screening idea (T01/T02 geometry dependence)."
+    vnand_directness: "direct (3D NAND channel-hole geometry; cylindrical radius dependence is the main finding)."
+    extrapolation_warnings:
+      - "Abstract does not say reliability (retention/disturb) was evaluated; 'electrical characteristics' must not be read as reliability metrics (UNKNOWN)."
+      - "Model accuracy claim is the authors' own; no number is available without the body."
+    overlap_check: "No hit in used_sources.md or any origin/* branch (DOI suffix 's11664-026-13221', title 'Nonvertically'). Distinct from W41 10.1007/s10825-026-02647-9 (RTN decay constant) and W42 10.1587/elex.23.20260379."
+
+  - id: S4
+    title: "Time-Domain Jitter due to Random Telegraph Noise: An Analysis of the Charge Trapping Impact on the Variability of Oscillators"
+    authors: ["Caroline P. Garcia", "Gilson I. Wirth"]
+    venue: "Journal of Electronic Testing (Springer; Open Access CC BY 4.0; online-first, no volume/issue in Crossref on 2026-11-20)"
+    doi: "10.1007/s10836-026-06265-y"
+    url: "https://doi.org/10.1007/s10836-026-06265-y"
+    publication_date: "2026-10-30 (Springer page 'Published: 30 October 2026'; Crossref published-online 2026-10-30)"
+    online_date: "2026-10-30 (Received 11 April 2026, Accepted 09 October 2026 per Springer page and PDF header)"
+    online_date_note: "Crossref created = deposited = 2026-10-30. OpenAlex 2026-10-30 agrees."
+    search_date: 2026-11-20
+    selection_class: new_this_week
+    source_access: full_text
+    access_basis: "OA PDF https://link.springer.com/content/pdf/10.1007/s10836-026-06265-y.pdf downloaded with plain curl (HTTP 200, application/pdf) into scratchpad quarantine folder q4, text via pdftotext -layout. No login/challenge. License CC BY 4.0 (Crossref)."
+    read_ranges: "pdftotext output chars 0-78,367 (lines 1-799): abstract, Sec 1-7, Eq 1-13, all figure captions, Declarations, start of reference list (refs 1-19). Not read: reference list from [19] on (chars 78,367-96,341). Figures 1-11: images NOT read (captions only). See fulltext_notes_S4.md."
+    resolve_evidence:
+      - "doi.org HEAD 2026-11-20 -> 302 https://link.springer.com/article/10.1007/s10836-026-06265-y"
+      - "Crossref HTTP 200: title, authors Garcia; Wirth, license CC BY 4.0 vor, 55 refs; PDF header DOI/title/dates match"
+    facts_read:
+      - {tag: SOURCE_REPORTED, loc: "Sec 3.1.1, Fig. 3", text: "Test circuits: 5-stage ring-oscillator capacitive VCO, 16 nm PTM, p-MOSFET W/L 40/16 nm, n-MOSFET 20/16 nm, control n-MOSFETs 32/16 nm; VCO designed for 10 GHz, VDD = 0.5 V, control voltage 0.25 V; PLL with 10 GHz reference and loop bandwidth one-tenth of reference (1 GHz), response time about 1 ns."}
+      - {tag: SOURCE_REPORTED, loc: "Sec 3.1.2", text: "Simulator Ngspice-42 with a modified BSIM4v6 model: RTN trap state flips probabilistically each time step and shifts the transistor Vth; one trap per n-MOSFET, mean Vth shift 5 mV per capture, trap time constants log-uniform from 100 ps to 1 µs; electrical-level Monte Carlo."}
+      - {tag: SOURCE_REPORTED, loc: "Sec 4.2.1-4.2.2, Fig. 5", text: "Free-running VCO: absolute jitter keeps growing with the number of cycles N in the window; PLL absolute and period jitter plateau once the window reaches 1/loop-bandwidth (about 10 oscillation cycles for 1 GHz BW). Period jitter of a free-running oscillator is stated to scale with log of N; white noise is linear in N, 1/f noise quadratic in N (cited from other work)."}
+      - {tag: SOURCE_REPORTED, loc: "Sec 4.2.3, Fig. 6", text: "Cycle-to-cycle jitter is similar for VCO and PLL (steady state, independent of N); the PLL value is slightly higher because the loop's correction adds variability; traps with time constants near the oscillation period contribute most (the claim is attributed to ref [34])."}
+      - {tag: SOURCE_REPORTED, loc: "Sec 4.2.4, Fig. 7-8", text: "Traps much faster than the inverter propagation delay (about 10 ps, = T/(2s) for T = 0.1 ns, s = 5) are filtered out by inverter dynamics and produce negligible jitter; closed-loop jitter rises as trap time constant approaches 1/BW."}
+      - {tag: SOURCE_REPORTED, loc: "Sec 4.2.4, Fig. 9", text: "Narrower PLL bandwidth (0.1 GHz vs 1 GHz) needs about 100 instead of about 10 cycles to reach the plateau and shows larger absolute and period jitter."}
+      - {tag: SOURCE_REPORTED, loc: "Sec 5, Eq. 5-13, Fig. 10-11", text: "Analytical model: sigma_T^2 proportional to s k^2 log(tmax/tmin); tmin = inverter delay, tmax = N*T (absolute, period), 4*s*tdelay (cycle-to-cycle), 1/BW_PLL (PLL plateau, Eq. 12-13). Authors state the fitted curves follow the SPICE Monte Carlo trends (fits shown as figures, not read). In Eq. 6/7 an exponent symbol was lost in text extraction (UNKNOWN; text says 'approximately equal to 2')."}
+      - {tag: AUTHOR_INTERPRETATION, loc: "Sec 3.1.2 / 4.1 / Abstract", text: "The authors say the analysis is qualitative: jitter is normalized, and the goal is trend comparison, not quantitative jitter prediction."}
+    key_conditions: "Simulation with predictive 16 nm model, single RTN trap per nMOS with fixed 5 mV step, VDD 0.5 V, 10 GHz. Comparison with measured data is only via literature citations (Sec 6, e.g. area, VDD, temperature trends from refs [3,10,35-46]); no own measurement."
+    why_it_fits: "Only in-window, fully readable item on charge trapping/de-trapping statistics: gives a time-constant-vs-observation-window picture (which traps matter for which metric) that is conceptually the same as which traps matter for NAND read noise / short-term Vth fluctuation. Reliability-statistics relevance (what a measurement window can see)."
+    vnand_directness: "indirect/low: CMOS logic oscillators, not NAND cells, not CTL. Included as the in-window full-text charge-trapping item; do not present as VNAND evidence."
+    extrapolation_warnings:
+      - "EXTRAPOLATION_ONLY: no mapping to NAND cell RTN (different trap location, tunneling-oxide/CTL, field, channel poly-Si grain boundaries)."
+      - "Sec 6 trends (area, VDD, temperature) are literature statements the authors cite, not results of this paper (SOURCE_REPORTED about the citing, not verified by me against refs)."
+      - "Numbers (5 mV, 100 ps-1 µs, 10 GHz) are case-study inputs, not product values."
+    overlap_check: "DOI not in used_sources.md or any origin/* branch. 'Random Telegraph Noise' occurs in W40 cr_S3/S4 and W41 sources.yaml for other papers (3D NAND RTN decay constant, 10.1007/s10825-026-02647-9): different DOI/topic."
+
+  - id: S5
+    title: "Investigation of retention characteristic improvement in reprogram process based on a physical model for 3D NAND flash memory"
+    authors: ["Jooyoung Lee", "Hyungcheol Shin"]
+    venue: "Journal of Computational Electronics 25(4), article 146 (Springer; Open Access, CC BY 4.0)"
+    doi: "10.1007/s10825-026-02599-0"
+    url: "https://doi.org/10.1007/s10825-026-02599-0"
+    publication_date: "2026-08 (print issue per Crossref published-print 2026-08)"
+    online_date: "2026-07-07 (PDF header 'Published online: 7 July 2026'; Crossref published-online 2026-07-07)"
+    search_date: 2026-11-20 (Crossref dates re-checked 2026-11-20: published-online 2026-07-07 unchanged)
+    selection_class: archive_gap
+    source_access: full_text
+    access_basis: "Publisher OA PDF https://link.springer.com/content/pdf/10.1007/s10825-026-02599-0.pdf downloaded with plain curl (HTTP 200, application/pdf), text via pdftotext. No login/challenge involved."
+    read_ranges: "Whole 9-page body read from the pdftotext output (lines 1-420: abstract, sections 1-4, appendix, start of references). Figures: not read (only captions). Table 1 (cell dimensions) is scrambled by text extraction and is NOT used. References 12+ not read."
+    resolve_evidence:
+      - "doi.org HEAD -> 302 to link.springer.com/10.1007/s10825-026-02599-0 (2026-10-26)"
+      - "Crossref HTTP 200: title, authors Jooyoung Lee; Hyungcheol Shin, vol 25 iss 4 art 146, license CC BY 4.0 vor match PDF header (Received 13 Feb 2026, Accepted 22 Jun 2026, Published online 7 Jul 2026)"
+    facts_read:
+      - {tag: SOURCE_REPORTED, loc: "Sec 2.1, Fig. 2", text: "Model is a cylindrical gate-all-around SONOS 3D NAND cell; radial layers from the center: oxide filler / poly-Si channel / TOX / CTL / BOX / control gate; Poisson equation solved in r (appendix Eq. 10)."}
+      - {tag: SOURCE_REPORTED, loc: "Sec 2.2, Eq. 1-2, Table 2, Fig. 4", text: "CTL traps split into shallow (Gaussian distribution, sampled as 20 discrete levels) and one deep level; per-level coupled program-transient ODEs share one capture cross section but have level-dependent emissivity. Table 2 (partly scrambled in extraction): shallow ET about 0.84 eV, deep ET 1.8 eV, N_T shallow about 0.6e19 cm^-3, deep 3.5e19 cm^-3; Eq. 1 prefactor 1.15e19 cm^-3 eV^-1."}
+      - {tag: SOURCE_REPORTED, loc: "Sec 2.3, Eq. 3-7, Fig. 5-7", text: "Dominant short-term retention loss modeled as lateral migration (LM): emission by thermally activated Poole-Frenkel emissivity e_n = nu0 exp(-(E_T - field term)/kT) (Eq. 4), dn_t/dt = -e_n n_t (Eq. 5), radial field from trapped charge via Poisson (Eq. 6); negative feedback (field falls as electrons leave) physically explains the stretched-exponential (SEF, Eq. 3) saturation. Charge from measured dVth via n_t = C_NG dVth,LM /(q V_CTL) (Eq. 7)."}
+      - {tag: SOURCE_REPORTED, loc: "Sec 2.4, Fig. 8, Eq. 8-9", text: "Reprogram: ISPP starts at 10 V, +600 mV steps in 1st program, 200 mV steps in 2nd program; defines deep-trap occupancy ratio R_Deep = n_DTL/(n_STL + n_DTL) (Eq. 9, new parameter). Step pulse/verify times printed as '10 s' with [23]; a micro-prefix is probably lost in text extraction (UNKNOWN)."}
+      - {tag: SOURCE_REPORTED, loc: "Sec 2.4 and Fig. 7 caption", text: "Calibration data: Vth shift at PV7 state, 25 C, TLC device; analysis restricted to the highest PV level and to a single LM-related SEF; TAT neglected over the reprogram-interval timescale."}
+      - {tag: SOURCE_REPORTED, loc: "Sec 3.1, Fig. 9", text: "Charge loss during the interval occurs mainly in shallow traps; deep traps show negligible loss; after the 2nd program the deep-trap share is higher than for one-shot programming at equal target Vth."}
+      - {tag: SOURCE_REPORTED, loc: "Sec 3.2, Fig. 10-11", text: "R_Deep vs interval time follows an SEF-like rise-then-saturation, steep in the millisecond range; TCAD (nonlocal tunneling on during program, off during interval to isolate LM) agrees with the analytic model in the ms range."}
+      - {tag: SOURCE_REPORTED, loc: "Sec 3.3, Table 3", text: "R_Deep 0.82 / 0.84 / 0.85 maps to tau 3575.4 / 3716.1 / 4856.7 s and dVth 0.27 / 0.20 / 0.18 V (SEF fit of TCAD retention)."}
+      - {tag: AUTHOR_INTERPRETATION, loc: "Sec 3.3 text", text: "Authors state R_Deep 0.82->0.85 is about a 20% reduction of the STL electron population."}
+      - {tag: ENGINEERING_INFERENCE, loc: "own arithmetic", text: "If R_Deep = n_DTL/(n_STL+n_DTL) exactly, STL fraction goes 0.18 -> 0.15, i.e. about -17% (not -20%); the 20% figure may use a different normalization. Check before quoting."}
+      - {tag: SOURCE_REPORTED, loc: "Sec 3.4, Fig. 12, Conclusion", text: "Proposed scheme: alternate programming among n cells instead of 2 so the interval time grows without extra total program time; R_Deep rises with number of cross-programmed cells (values not read, figure)."}
+    key_conditions: "Cylindrical GAA SONOS geometry; ISPP 10 V start, 600 mV / 200 mV steps; PV7, 25 C, TLC calibration; single deep + 20-level shallow traps; case conditions, not product-general."
+    why_it_fits: "VNAND-direct and cylindrical (not planar). Gives a closed-form competing-mechanism picture for CTL retention (shallow vs deep trap emission, Poole-Frenkel LM with field feedback), concrete trap parameters, and a testable DOE knob (reprogram interval, number of alternating cells). Supports T01 CTL and CTL retention physics."
+    extrapolation_warnings:
+      - "Retention here is short-term (ms to ~1e4 s tau) LM-dominated; long-term TAT/thermionic-to-gate paths are explicitly neglected: do not extrapolate to 10-year/high-temperature retention (EXTRAPOLATION_ONLY)."
+      - "Calibration to unnamed 'measurement data' and to the authors' own earlier TCAD; data available only on request; evidence grade B at best (literature + same-domain calculation), not A."
+      - "Sampled shallow-trap spread (Gaussian, 20 levels) and the single deep level are modeling choices (AUTHOR_INTERPRETATION), not measured spectra."
+    overlap_check: "No match in used_sources.md or any scanned branch. Same group as 10.1007/s10825-026-02613-5 (spare, see rejected.md) and thematically near W40 10.1088/2631-8695/aea754 and main's 10.1007/s10825-026-02647-9 (RTN decay constant, different paper)."
+
+reserves_not_selected:
+  - {doi: "10.3390/mi17111271", note: "Former S5 (abstract_only, GAA power-law exponent baseline, indirect); replaced 2026-11-20 by the full-text VNAND-direct archive_gap paper. Keep as W45+ spare only if full text becomes available."}
+  - {doi: "10.1088/1361-6463/aeb4c5", note: "SiC MOSFET vs Si-IGBT TCAD reliability; publisher page 'Published 27 October 2026', Crossref epub 2026-10-27 (earlier ledgers W42/W43 wrongly gave 2026-10-15 = acceptance date). abstract_only (IOP paywall). Reserve; SiC TDDB/BTI topic already covered in W40/W43."}
+  - {doi: "10.1063/5.0351545", note: "BTBT-induced floating-body retention, double-gate nanosheet DRAM TCAD; CC BY; Crossref epub 2026-10-27; AIP returns 403 to automation -> abstract_only. Adjacent (BTBT/GIDL-like physics, but DRAM)."}
+  - {doi: "10.3390/mi17111278", note: "HZO FeFET interfacial layer (Si3N4/Al2O3/HfO2) memory window and field stress; Crossref epub 2026-10-31; MDPI 403 -> abstract_only."}
+  - {arxiv: "2610.40929", note: "Gate-leakage ab initio QTBM for WS2-hBN FET; arXiv full text is reachable but topic is 2D-FET method, weak fit; not read."}

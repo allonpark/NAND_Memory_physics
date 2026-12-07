@@ -1,0 +1,48 @@
+sympy 1.14.0
+[1] rho_b(r) for P = P0 r_hat : -P0/r
+[1] bound line charge: volume 2*pi*P0*(r1 - r2) + surfaces 2*pi*P0*(-r1 + r2) = total 0
+[1] alternative P = P0*r1/r (divergence-free): 0
+[2] V_G (constant |P|)        = (Qch*epsB*epsF*(log(r0) - log(r1)) + epsB*epsI*(-2*pi*P0*r1 + 2*pi*P0*r2 + (Qch + Qt1)*log(r1) - (Qch + Qt1)*log(r2)) + epsF*epsI*(log(r2) - log(r3))*(Qch + Qt1 + Qt2))/(2*pi*epsB*epsF*epsI)
+[2] V_G (P = P0 r1/r)         = (Qch*epsB*epsF*(log(r0) - log(r1)) + epsB*epsI*(log(r1) - log(r2))*(-2*pi*P0*r1 + Qch + Qt1) + epsF*epsI*(log(r2) - log(r3))*(Qch + Qt1 + Qt2))/(2*pi*epsB*epsF*epsI)
+[2] polarization term, const |P| : P0*(-r1 + r2)/epsF  (= P0 tF/epsF, curvature-free)
+[2] polarization term, P~1/r     : log((r2/r1)**(P0*r1/epsF))
+[2] planar limit (const |P|) - planar formula = 0
+[2] planar limit (P~1/r)     - planar formula = 0
+[3] P inward (toward channel): dV_P = Pm*(r1 - r2)/epsF; comp. charge at r1 sign -1 -> dV = -Pm*r1*(epsB*(log(r1) - log(r2)) + epsF*(log(r2) - log(r3)))/(epsB*epsF); at r2 sign 1 -> dV = Pm*r2*(log(r2) - log(r3))/epsB
+[3] P outward (toward gate): dV_P = Pm*(-r1 + r2)/epsF; comp. charge at r1 sign 1 -> dV = Pm*r1*(epsB*(log(r1) - log(r2)) + epsF*(log(r2) - log(r3)))/(epsB*epsF); at r2 sign -1 -> dV = Pm*r2*(-log(r2) + log(r3))/epsB
+[3] reading: channel-side (r1) compensation has the opposite Vth sign to dV_P (counteracts MW); gate-side (r2) compensation has the same sign (adds to MW).
+[4] leverage ratio at r1 (coax/planar): log((((b*x + x + 1)/(x + 1))**epsF*(x + 1)**epsB)**(1/(x*(b*epsF + epsB))))
+[4] r1 ratio series in x (e1 = epsF/epsB): -(b**2*e1*x + 2*b*e1*x - 2*b*e1 + x - 2)/(2*(b*e1 + 1))
+[4] leverage ratio at r2 (coax/planar): log(((b*x + x + 1)/(x + 1))**((x + 1)/(b*x)))  series: -(b*x - 2)/2
+[4] first-order (rat2 - rat1)/x = (2*b*e1 - b + 1)/(2*(b*e1 + 1))  -> positive iff 1 + b*(2*e1 - 1) > 0 (not universal)
+[4] counter-example check e1=1/8, b=4, x=1/20: -0.0257692183236400
+[4] grid: max ratio = 0.9941 (<1 expected); min(rat2 - rat1) = 0.0014 (>0 means r1 charge loses more leverage than r2 charge)
+[5] residual MW fraction after full r1 compensation, const |P|: 1 - log(y + 1)/y  series: -y**2/3 + y/2
+[5] same, P ~ 1/r: 0  (planar: 0)
+[5] check planar (y->0) limit const |P|: 0
+[6] Qch at short circuit: 2*pi*P0*epsI*(r1 - r2 + log(r2**r1/r1**r1))/log(r0**epsF*r1**(-epsF + epsI)/r2**epsI)
+[6] E_F(r1)*epsF/P0 = epsI*(r1 - r2 + log(r2**r1/r1**r1))/(r1*log(r0**epsF*r1**(-epsF + epsI)/r2**epsI)) ; E_F(r2)*epsF/P0 = (epsI*(r1 - r2 + log(r2**r1/r1**r1)) + log((r0**epsF*r1**(-epsF + epsI))**(r1 - r2)/r2**(epsI*(r1 - r2))))/(r2*log(r0**epsF*r1**(-epsF + epsI)/r2**epsI))
+[6] mean E_F over FE = P0*(-r1*log(r1)**2 + log(r0**(-r1 + r2)*r1**(r1 - r2 + log(r0**r1))*r2**(-log(r0**r1) + log(r1**r1))))/log(r0**(epsF*(r1 - r2))*r1**(-epsF*r1 + epsF*r2 + epsI*r1 - epsI*r2)*r2**(epsI*(-r1 + r2))) (planar with full comp.: 0)
+[6'] exact E_F epsF/P0 (r1=1, r0=1-kappa*y): (-epsI*r*log(y + 1) + epsI*y + r*log((-kappa*y + 1)**epsF) - log((-kappa*y + 1)**epsF))/(r*(epsI*log(y + 1) - log((-kappa*y + 1)**epsF)))
+[6'] first order in y: y*(epsI - 2*u*(epsF*kappa + epsI))/(2*epsF*kappa + 2*epsI)
+[6'] check  == y*(f/2 - u), f=(tF/epsF)/(tF/epsF+tI/epsI): True
+[6'] no IL (kappa=0) exact: -1 + y/(r*log(y + 1))  == y/((1+u y) ln(1+y)) - 1 at r=1+u*y: True
+[6'] sign change inside FE at u = f/2 (first order); field parallel to P for u < f/2, antiparallel for u > f/2
+[6'] K independent of r: True
+[6'] int_FE E_F dr / (P0 tF/epsF), series: epsF*kappa*y*(4*epsF*kappa*y - 6*epsF*kappa - 3*epsI*kappa*y + epsI*y - 6*epsI)/(12*(epsF**2*kappa**2 + 2*epsF*epsI*kappa + epsI**2))
+[6'] no-IL case same integral (exact): 0
+[6'] mean of E_F epsF/P0 over FE, first order: y*(f/2 - 1/2) = -epsF*kappa*y/(2*epsF*kappa + 2*epsI)
+[6'] old expression -(r-r1)/r1 is E_F at Qch=0 (flat band); V_G needed = P0*(-r1 + r2 + log(r1**r1/r2**r1))/epsF -> series y**2/2 (x P0 r1/epsF; nonzero, so not short circuit)
+[6'] generic check y=1/5, kappa=0, epsF/epsI=6.41: E(r1)=0.09696, E(r2)=-0.08586, first-order r1 = 0.1000
+[6'] generic check y=1/5, kappa=1/4, epsF/epsI=6.41: E(r1)=0.03459, E(r2)=-0.1378, first-order r1 = 0.03842
+[6'] generic check y=1/50, kappa=1/4, epsF/epsI=6.41: E(r1)=0.003800, E(r2)=-0.01588, first-order r1 = 0.003842
+[7] channel-side boundary dE coax/planar: (epsB*epsF*t_I + epsB*epsI*t_F + epsF*epsI*t_B)/(R*log(((R + t_I)/R)**(epsB*epsF)*((R + t_F + t_I)/(R + t_I))**(epsB*epsI)*((R + t_B + t_F + t_I)/(R + t_F + t_I))**(epsF*epsI)))
+[7] gate-side boundary dE coax/planar: (epsB*epsF*t_I + epsB*epsI*t_F + epsF*epsI*t_B)/((R + t_B + t_F + t_I)*log(((R + t_I)/R)**(epsB*epsF)*((R + t_F + t_I)/(R + t_I))**(epsB*epsI)*((R + t_B + t_F + t_I)/(R + t_F + t_I))**(epsF*epsI)))
+[7] limits R->oo: 1 1
+[7] grid: min channel-side ratio = 1.0175 (>1 expected), max gate-side ratio = 0.9832 (<1 expected)
+[8] P0/epsF [V/m]: ratio to target in SI base = 1
+[8] P0*tF/epsF [V]: ratio to target in SI base = 1
+[8] Q'/(2 pi eps r) [V/m]: ratio to target in SI base = 1
+[8] Q'/(2 pi eps) ln() [V]: ratio to target in SI base = 1
+[10] MW gain iff dP_r > P_r + P_r*epsF*t_B/(epsB*t_F) = P_r*(1 + tB*epsF/(tF*epsB)): True
+[9] No uncertainty propagation: the source gives no measured inputs; all results above are symbolic/dimensionless.
