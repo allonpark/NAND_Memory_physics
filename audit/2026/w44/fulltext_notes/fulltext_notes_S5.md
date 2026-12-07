@@ -1,5 +1,5 @@
 # fulltext_notes_S5 (carried over from the 2026-10-26 pass; superseded where sections/i5_notes.md differs) — Lee & Shin, J. Comput. Electron. 25:146 (2026), DOI 10.1007/s10825-026-02599-0
-Access: Springer OA PDF (CC BY 4.0), pdftotext. Read: whole body (9 pages). Figures not read. Table 1 scrambled by extraction, not used.
+Access: Springer OA PDF (CC BY 4.0), pdftotext. Read: whole body (9 pages). [Superseded 2026-12-07: some figures were later read from rendered pages and Table 1 is used; see the update below.]
 Dates in PDF: Received 13 Feb 2026 / Accepted 22 Jun 2026 / Published online 7 Jul 2026.
 
 | Location | Item | Condition | Value / statement | Tag |
