@@ -1,0 +1,69 @@
+sympy 1.14.0
+
+[0] Crossref record: title ok = True | published-online [2026, 11, 5] | vol 15 issue 21 page 5130 | authors ['Gibeom Park', 'Jungsik Kim'] | license https://creativecommons.org/licenses/by/4.0/
+    phrase present: acceptor-like traps with varied energy levels, concentration, depth, l ...
+    phrase present: largest at the channel entrance and the edge of the junction field-eff ...
+    phrase present: center depth mattered little while the trap region reached the interfa ...
+    phrase present: a small gap between the trap region and the interface strongly reduced ...
+    phrase present: Shallow-level traps reduced Ion without shifting Vth, whereas only dee ...
+    phrase present: trap parameters simultaneously took values not used in training ...
+    phrase present: outperformed grid interpolation and other regression models ...
+    phrase present: at the simulated lateral positions ...
+    digits in abstract outside '4H-SiC': (none) -> no numerical result reported
+
+[1] E(r) = Qp/(2*pi*epsilon*r) ; DeltaV = log((r_out/r_in)**(Qp/(2*pi*epsilon)))
+    planar limit (Q' = 2 pi r_in sigma, r_in -> oo): sigma*t/epsilon
+    E(r_in)/(V/t) = x/log(x + 1) series 1 + x/2 - x**2/12 + O(x**3)
+    unit E: volt/meter (times 1/(2 pi)); unit DeltaV: volt
+
+[2] w_coax(s, x) = log((x + 1)/(s*x + 1))/log(x + 1)
+    planar limit x->0: 1 - s
+    first-order in s: -s*x/log(x + 1) + 1
+    x=t/r_ch=1/2: s=1/4: coax 0.7095 vs planar 0.7500; s=1/2: coax 0.4497 vs planar 0.5000; s=3/4: coax 0.2146 vs planar 0.2500 | initial slope -dw/ds at s=0 = 1.233
+    x=t/r_ch=1: s=1/4: coax 0.6781 vs planar 0.7500; s=1/2: coax 0.4150 vs planar 0.5000; s=3/4: coax 0.1926 vs planar 0.2500 | initial slope -dw/ds at s=0 = 1.443
+    x=t/r_ch=2: s=1/4: coax 0.6309 vs planar 0.7500; s=1/2: coax 0.3691 vs planar 0.5000; s=3/4: coax 0.1660 vs planar 0.2500 | initial slope -dw/ds at s=0 = 1.820
+    => same fractional distance from the channel gives a SMALLER weight in the coaxial case (log concavity);
+       grid x and s are illustrative, not product geometry.
+
+[3] exact DeltaVth = (N_A*q*(-sqrt(2)*sqrt(epsilon_s)*sqrt(psi_th)/(sqrt(N_A)*sqrt(q)) + sqrt(2)*sqrt(epsilon_s)*sqrt(-Q_s*a/epsilon_s + psi_th)/(sqrt(N_A)*sqrt(q))) + Q_s)/C_ox
+    first order in Qs: -sqrt(2)*sqrt(N_A)*Q_s*a*sqrt(q)/(2*C_ox*sqrt(epsilon_s)*sqrt(psi_th)) + Q_s/C_ox
+    => DeltaVth ~ (Qs/Cox)(1 - a/W0): electrostatic weight falls only LINEARLY with depth a over the
+       depletion width W0, so a gap a << W0 changes the weight by ~a/W0 (weak). A 'strong' reduction from
+       a small gap therefore needs another factor (occupancy, see [4]). Sign: filled acceptors are negative,
+       DeltaVth > 0 for an n-channel device.
+    unit Qs/Cox: volt
+
+[4] occupancy ratio f(a)/f(0), empty-side limit: exp(-E_s*a*q/kT)
+    decay length lambda = kT/(q Es)
+    kT/q at 300 K = 0.025852*volt
+    Es = 3/10 MV/cm (illustrative) -> lambda = 0.8617*nanometer
+    Es = 1 MV/cm (illustrative) -> lambda = 0.2585*nanometer
+    Es = 3 MV/cm (illustrative) -> lambda = 0.08617*nanometer
+    => occupancy of a level near E_F changes by e-fold per lambda (sub-nm to ~1 nm for this grid),
+       far shorter than a depletion width, consistent in direction with 'small gap strongly reduces'.
+    filled-side crossover depth a* = (DeltaE - Delta_cF)/(E_s*q) (deep levels stay filled over a*; a gap < a* matters little)
+
+[5] at psi_s = 2 phi_B: n_s = N_A -> (Ec-EF)_th = kT ln(Nc/NA)
+    f_th(DeltaE) = 1/(1+exp(u_th - DeltaE/kT)); f_th = 1/2 at DeltaE = kT u_th
+    10->90 % occupancy width in DeltaE: log(81) kT = 4.394 kT
+    df/d(DeltaE/kT) = 1/(4*cosh(e_t/2 - u_th/2)**2) ; max = 1/4 at f = 1/2
+    incomplete ionization (n_s = p0 at threshold): DeltaE*(p0) - DeltaE*(NA) = log((N_A/p_0)**kT) = kT ln(NA/p0) > 0 for p0 < NA (ionization fraction not in source; no number)
+    Nc/NA = 10 (illustrative): u_th = 2.303 kT -> boundary DeltaE* = 0.05953*volt (eV per q) at 300 K
+    Nc/NA = 100 (illustrative): u_th = 4.605 kT -> boundary DeltaE* = 0.1191*volt (eV per q) at 300 K
+    Nc/NA = 1000 (illustrative): u_th = 6.908 kT -> boundary DeltaE* = 0.1786*volt (eV per q) at 300 K
+    d DeltaE*/dT = k_B*(log(N_c0**2*T**3/(N_A**2*T_0**3)) + 3)/2
+    => positive when Nc > NA: the shallow/deep boundary moves deeper with T, so a level that shifts Vth
+       at room temperature can stop shifting it at elevated T (nondegenerate, complete-ionization model;
+       incomplete ionization of p-body acceptors and Nc(T) details are NOT included).
+
+[6] lambda_coax/lambda_planar (same V, same t) = log(x + 1)/x
+    x=1/2: 0.8109 (illustrative)
+    x=1: 0.6931 (illustrative)
+    x=2: 0.5493 (illustrative)
+    (ideal dielectric, no trapped charge in it, uniform along the axis; EXTRAPOLATION_ONLY for VNAND)
+
+[7] The abstract reports no number, so there is no source value to round-trip or propagate.
+    All numeric outputs above are functions of stated illustrative grids; they carry no measurement
+    uncertainty and must not be quoted as device values.
+
+ALL CHECKS PASSED
