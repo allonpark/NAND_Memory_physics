@@ -1,0 +1,91 @@
+sympy 1.14.0
+[C1] SR-CHECK 248*7 = 1736 (text 1,736); 49*7 = 343 (343); 13*7 = 91 (91); 186*7 = 1302 (1302)
+[C1] SR-CHECK split rule (every 4th id -> pool, every 5th of pool -> validation): 49 13 186 (text 49/13/186)
+[C1] SR-CHECK wl(r) for r=0..5: [2, 5, 8, 11, 14, 17] (text 2,5,8,11,14,...)
+[C1] SR-CHECK wordline 374 -> row [124] ; stack 2 ; in pool: True ; validation: False ; training: True (text: Fig. 9 wordline 374 belongs to the training pool)
+[C1] EI max wordline id = 743 -> 248 measured rows map onto a sparse id space; physical meaning UNKNOWN
+[C1] SR-CHECK B=2: train/val = 1/1, K = 7
+[C1] SR-CHECK B=4: train/val = 3/1, K = 21
+[C1] SR-CHECK B=8: train/val = 6/2, K = 42
+[C1] SR-CHECK B=16: train/val = 12/4, K = 84
+[C1] SR-CHECK runs = 5 seeds x 6 targets x 4 budgets = 120 (text 120)
+[C1] SR-CHECK checkpoints at epochs 1,6,11,...,final: 200 ep -> 41 ; 300 ep -> 61 (text 41, 61); epochs 1,11,...,191,200 -> 21 (text 21)
+[C2] SR-CHECK t_eq = 720 T h; source T=6 -> t_eq/4320 = 1 ; PE/10000 = 1/2
+[C2] SR-CHECK T=4 months: t_eq = 2880 h, input t_eq/4320 = 2/3, 70 C bake = 10.56 h
+[C2] SR-CHECK T=6 months: t_eq = 4320 h, input t_eq/4320 = 1, 70 C bake = 15.84 h
+[C2] SR-CHECK T=9 months: t_eq = 6480 h, input t_eq/4320 = 3/2, 70 C bake = 23.76 h
+[C2] SR-CHECK T=11 months: t_eq = 7920 h, input t_eq/4320 = 11/6, 70 C bake = 29.04 h
+[C2] EI acceleration factor 720 h / 2.64 h = 272.73
+[C2] EI IF Arrhenius (source states no model): Ea = ln(AF) k_B /(1/298.15 K - 1/343.15 K) = 1.099 eV
+[C2] EI GUM: dEa/dh = -0.07421 eV/h ; u(h) = 0.00289 h (rect) ; u(Ea) = 0.000214 eV
+[C2] EI Monte Carlo (2e5, rect h): mean 1.0988 eV, sd 0.00021 eV (agrees with GUM)
+[C2] EI note: 1-K uncertainty in the 70 C set point would dominate: 0.0212 eV per K
+[C3] SR-CHECK 8 x 0.0075 V = 3*volt/50 ; 80 bins span 24*volt/5 ; default search +/-12 bins = 18*volt/25
+[C3] SR-CHECK default bin spacings: [12, 12, 11, 10, 11] bins
+[C4] SR-CHECK N_bit = 131072 = 2^ 17 bits per logical page
+[C4] SR-CHECK Hamming distance of consecutive states ER..P7: [1, 1, 1, 1, 1, 1, 1] ; all codes distinct: True
+[C4] EI restricted RBER 0.001503 -> counted cells per wordline E = RBER*3*N_bit = 591.0
+[C4] EI restricted RBER 0.02331 -> counted cells per wordline E = RBER*3*N_bit = 9164
+[C5] EI equal-width crossing: [(b1**2 - b2**2 + log(a2**(c**2)/a1**(c**2)))/(2*(b1 - b2))]
+[C5] EI   = (b1+b2)/2 + c^2 ln(a1/a2)/(2(b2-b1)); a1=a2 -> midpoint: True
+[C5] EI d/dr [lower-state tail above r + upper-state tail below r] = -f_i(r) + f_ip1(r) -> zero where count curves cross (crossing is count-optimal only if the fitted curves are exact)
+[C5] EI Eq.1 width c vs sigma: exp(-((x-b)/c)^2) = exp(-(x-b)^2/(2 sigma^2)) -> c = [sqrt(2)*sigma] ; area = a c sqrt(pi): sqrt(pi)*a1*c
+[C5] EI Fig.9 peak ~3200 counts/bin with 16384 cells/state -> c ~ 2.89 bins, sigma ~ 2.04 bins ~ 123 mV (nominal 60 mV/bin)
+[C5] EI Fig.9 peak ~4300 counts/bin with 16384 cells/state -> c ~ 2.15 bins, sigma ~ 1.52 bins ~ 91.2 mV (nominal 60 mV/bin)
+[C6] SR-CHECK t_{0.975,4} = 2.77644
+[C6] SR-CHECK abstract 42.1% [34.7, 49.5] (text p = 9.21e-5): mean 42.1, half-widths 7.40/7.40 (symmetric t-interval), implied SE 2.665, seed-level SD 5.960, t 15.80, two-sided p 0.0000939
+[C6] SR-CHECK p range under +/-0.05 rounding of mean and bounds: 9.1e-05-9.68e-05
+[C6] SR-CHECK abstract 83.0% [67.2, 98.8] = Table 9 B=2 vs scratch: mean 83.0, half-widths 15.80/15.80 (symmetric t-interval), implied SE 5.691, seed-level SD 12.72, t 14.59, two-sided p 0.000129
+[C6] SR-CHECK mean of six Table 5 condition gains = 42.10 (aggregate 42.1%)
+[C6] SR-CHECK Table 5 PE5000/T11: half-widths 11.6/11.5
+[C6] SR-CHECK Table 5 PE5000/T9: half-widths 12.6/12.6
+[C6] SR-CHECK Table 5 PE10000/T11: half-widths 15.7/15.6
+[C6] SR-CHECK Table 5 PE10000/T4: half-widths 25.5/25.5
+[C6] SR-CHECK Table 5 PE10000/T6: half-widths 22.1/22.1
+[C6] SR-CHECK Table 5 PE10000/T9: half-widths 8.3/8.3
+[C6] SR-CHECK Holm-adjusted p sorted: [0.0006, 0.0433, 0.0598, 0.0598, 0.0862, 0.0862] non-decreasing: True ; count < 0.05 = 2 (text: two of six)
+[C6] SR-CHECK Table 9 B2 vs MSE: half-widths 14.5/14.5
+[C6] SR-CHECK Table 9 B4 vs MSE: half-widths 27.7/27.8
+[C6] SR-CHECK Table 9 B8 vs MSE: half-widths 13.3/13.3
+[C6] SR-CHECK Table 9 B16 vs MSE: half-widths 5.3/5.4
+[C6] SR-CHECK Table 9 B4 vs scratch: half-widths 42.0/42.0
+[C6] SR-CHECK Table 9 B8 vs scratch: half-widths 35.5/35.6
+[C6] SR-CHECK Table 9 B16 vs scratch: half-widths 25.3/25.3
+[C6] SR-CHECK Table 9 B2 vs interp: half-widths 100.2/100.2
+[C6] SR-CHECK Table 9 B4 vs interp: half-widths 59.1/59.1
+[C6] SR-CHECK Table 9 B8 vs interp: half-widths 28.0/27.9
+[C6] SR-CHECK Table 9 B16 vs interp: half-widths 32.3/32.2
+[C6] EI relative reduction -200% means the comparator's RBER is about 1/3 of the transfer RBER (if reduction = 1 - ours/comparator): ours/comparator = 3.0
+[C7] SR-CHECK PE10000/T6: FT/RBER reduction vs default (ratio of means) = 93.6%; FT/RBER vs FT/MSE ratio-of-means reduction = 62.0%; FT/RBER / interpolation = 2.13; best of all rows = interp
+[C7] SR-CHECK PE10000/T11: FT/RBER reduction vs default (ratio of means) = 92.9%; FT/RBER vs FT/MSE ratio-of-means reduction = 58.3%; FT/RBER / interpolation = 2.41; best of all rows = interp
+[C7] SR-CHECK PE5000/T11: FT/RBER reduction vs default (ratio of means) = 61.0%; FT/RBER vs FT/MSE ratio-of-means reduction = 17.7%; FT/RBER / interpolation = 4.93; best of all rows = reuse
+[C7] EI source reuse / 13-WL interpolation: {'PE10000/T6': 3.57, 'PE10000/T11': 4.5, 'PE5000/T11': 0.92}
+[C7] SR-CHECK text: 61.0%-93.6% vs default at K=32 (min/max over six targets; three are tabulated)
+[C7] SR-CHECK zero-shot GRU < default: {'PE5000/T11': False, 'PE5000/T9': False, 'PE10000/T11': True, 'PE10000/T4': True, 'PE10000/T6': True, 'PE10000/T9': True} (text: better on four PE10000 targets, worse on two PE5000)
+[C7] SR-CHECK source interp < zero-shot GRU on all six: True
+[C7] SR-CHECK PE5000/T11 reuse 0.327 vs histogram minimum 0.310: (0.327-0.310)/0.310 = 5.48%; rounding range 5.15-5.82% (text 5.35%)
+[C7] EI PE5000/T11 trueABC 0.780 / histogram minimum 0.310 = 2.52 ; FT/RBER 1.759 / trueABC 0.780 = 2.26 (Table 3: 2.25)
+[C7] EI per-WL vs global source references (Source global / Source interp): {'PE5000/T11': 1.41, 'PE5000/T9': 1.39, 'PE10000/T11': 1.28, 'PE10000/T4': 1.32, 'PE10000/T6': 1.29, 'PE10000/T9': 1.27}
+[C7] EI default / Source interp at PE5000: {'PE5000/T11': 12.9, 'PE5000/T9': 12.8}
+[C7] SR-CHECK Table 7 model < default: {'0080/1/T11': False, '009E/5000/T10': True, '009E/5000/T11': True, '00A2/10000/T10': True, '00A2/10000/T11': True, '00A4/15000/T11': True, '00BC/1000/T12': False, '00C1/3000/T12': False}
+[C7] SR-CHECK Table 7 interp < model all eight: True ; model/default for 0080/1/T11 = 94.4
+[C7] SR-CHECK Table 6: MLPpm lower mean RBER than GRU-independent-heads in 4/6 comparisons
+[C7] SR-CHECK Table 6: nocond lower mean RBER than GRU-independent-heads in 6/6 comparisons
+[C7] SR-CHECK Table 6: shared lower mean RBER than GRU-independent-heads in 6/6 comparisons
+[C7] SR-CHECK Table 6: sepc lower mean RBER than GRU-independent-heads in 6/6 comparisons
+[C8] EI reconstruction GRU(5->128,2 layers) + trunk Linear(128,128) + 3 x [Linear(128,128), Linear(128,1)]: 150912 + 16512 + 49923 = 217347 (text 217,347)
+[C8] EI MACs of the same reconstruction (weights only): 215296 (text 215,296); x7 = 1507072 (text 1,507,072)
+[C8] EI MLP reconstructions (encoder Linear(5,w)+Linear(w,w), trunk, heads): w=128 -> 83715 (text 83,715); w=208 -> 219235 (text 219,235)
+[C8] SR-CHECK FP32 bytes 869388 = 849.01 KiB (text 849.0); +14 FP32 constants = 869444 bytes = 849.07 KiB (text 869,444 B, 849.1 KiB); 1 byte/weight = 212.25 KiB (text 212.3)
+[C8] SR-CHECK Table 10 Global six-bin: 14 B / 20 B; break-even ceil(869444/14) = 62104
+[C8] SR-CHECK Table 10 Sparse 2-WL: 24 B / 36 B; break-even ceil(869444/24) = 36227
+[C8] SR-CHECK Table 10 Sparse 4-WL: 40 B / 64 B; break-even ceil(869444/40) = 21737
+[C8] SR-CHECK Table 10 Sparse 8-WL: 72 B / 120 B; break-even ceil(869444/72) = 12076
+[C8] SR-CHECK Table 10 Sparse 16-WL: 136 B / 232 B; break-even ceil(869444/136) = 6393
+[C8] SR-CHECK Table 10 Sparse 49-WL source: 400 B / 694 B; break-even ceil(869444/400) = 2174
+[C8] SR-CHECK Table 10 Dense 248-WL: 1496 B / 2984 B; break-even ceil(869444/1496) = 582
+[C9] BG integral of E_i(r)=Q'/(2 pi eps_i r) over [r_in, r_out] = log((r_out/r_in)**(Q'/(2*pi*epsilon)))
+[C9] BG coaxial/planar (same Q', planar sheet density Q'/(2 pi r_in)) = log(((r_in + t)/r_in)**(r_in/t)) ; limit r_in->oo: 1
+[C9] BG two-layer flat-band shift by direct integration equals the sum form: True
+[C9] EI charge-per-length per one bin shift (sign aside): [2*pi*V_bin*epsilon_1*epsilon_2/log((r_g/r_1)**epsilon_1*(r_1/r_t)**epsilon_2)] -> needs r_t, r_1, r_g, eps_i: all UNKNOWN for this source
+done

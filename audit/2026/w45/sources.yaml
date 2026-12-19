@@ -1,0 +1,180 @@
+# W45 source manifest draft (ISO week 2026-W45, 2026-11-02 Mon .. 2026-11-08 Sun, Asia/Seoul)
+# search_date: 2026-11-19/20 (retrospective; week already over). discovery_date != publication date.
+# Evidence labels: SOURCE_REPORTED / AUTHOR_INTERPRETATION / ENGINEERING_INFERENCE / UNKNOWN / EXTRAPOLATION_ONLY
+# Status: DRAFT for caller review. Nothing committed/pushed. No confidential numbers used in any query.
+#
+# Window summary: 4 new_this_week + 1 archive_gap. full_text 4 (S1, S2, S3, S5), abstract_only 1 (S4).
+# Direct 3D NAND / CTL items inside the window: only S1 (3D NAND read-reference ML, data-level, NOT charge-trap physics).
+# No in-window item on poly-Si channel, GIDL/BTBT in NAND, or CTL retention physics was found that I could verify
+# (see rejected.md). S2 is the closest charge-trapping physics (a-SiO2 = tunnel/blocking oxide analogue).
+# Per rule (1): none of the sources is a VNAND coaxial-geometry paper; S2/S5 are bulk/1-D MOS-level defect physics.
+
+search_provenance:
+  databases: [Crossref REST (filter from-online-pub-date / from-created-date), OpenAlex (partial; daily budget exhausted mid-run), arXiv API (submittedDate window), Europe PMC REST, doi.org]
+  note_openalex: "OpenAlex returned HTTP 429/X-RateLimit-Remaining 0 after ~40 calls; some planned queries were not run. Coverage of Elsevier/IEEE items without Crossref published-online is therefore incomplete (UNKNOWN)."
+  note_access: "www.sciencedirect.com and www.mdpi.com were not scraped (403 for MDPI via curl, no bypass attempted). nature.com serves a cookie-handshake redirect; the only content obtainable was the abstract page."
+
+sources:
+  - id: W45-S1
+    title: "Read-reference voltage adaptation for 3D NAND flash memory via RBER-aware few-shot transfer learning"
+    authors: ["Yingge Li", "Siming Meng", "Haihua Hu"]  # Crossref lists 3 authors (script showed up to 4)
+    venue: "Scientific Reports (Nature Portfolio), open access CC BY-NC-ND (Crossref license URL)"
+    doi: "10.1038/s41598-026-78001-7"
+    publication_date: "2026-11-03"
+    online_date: "2026-11-03"
+    online_date_basis: "Crossref published-online [2026,11,3]; article page 'Published 03 November 2026' (via fetch tool); OpenAlex publication_date 2026-11-03. All agree. Received 2026-07-22, accepted 2026-10-23 (page, via fetch tool)."
+    discovery_date: "2026-11-19 (retrospective search)"
+    selection_class: new_this_week
+    source_access: full_text
+    access_note: "Updated 2026-12-08: the open-access 'Article in Press' PDF (not the final typeset version of record) was obtained from https://www.nature.com/articles/s41598-026-78001-7_reference.pdf with ordinary redirect/cookie handling (27 pages). The earlier abstract_only status (2026-11-19) is superseded."
+    read_ranges: "To be recorded by the section author from the PDF; nothing beyond what is actually read may be claimed."
+    resolve_evidence: "doi.org -> 302 https://www.nature.com/articles/s41598-026-78001-7; Crossref title/authors/online-date match."
+    facts:
+      - {label: SOURCE_REPORTED, loc: "Abstract", text: "Method is few-shot transfer learning that adapts read-reference voltage prediction for 3D NAND flash using RBER-aware (rather than MSE-based) checkpoint selection."}
+      - {label: SOURCE_REPORTED, loc: "Abstract", text: "Average RBER reduction vs a training-from-scratch baseline reported as 83.0% (95% CI 67.2-98.8%)."}
+      - {label: SOURCE_REPORTED, loc: "Abstract", text: "RBER-based vs MSE-based checkpoint selection on the same fine-tuning trajectories: 42.1% reduction (95% CI 34.7-49.5%)."}
+      - {label: SOURCE_REPORTED, loc: "Abstract", text: "Design: one characterized source condition, six target conditions, five random seeds, total budget of two target wordlines; paired experiment with 32 target training records and 13 validation wordlines."}
+      - {label: SOURCE_REPORTED, loc: "Abstract", text: "Direct target-wordline interpolation had lower mean restricted RBER than the proposed framework in all 24 matched-budget comparisons (authors state this limitation)."}
+    key_conditions: "Chip vendor, layer count, P/E cycles, retention time, temperature, voltage offsets/units: NOT stated in the abstract (UNKNOWN; not read)."
+    why_fits: "Only 3D NAND reliability-adjacent item verifiably online inside W45. Read-reference (Vref) adaptation addresses Vt-distribution shift from retention/cycling at wordline level."
+    vnand_directness: "Direct for 3D NAND (device class), but data-driven read-voltage tuning; no coaxial/cylindrical physics, no CTL mechanism."
+    extrapolation_warnings:
+      - "ML calibration result on one source and six target conditions; it is not a physical retention or Vt-shift model (EXTRAPOLATION_ONLY beyond the tested conditions)."
+      - "Abstract numbers are statistics of the authors' own benchmark; not a product-level RBER claim. Do not state a physical mechanism from this paper."
+      - "Fetch tool is a summarizer; abstract figures should be re-checked against the page before publication."
+    overlap_check: "Not in used_sources.md (W40-W44); not found in origin/main reports/knowledge/audit by DOI or title; not in origin/reliability-w41/42/43. Unrelated to W42 10.3390/eng7100563 (different paper)."
+
+  - id: W45-S2
+    title: "Statistically Robust Characterization of Polaron and Bipolaron Intrinsic Traps in Amorphous Silica Reveals the Role of Network Flexibility in Electron Localisation"
+    authors: ["Robin Delhomme", "Jonathon Cottom", "Emilia Olsson"]
+    venue: "arXiv preprint (cond-mat.mtrl-sci), v1, not peer-reviewed as read"
+    arxiv_id: "2611.04652"
+    doi: "10.48550/arXiv.2611.04652 (arXiv-issued DOI; resolves at doi.org to arxiv.org/abs; not independently in Crossref)"
+    publication_date: "2026-11-03 (arXiv v1 submitted/published 2026-11-03T10:39:16Z; PDF stamp 3 Nov 2026; manuscript dated 4 Nov 2026)"
+    online_date: "2026-11-03"
+    online_date_basis: "arXiv API <published>; no journal version known (UNKNOWN whether later published)."
+    discovery_date: "2026-11-19"
+    selection_class: new_this_week
+    source_access: full_text
+    read_ranges: "arXiv PDF (v1) via pdftotext (quarantine copy, not in repo): main text chars ~0-43,893 (abstract, Intro, Methods, Results IIIA-IIIB start, Table I/II) and ~59,329-75,109 (precursor-score Table IV, Discussion IV, Conclusion). NOT read: ~43,893-59,329 (two-electron details, descriptors, Table III, Figs 3-7) and the Supplementary Information (~75,109-end). All figures: not read (captions only where printed). See fulltext_notes_W45-S2.md."
+    resolve_evidence: "arXiv API id_list=2611.04652 -> title/authors/published match; doi.org/10.48550/arXiv.2611.04652 -> 302 arxiv.org/abs/2611.04652."
+    facts:
+      - {label: SOURCE_REPORTED, loc: "Sec. II A + Table I", text: "2512 classical melt-quench a-SiO2 models (192 atoms, 64 SiO2 units) -> 1865 defect-free after PBE -> 200-model representative subset for HSE06 electron-trapping calculations."}
+      - {label: SOURCE_REPORTED, loc: "Table II / Sec. III A", text: "1 e-: 185 of 200 cells trap; 174 edge-centred polarons (Ed) with trap depth 3.1-4.3 eV below CBM; 15 non-trapping."}
+      - {label: SOURCE_REPORTED, loc: "Sec. III A", text: "Ed trap relaxes the trapping O-Si-O angle to 143-179 deg (avg 164) and elongates the two Si-O bonds from avg 1.64 to 1.80 angstrom."}
+      - {label: SOURCE_REPORTED, loc: "Table II / Sec. III B", text: "2 e-: 195 of 200 cells form bipolarons; dominant bi-Si3 (136 cells, 3.0-4.4 eV) with Si-O bond rupture; Si-Si bonded bipolarons deeper (4.5-5.8 eV Ed/F-only; 5.4-6.5 eV with Si3)."}
+      - {label: SOURCE_REPORTED, loc: "Sec. IV A", text: "Earlier single-descriptor rule (O-Si-O >= 132 deg) would correctly predict only 5 of the 174 polaron traps; smallest precursor angle in this dataset is 111 deg."}
+      - {label: SOURCE_REPORTED, loc: "Table IV / Sec. III E", text: "5-descriptor composite precursor score ranks the true Ed precursor first in 60% of cells (angle alone: 35%); all Ed precursors within top 40 of 384 candidate sites (angle alone: top 113)."}
+      - {label: AUTHOR_INTERPRETATION, loc: "Sec. IV C", text: "Calculated bipolaron depth ranges are consistent with optical bands at 3.7, 4.7 and 6.4 eV; authors say definitive assignment needs explicit optical-transition calculations."}
+    key_conditions: "Bulk defect-free a-SiO2, 192-atom cells, 0 K DFT, HSE06 (25% exact exchange, screening 0.11 bohr^-1), Gamma point, charged-cell corrections (Lany-Zunger, eps_static 3.88; avg +0.27 eV q=-1, +1.09 eV q=-2), no electric field, no interface, no temperature."
+    why_fits: "Atomistic electron trapping/defect generation in SiO2, the dielectric class used as tunnel/blocking oxide and interfacial oxide in charge-trap and HV devices; paper itself names charge trapping, SILC and TDDB as the reliability context."
+    vnand_directness: "Indirect. Bulk amorphous SiO2 DFT; no ONO stack, no Si3N4 trap layer, no cylindrical channel hole geometry, no field. Cannot be used as a VNAND CTL or tunnel-oxide field model."
+    extrapolation_warnings:
+      - "Authors state quench-rate dependence of the high-strain tail (Fig. 8) and say it is too early to estimate precursor concentrations from melt-quench models."
+      - "Trap depths are DFT HSE06 eigenvalue/relaxation results at 0 K without field; do not convert to retention time or TDDB lifetime (EXTRAPOLATION_ONLY)."
+      - "Preprint v1; unreviewed. Evidence grade for engineering use: C (physically consistent computational hypothesis)."
+    overlap_check: "arXiv id and title absent from used_sources.md and origin/main; related by theme (oxide/nitride electron trapping) to W41 arXiv 2610.06173 / 2610.11643 (a-Si3N4) but different material, authors and system."
+
+  - id: W45-S3
+    title: "Fluorine surface engineering for Vt control and memory window boost in HZO FeFET toward high-performance, energy-efficient in-memory computing"
+    authors: ["Kyungsoo Park", "Sangmyun Lim", "Sangkuk Han", "Jihoon Choi", "Minhyuk Kim", "Jinho Ahn", "Changhwan Choi"]
+    venue: "Nano Convergence (Springer Nature/BMC), vol 13 issue 1, open access CC BY-NC-ND"
+    doi: "10.1186/s40580-026-00573-x"
+    pmcid: "PMC13737376"
+    pmid: "42981003"
+    publication_date: "2026-11-04"
+    online_date: "2026-11-04"
+    online_date_basis: "Crossref published-online [2026,11,4]; Europe PMC firstPublicationDate = electronicPublicationDate 2026-11-04. Agree."
+    discovery_date: "2026-11-19"
+    selection_class: new_this_week
+    source_access: full_text
+    read_ranges: "Europe PMC JATS fullTextXML (PMC13737376) converted to plain text; read: Device design and experimental process (all, ~4.5k chars), Result and discussion chars ~0-15,500 and ~22,800-28,200 (of ~38.5k), Conclusion (all). NOT read: Result chars ~15,500-22,800 (energy discussion tail) and ~28,200-38,544 (synaptic/NeuroSim). Figures not viewed (JATS text only; captions read). See fulltext_notes_W45-S3.md."
+    resolve_evidence: "doi.org -> 302 link.springer.com/article/10.1186/s40580-026-00573-x; Europe PMC DOI query hitCount 1 (PMC13737376, isOpenAccess Y); Crossref match."
+    facts:
+      - {label: SOURCE_REPORTED, loc: "Device design (Fig. 1c text)", text: "Gate stack ~10 nm HZO on ~1.5 nm chemical SiO2 IL; FST = CF4 plasma on IL, 400 mTorr, 100 sccm, 200 W, 60 s; HZO by thermal ALD at 330 C; W 35 nm; PMA 550 C 30 s."}
+      - {label: SOURCE_REPORTED, loc: "Result A / Fig. 2b text", text: "IL O 1s sub-oxide fraction 14.64% (REF) -> 8.57% (FST); authors interpret as less oxygen-deficient/defective interfacial bonding, explicitly not a direct Vo count."}
+      - {label: SOURCE_REPORTED, loc: "Result B / Fig. 3a-b text", text: "FST: ~+0.5 V Vt shift; memory window 1.1 V -> 1.6 V (DC dual sweep -3.5 to 4 V, VD=0.1 V, constant-current criterion 1e-7*W/L A; W/L = 40/10 um); 0 V leakage ~x40 lower (800 nA vs 34 uA, 10 devices)."}
+      - {label: SOURCE_REPORTED, loc: "Result B text", text: "Authors note clockwise (charge-trapping) hysteresis dominates at small sweep amplitudes, anti-clockwise (ferroelectric) hysteresis appears at larger sweeps."}
+      - {label: SOURCE_REPORTED, loc: "Reliability section / Fig. 5b-c text", text: "Endurance: +/-4 V, 1 us plateau PUND pulses, states distinguishable to 1e8 cycles; LVT drifts up and HVT drifts down with cycling (MW narrowing) in both REF and FST; D2D check on 4 REF + 4 FST devices at 1e7 cycles."}
+      - {label: SOURCE_REPORTED, loc: "Reliability section / Fig. 5d text", text: "Retention measured to 1e5 s at room temperature after +/-4 V 1 us programming; authors linearly extrapolate on log time to >10 years (room temperature)."}
+      - {label: AUTHOR_INTERPRETATION, loc: "Reliability section", text: "MW narrowing attributed to polarization fatigue and interfacial charge trapping/screening; not separated experimentally."}
+    key_conditions: "Planar Si FeFET (HZO MFIS), room temperature, ambient, limited device counts (10 for D2D MW/leakage; 4+4 for endurance D2D), retention measured only to 1e5 s."
+    why_fits: "Memory-window/Vt-shift, interface-trap passivation, endurance and retention extrapolation in a charge-assisted nonvolatile memory transistor; supplies a worked example of retention extrapolation limits."
+    vnand_directness: "Indirect. Ferroelectric HZO planar FeFET, not charge-trap NAND and not cylindrical. Relevant only as a contrast case (trap-assisted window loss) and for extrapolation hygiene."
+    extrapolation_warnings:
+      - ">10-year retention is a log-time linear extrapolation from 1e5 s at room temperature, with no temperature acceleration and no mechanism-equivalence test (EXTRAPOLATION_ONLY)."
+      - "Ion and Ioff both fall with FST; authors state a read-speed trade-off and that mobility was not independently extracted."
+      - "Application target is analog in-memory computing; do not map ~0.5 V shifts to NAND cell Vt."
+    overlap_check: "DOI/title/PMCID absent from used_sources.md and origin/main; related theme only to W41 HZO items (10.1007/s44275-026-00054-7, arXiv 2610.20154), different devices."
+
+  - id: W45-S4
+    title: "Prediction of Deep Neural Network for TCAD Analysis of Degradation Induced by Near-Interface Displacement Defects in 4H-SiC MOSFETs"
+    authors: ["Gibeom Park", "Jungsik Kim"]
+    venue: "Electronics (MDPI), vol 15 issue 21, open access CC BY 4.0 (Crossref license URL)"
+    doi: "10.3390/electronics15215130"
+    publication_date: "2026-11-05"
+    online_date: "2026-11-05"
+    online_date_basis: "Crossref published-online [2026,11,5]; OpenAlex publication_date 2026-11-05 (agrees). MDPI landing page not readable (HTTP 403 to curl; no bypass)."
+    discovery_date: "2026-11-19"
+    selection_class: new_this_week
+    source_access: abstract_only
+    access_note: "Abstract text taken from the Crossref-deposited abstract (publisher metadata). Full text is OA by license but the MDPI host returned 403 to automation and no PMC/Europe PMC copy was found (hitCount 0). Tables/figures/equations NOT read."
+    read_ranges: "Crossref JATS abstract only (~1.5k chars)."
+    resolve_evidence: "doi.org -> 302 https://www.mdpi.com/2079-9292/15/21/5130; Crossref title/authors/online-date match; Crossref link lists /pdf (not fetched)."
+    facts:
+      - {label: SOURCE_REPORTED, loc: "Abstract", text: "TCAD study of near-interface displacement defects (radiation-induced; space/nuclear context) in a 4H-SiC MOSFET, modelled as acceptor-like traps with varied energy level, concentration, depth, lateral position and distribution width."}
+      - {label: SOURCE_REPORTED, loc: "Abstract", text: "Outputs analyzed: threshold voltage (Vth), transconductance (gm), on-current (Ion); degradation is largest at the channel entrance and at the JFET-region edge."}
+      - {label: SOURCE_REPORTED, loc: "Abstract", text: "A small gap between the trap region and the oxide/SiC interface strongly reduces degradation; center depth matters little while the trap region reaches the interface."}
+      - {label: SOURCE_REPORTED, loc: "Abstract", text: "Shallow-level traps reduce Ion without shifting Vth; only deep-level traps cause an actual Vth shift."}
+      - {label: SOURCE_REPORTED, loc: "Abstract", text: "DNN models predict degradation for new TCAD conditions and outperform grid interpolation and other regression models (as claimed by authors; no numbers read)."}
+    key_conditions: "Numeric trap parameters, device dimensions, voltages, DNN architecture/errors: NOT read (UNKNOWN)."
+    why_fits: "Covers HV-class SiC power MOSFET reliability (trap energy/position vs Vth/Ion), the W45 HV-device track; qualitative trap-level dependence parallels oxide-trap Vth-shift reasoning."
+    vnand_directness: "None (4H-SiC planar power MOSFET, radiation-defect TCAD). Included only for HV/trap-physics coverage."
+    extrapolation_warnings:
+      - "Simulation-only (TCAD with assumed trap models); DNN accuracy is within the simulated parameter ranges, not validated on hardware as far as the abstract states."
+      - "Radiation displacement defects, not bias-stress TDDB/BTI; do not transfer to NAND or to field-driven wear-out."
+    overlap_check: "Not in used_sources.md; W40 'SiC PWM TDDB' (10.1088/1361-6463/ae9c4e) and W41 SiC items are different papers. Not in origin/main."
+
+  - id: W45-S5
+    title: "RASP: Reliability ab initio simulation package of MOSFETs based on all-state model"
+    authors: ["Xinjing Guo", "Menglin Huang", "Shiyou Chen"]
+    venue: "arXiv:2603.12042v1 (cond-mat.mtrl-sci) = preprint of Microelectronics Reliability article (Elsevier, vol 187, art. 116340, issue 2026-12, PII S0026271426003446)"
+    arxiv_id: "2603.12042"
+    doi: "10.1016/j.microrel.2026.116340 (journal version); arXiv DOI 10.48550/arXiv.2603.12042"
+    publication_date: "arXiv v1 2026-03-12 (verified). Journal issue date 2026-12 (Crossref issued); Crossref created 2026-11-02, deposited 2026-11-02T14:00Z. Journal ONLINE date: UNKNOWN (Crossref has no published-online; Elsevier API step skipped, no ELSEVIER_API_KEY; ScienceDirect not scraped)."
+    online_date: "2026-03-12 (arXiv preprint, the version actually read). Journal VOR online date UNKNOWN."
+    online_date_basis: "Selected as archive_gap on the verified arXiv date. Crossref 'created' is NOT the publication date. If the VOR went online 2026-10-26..11-01 the W44 agent could also claim it; if 2026-11-02..08 it would be in-window. Not resolvable with the permitted paths."
+    discovery_date: "2026-11-19 (journal record found via window search of Crossref created-date; arXiv preprint found via arXiv API)"
+    selection_class: archive_gap
+    source_access: full_text
+    access_note: "Full text = arXiv v1 PDF, NOT the Elsevier version of record; differences between v1 and VOR not checked (UNKNOWN). Journal full text not accessed."
+    read_ranges: "arXiv PDF v1 via pdftotext non-layout (quarantine copy): chars ~0-10,081 (abstract+intro), ~70,948-72,888 and ~73,369-76,861 (Sec. VII B all-state example), ~85,371-88,710 (Sec. VII C classes, VII D), ~93,414-98,216 (Conclusion + data availability). NOT read: Sec. II-VI formalism (equations), Table I parameter list, Figs 1-13 content, Supplement. See fulltext_notes_W45-S5.md."
+    resolve_evidence: "doi.org/10.1016/j.microrel.2026.116340 -> 302 linkinghub.elsevier.com PII S0026271426003446; Crossref title/authors match; sciencedirect_lookup.py: crossref ok, elsevier_api skipped (no key); arXiv API id_list/search matches title+authors, published 2026-03-12; doi.org/10.48550/arXiv.2603.12042 -> arxiv.org/abs."
+    facts:
+      - {label: SOURCE_REPORTED, loc: "Abstract / Intro", text: "RASP implements an 'all-state' defect model: all configurations of a defect in amorphous gate dielectric plus all nonradiative multiphonon (NMP) and thermal transitions, vs two-/four-state models; inputs from ab initio calculations."}
+      - {label: SOURCE_REPORTED, loc: "Intro", text: "Neutral oxygen vacancy VO has four configurations and +1 VO has seven in a-SiO2 (citing the authors' earlier work, ref [22])."}
+      - {label: SOURCE_REPORTED, loc: "Sec. VII D", text: "VO concentration used in simulations is 8e17 cm^-3, stated as within experimental 1.0e16-1.0e18 cm^-3; comparison with experimental data (refs 52,53) leads authors to call VO a non-negligible NBTI source."}
+      - {label: SOURCE_REPORTED, loc: "Sec. VII C (Fig. 12 text)", text: "Across ten O sites VO falls into three classes: inactive (transition level far below Si-VBM), quasi-permanent (slow recovery), fast transient (near Si-VBM)."}
+      - {label: SOURCE_REPORTED, loc: "Sec. VII A", text: "Two-state treatment of a VO with (+/0) level 2.1 eV below Si-VBM gives negligible Vth; authors say only defects with levels in a window near Si-VBM can capture/emit from the channel."}
+      - {label: SOURCE_REPORTED, loc: "Conclusion", text: "Performance claims: 10,000 defects in 87 ms (NMP rate) and 10,000 defects in 1.5 s (master equations); software and data 'available on request'."}
+      - {label: AUTHOR_INTERPRETATION, loc: "Conclusion", text: "Conclusion contradicts prior four-state-model studies on VO; authors say defects such as hydrogen bridges and hydroxyl-E centers likely need the all-state model too (not simulated here)."}
+    key_conditions: "1-D a-Si/SiO2 MOS device, pMOS NBTI stress/recovery, VO only; stress/recovery parameter table not read; comparison to Comphy-published data (refs 52,53), not new measurements."
+    why_fits: "Defect-centric charge-trapping/BTI model with hooks for memory and power devices (authors' words); relevant to oxide-trap Vth-shift and recovery reasoning for HV transistor BTI and as companion to S2 (a-SiO2 defect physics)."
+    vnand_directness: "Indirect/none: planar 1-D MOS electrostatics, a-SiO2 only; no Si3N4 trap layer, no cylindrical coaxial electrostatics (rule 1: do not reuse planar E=V/t outputs for VNAND)."
+    extrapolation_warnings:
+      - "arXiv preprint, not VOR; simulation of one defect species; validation is comparison to literature data on one stress case."
+      - "Software/data not public ('on request'): reproducibility UNKNOWN."
+      - "Evidence grade: B- at best for NBTI-in-SiO2; D for any VNAND use."
+    overlap_check: "DOI, arXiv id and title absent from used_sources.md and origin/main (earlier 'RASP' hits were substring matches of other words, verified none relevant). Not in reliability-w41/42/43. W44 agent collision risk if VOR online date falls 2026-10-26..11-01 (UNKNOWN)."
+
+selection_summary:
+  new_this_week: [W45-S1, W45-S2, W45-S3, W45-S4]
+  archive_gap: [W45-S5]
+  full_text: [W45-S1, W45-S2, W45-S3, W45-S5]
+  abstract_only: [W45-S4]
+  direct_nand_items_in_window: "1 (W45-S1, data-level). No verifiable in-window item on CT/poly-Si/GIDL/CTL retention physics for 3D NAND."
+
+recheck_2026-12-08:
+  crossref: "S1 2026-11-03, S3 2026-11-04, S4 2026-11-05 published-online unchanged; S5 journal record still has no published-online (issue 2026-12)."
+  arxiv: "2611.04652 v1 only (2026-11-03); 2603.12042 v1 only (2026-03-12)."
+  extra_search: "Crossref online-date window search (8 queries) found no further usable NAND/CTL article; 10.1002/advs.78296 is a cover item for 10.1002/advs.77390 (online 2026-08-24) and was not used."

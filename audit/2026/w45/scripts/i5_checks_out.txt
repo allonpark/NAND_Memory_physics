@@ -1,0 +1,72 @@
+# re-run 2026-12-20 with review round 1 additions (R1-M2, R1-m6, R1-m1)
+sympy 1.14.0
+[1a] SR-CHECK sheet sigma at x_n from Eq.(4): sigma*(-t_ox + x_n)/epsilon_ox  == -sigma/Cox*(1-x_n/t_ox): True
+[1b] SR-CHECK equals -(sigma/eps)*(t_ox-x_n): True
+[1c] SR-CHECK interface sheet at x=0 -> -sigma*t_ox/epsilon_ox (source: -Q_it/C_ox)
+[1d] EI  dimension of q_T,n/C_ox with q in C and C_ox in F/m^2: meter**2*volt -> needs division by an area (e.g. W*L from Table I) to give volts
+[1e] EI  q_T,n/(C_ox*A) -> volt
+[2a] SR-CHECK Eq.(9) from Eq.(8): True
+[2b] SR-CHECK Eq.(10): k_e = C_p*N_v*exp((-E_T + E_v)/(T*k_B)) ; E_F cancels: True
+[3a] SR-CHECK Eq.(29)^T equals generator built from rates: True
+[3b] SR-CHECK row sums of A are zero: [0, 0, 0, 0]
+[3c] SR-CHECK Eq.(28) first line equals (P*A)_n1: True
+[3d] SR-CHECK f = [kT_n1n2, kc_n1c1, kc_n1c2] (source: k_T^{n1->n2}, k_c^{n1->c1}, k_c^{n1->c2})
+[3e] SR-CHECK printed A'^T equals derived reduced matrix: True
+[3f] SR-CHECK dim ker(A^T) = 1 (source: 1); rank(A) = 3 (source: 3)
+[3g] SR-CHECK Eq.(34) steady state equals normalized null vector: True
+[3h] SR-CHECK row sums of exp(tA) at t=0.01 (mpmath.expm): ['1.0', '1.0', '1.0', '1.0']
+[4a] SR-CHECK Fig.5 site (4 neutral, 3 charged): NMP capture, NMP emission, thermal(neutral), thermal(charged) = (12, 12, 6, 3) (source: 12, 12, 6, 3)
+[4b] SR-CHECK Fig.8 site (4 neutral, 2 charged): NMP pathways = 8 (source: 8); thermal pairs = 6 1
+[4c] EI  thermal counts 6 and 3 are unordered pairs; as directed rates they are 12 and 6
+[4d] SR-CHECK states per site in the Fig.5 case: 4+3 = 7 ; generator size 7x7
+[5a] SR-CHECK Eq.(37) first line equals MFPT of 1 <-> 1* -> 0: True
+[5b] EI  tau_th(1->1*)/tau_th(1*->1) with equal attempt frequency nu = exp((-E_1 + E_1s)/(T*k_B)) (source second line: exp((E(1*)-E(1))/kBT))
+[5c] SR-CHECK Eq.(38): tau_e(1->0*)/tau_e(0*->1) = k_c/k_e from Eq.(9) = exp((-E_F + E_T)/(T*k_B)) (source: exp((E_T-E_F)/kBT))
+[6] EI  two-state steady state (P_neutral, P_charged) = [k_e1/(k_c1 + k_e1), k_c1/(k_c1 + k_e1)]
+[7a] SR-CHECK T = 398.15 K = 125 degC; kT = 34.3099 meV
+[7b] FIG  E_stress/E_relax = 4.7/1.08 = 4.352
+[7c] SR-CHECK N_T = 1.40e+17 cm^-3 within 1e16..1e18: True
+[7c] SR-CHECK N_T = 2.10e+17 cm^-3 within 1e16..1e18: True
+[7c] SR-CHECK N_T = 8.00e+17 cm^-3 within 1e16..1e18: True
+[7d] SR-CHECK ratio of N_T values used: Fig.12/Fig.7b = 1.500 ; text VII D/Fig.12 = 3.810
+[7e] EI  k_T(0.87 eV)/k_T(0.99 eV) at 398.15 K, equal nu: 33.03
+[7f] EI/EXTRAPOLATION_ONLY slow-down of a 0.87 eV thermal step from 398.15 K to 300 K (TST, same nu): 4008.
+[7g] FIG  Fig.7b two-state: sim |dVth| peak ~1e-7 V vs exp ~5e-4..6e-3 V -> gap >= 3.70 decades (by-eye)
+[8a] EI  planar, uniform N_T=8e17 cm^-3, all +1, per t_ox^2 [nm^2]: 0.0018559*volt (epsilon_r = 3.9 ASSUMED, not from source)
+[8b] EI  value per nm^2 = 1.8559e-03 V, u_c = 2.75e-05 V (only epsilon_r uncertainty, rectangular +/-0.1, k=1)
+[8c] EI  t_ox = 1 nm (illustrative, source t_ox UNKNOWN): dV_full = 1.856e-03 V
+[8c] EI  t_ox = 2 nm (illustrative, source t_ox UNKNOWN): dV_full = 7.424e-03 V
+[8c] EI  t_ox = 3 nm (illustrative, source t_ox UNKNOWN): dV_full = 1.670e-02 V
+[8c] EI  t_ox = 5 nm (illustrative, source t_ox UNKNOWN): dV_full = 4.640e-02 V
+[8b'] EI relative standard uncertainty from epsilon_r only: 1.48 %
+[8e] EI  LEVEL-1 proportionality dV ~ N_T: 8e17 / 1e16 = 80.0 (dV smaller by this factor if N_T were 1e16 cm^-3)
+[8d] EI  the full-occupancy bound scales as N_T*t_ox^2 and is an upper bound for a uniform profile; the source's fraction of charged defects is not tabulated
+[9a] BG  integral of E_i(r) from r_in to r_out equals Q'/(2 pi eps_i) ln(r_out/r_in): True
+[9b] BG  planar weight (1 - x/t_ox) vs coaxial ln(r_g/r_t)/ln(r_g/r_ch), r_t = r_ch + u t:
+      r_ch/t = 1/2 | u=1/4: coax 0.631 / planar 0.750; u=1/2: coax 0.369 / planar 0.500; u=3/4: coax 0.166 / planar 0.250
+      r_ch/t = 1 | u=1/4: coax 0.678 / planar 0.750; u=1/2: coax 0.415 / planar 0.500; u=3/4: coax 0.193 / planar 0.250
+      r_ch/t = 2 | u=1/4: coax 0.710 / planar 0.750; u=1/2: coax 0.450 / planar 0.500; u=3/4: coax 0.215 / planar 0.250
+      r_ch/t = 5 | u=1/4: coax 0.732 / planar 0.750; u=1/2: coax 0.477 / planar 0.500; u=3/4: coax 0.233 / planar 0.250
+      r_ch/t = 20 | u=1/4: coax 0.745 / planar 0.750; u=1/2: coax 0.494 / planar 0.500; u=3/4: coax 0.245 / planar 0.250
+[9c] BG  limit r_ch/t -> oo of w_coax at u: 1 - u
+done
+
+======== R1-M2 radius-class split: field confound and stack/sheet-position dependence (background)
+single layer, equal V: channel-surface field coax/planar = 1/g(x) = x/ln(1+x): x=1/2: 1.233, x=1: 1.443, x=2: 1.820
+  r_ch/t = 1 vs 2 at equal V: surface-field ratio small/large radius = 1.170 (injection J, fluence and recovery kinetics differ unless E is matched)
+  r_ch/t = 2 vs 4 at equal V: surface-field ratio small/large radius = 1.101 (injection J, fluence and recovery kinetics differ unless E is matched)
+  multilayer dV_FB(sheet in tunnel oxide) = sigma*(r_ch + s*t_T)*(log((r_ch + t_T)/(r_ch + s*t_T))/eps_T + log((r_ch + t_N + t_T)/(r_ch + t_T))/eps_N + log((r_ch + t_B + t_N + t_T)/(r_ch + t_N + t_T))/eps_B)
+  planar limit r_ch -> oo: True
+  illustrative stack t_T:t_N:t_B = 1:1:1, eps_r 3.9/7.5/3.9 (dimensionless example only):
+    r_ch/t_T = 1 vs 2: dV_FB ratio small/large radius at s = 0, 0.5, 1: 0.766, 0.850, 0.892 (single-layer g-ratio with x = t_T/r_ch: 0.855)
+      coax/planar at r_ch/t_T = 1: s = 0 0.473, s = 1 0.656
+    r_ch/t_T = 2 vs 4: dV_FB ratio small/large radius at s = 0, 0.5, 1: 0.824, 0.870, 0.898 (single-layer g-ratio with x = t_T/r_ch: 0.909)
+      coax/planar at r_ch/t_T = 2: s = 0 0.618, s = 1 0.736
+  => the predicted radius-class ratio depends on the whole stack and on the sheet position s; with s unknown it is an interval (endpoints s = 0 and s = 1), not the single-layer g(x) ratio
+
+======== R1-m6 Eq. (5)-type planar estimate vs exact coaxial point-charge lever arm (background)
+  exact coaxial capacitance (C_ox*A = 2 pi eps L/ln(r_g/r_ch))   exact/planar at x=1, u=1/2: 0.830 ; x=1/2, u=1/2: 0.899
+  channel-side area (A = 2 pi r_ch L, C_ox = eps/t)              exact/planar at x=1, u=1/2: 0.575 ; x=1/2, u=1/2: 0.729
+  gate-side area (A = 2 pi r_g L, C_ox = eps/t)                  exact/planar at x=1, u=1/2: 1.151 ; x=1/2, u=1/2: 1.094
+  => Eq. (5) applied to a cylinder overestimates the mid-oxide contribution only if C_ox*A is the exact coaxial capacitance or is taken on the channel-side area; on the gate-side area it underestimates
+  (m1) same-Q' weight w = 0.415 < 1-u = 0.5; same-sigma weight (1+xu)w = 0.623 > 0.5; absolute same-sigma coax/planar dV = (1+xu)ln((1+x)/(1+xu))/(x(1-u)) = 0.863 < 1  (x = 1, u = 1/2)

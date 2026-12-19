@@ -1,0 +1,39 @@
+sympy 1.14.0
+[1] window 2026-11-02 .. 2026-11-08 -> {1: 'new_this_week', 2: 'new_this_week', 3: 'new_this_week', 4: 'new_this_week', 5: 'archive_gap'}
+[1] full_text 4 / 5 ; abstract_only 1 / 5
+[1] search/verify 2026-11-19 is 11 days after window end
+[1] search/verify 2026-11-20 is 12 days after window end
+[1] items written 2026-12-08 is 30 days after window end
+[1] issue date 2026-12-20 is 42 days after window end
+[2] dV = log(((r_in + t)/r_in)**(Qp/(2*pi*epsilon))) ; E(r_in)/(V/t) = x/log(x + 1) ; E(r_out)/(V/t) = x/((x + 1)*log(x + 1))
+[2] x - ln(1+x) > 0 and ln(1+x) - x/(1+x) > 0 for x > 0  =>  E(r_in) > V/t > E(r_out); planar limit 1 1
+[2] units E: volt/meter ; dV: volt
+[3] g(x)=ln(1+x)/x at x=0.1,0.5,1,2: [0.9531, 0.8109, 0.6931, 0.5493] (item 2 C11: 0.953, 0.811, 0.693; item 4 lambda ratio 0.8109, 0.6931, 0.5493; item 3 g_IL)
+[3] item 3 example a=0.2, b=0.5: g_FE = 0.6966 , 1/(1+a) = 0.8333 , g_IL = 0.9116
+[3] g_FE*(1+a) == ln(1+y)/y with y=b/(1+a): True -> g_FE < 1/(1+a) < g_IL < 1 for all a, b > 0
+[4] w_item5(r_ch, t=x*r_ch, u=s) - w_item4(x, s) simplifies to 0
+[4] x = 1 (r_ch/t = 1): w = [0.6781, 0.4150, 0.1926] vs planar 0.75, 0.5, 0.25 (item 4 table 0.6781/0.4150/0.1926; item 5 C11 0.678/0.415/0.193)
+[4] r_ch/t = 5 (x = 1/5): w = [0.732, 0.477, 0.233] (item 5: 0.732, 0.477, 0.233); limit x->0: 1 - s
+[4] d w/ds at s=0: -x/log(x + 1) = -x/ln(1+x) (item 4: slope steeper by x/ln(1+x))
+[4] h(s)=ln(1+xs)-s ln(1+x): h(0)=h(1)=0, h''=-x^2/(1+xs)^2 < 0  =>  w_coax < 1 - s on 0 < s < 1
+[4] equal sigma at r_in: dV_coax/dV_planar = log(x + 1)/x ; product with E(r_in)/(V/t): 1
+[4b] x=1, s=1/2: same-Q' weight w = 0.4150 < 0.5 ; same-sigma weight (1+xs)w = 0.6226 > 0.5 ; absolute same-sigma coax/planar shift = 0.8630 < 1
+[4b] limit x->0 of (1+xs)w and of the absolute ratio: 1 - s , 1
+[5] item 1: AF = 272.7 ; conditional Arrhenius Ea = 1.099 eV ; 24 comparisons = 6 x 4 = 24
+[5] item 1: default/interp 4.512/0.350 = 12.9 ; source reuse/interp PE10000/T6 2.519/0.705 = 3.57
+[6] item 3: I_crit = 0.400000000000000 uA ; 0.8 uA / I_crit = 2 ; 34/0.8 = 42.5
+[6] item 3: 10 y = 3.156e+8 s ; decades beyond 1e5 s = 3.50 ; 6.5 V / 11.5 nm = 5.652 MV/cm
+[7] item 4: kT/q(300 K) = 25.852 mV ; lambda at 0.3, 1, 3 MV/cm = [0.862, 0.259, 0.0862] nm ; 2 ln 9 = 4.394 ; kT ln(10,100,1000) at 300 K = [0.0595, 0.119, 0.179] eV
+[8] item 5: 398.15 K = 125.000000000000 degC ; kT = 34.31 meV ; exp(0.12/kT) = 33.0 ; 0.87 eV step 398.15->300 K slower by 4.01e+3
+[8] item 5: q N_T (1 nm)^2/(2*3.9*eps0) = 0.001856 V per nm^2 ; x4 = 7.42 mV ; x9 = 16.7 mV ; N_T ratios 3/2 3.81 ; 8e17/1e16 = 80
+[9] item 2: cell volume = 2825. A^3 ; 9.1e18 x V = 0.0257 per cell ; x200 = 5.14 ; 133/174 = 76.4 % ; 189/195 = 96.9 % ; 1 of 185 one-electron traps breaks a bond
+[10] quoted strings checked: 154 ; missing in item text: []
+[11] ko paragraphs: 349 en: 349 ; ko not followed by en: 0 ; en without preceding ko: 0
+[11] head pairs: 25 / 25
+[11] tail pairs: 141 / 141
+[12] ids: 14 duplicates: [] ; TOC entries: 14 ; TOC targets present in order: True
+[13] own supplementary-table headings in page order: ['1', '2', '3', '4', '5', '6']
+[13] numeric 'Supplementary Table n' references found: ['1', '1–5', '1–6', '2', '3', '4', '5', '6'] ; source-SI references kept as printed: item 2 'S1–S5', item 5 'I–III'
+[14] forbidden-pattern hits in head/tail: {'\\bPASS\\b': 9}
+[15] distinct doi.org links in Sources: 6 ['10.1016/j.microrel.2026.116340', '10.1038/s41598-026-78001-7', '10.1186/s40580-026-00573-x', '10.3390/electronics15215130', '10.48550/arXiv.2603.12042', '10.48550/arXiv.2611.04652']
+done

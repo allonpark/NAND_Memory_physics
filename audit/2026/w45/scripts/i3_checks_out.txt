@@ -1,0 +1,328 @@
+# command: venv_sympy python -I i3_checks.py   (re-run 2026-12-20, review round 1: C8 re-read on the native embedded image, tick-0 reference)
+sympy 1.14.0
+
+======== C1 nominal average field quoted by the source (planar V/t, authors' 'nominal')
+6.5 V / (10 nm + 1.5 nm) = 5.65217 MV/cm  (source: ~5.65 MV/cm)
+
+======== C2 0 V leakage ratio (Fig. 5c averages, 10 devices each)
+34 uA / 0.8 uA = 42.5000000000000 (source: ~x40)
+envelope ratio (by-eye Fig. 5c extremes): 20 .. 78
+
+======== C3 constant-current Vt criterion vs 0 V current (LVT branch)
+I_crit = 1e-7 A x W/L = 0.400000 uA (Fig. 6c dashed line labelled 4x10^-7 A)
+FST average I(VG=0) / I_crit = 2.00000000000000
+=> if Id rises monotonically with VG at the same VD (0.1 V), Id(0 V) > I_crit means LVT < 0 V
+Fig. 5a reading: FST LVT ~ -0.05 V, Id(0 V) ~ 6.1e-07 A
+
+======== C4 read energy E = V_D * I_PSC * t_read and the implied read conductance
+REF E = 40.0000 pJ ; G = I/VD = 400.000 uS
+FST E = 1.00000 pJ ; G = I/VD = 10.0000 uS
+REF Gmax*VD = 7.80000000000000 uA ; Gmax/Gmin = 79.59
+FST Gmax*VD = 3.50000000000000 uA ; Gmax/Gmin = 92.11
+REF/FST read-current ratio: Fig.5e pulse LVT = 40 ; Fig.9c Gmax = 2.23
+Fig. 5a DC LVT branch at 1.5 V (FIG_READ): REF 1.0e-04 A, FST 1.5e-05 A, ratio 6.8
+FST LVT-type currents at nominally VG 1.5 V / VD 0.1 V: DC 14.9 uA, pulse read 1 uA, LTP Gmax 3.5 uA
+
+======== C5 update energy and synaptic table arithmetic
+201/141 = 1.426 (source: ~x1.43)
+asymmetry |aP - aD|: REF 141/100  FST 39/50 (Fig. 9c: 1.41, 0.78)
+
+======== C6 MW arithmetic
+Fig. 5d averages 1.67 - 1.12 = 11/20 V (text: ~0.5 V)
+Fig. 6c labels 0.2 + 0.3 = 1/2 V total LVT shift (text: +0.2 then +0.3 V)
+Fig.6c REF     : LVT -0.49 V, HVT +0.72 V, MW 1.21 V (label ~1.2 V)
+Fig.6c FST-30 s: LVT -0.21 V, HVT +1.47 V, MW 1.67 V (label ~1.4 V)
+Fig.6c FST-60 s: LVT +0.16 V, HVT +2.37 V, MW 2.21 V (label ~1.9 V)
+LVT shifts from crossings: 0.28 V and 0.36 V (labels 0.2, 0.3)
+dotted guide lines (FIG_READ): -0.48, -0.18, +0.18 V -> shifts 0.30, 0.36 V
+HVT shifts from crossings: 0.75 V and 0.90 V
+Fig. 7b labels: REF MW 1.2 -> 0.7 V (-42%), FST 1.8 -> 1.45 V (-19%) after 1e8 cycles
+
+======== C7 Fig. 8 pulse-scheme labels: number of steps implied by start/stop/step
+REF LTP: |2.0 - (1.2)| / 0.02 = 40 steps -> 41 pulses (Fig. 9c: 50 states; Fig. 8 axis 50+50 pulses)
+REF LTD: |-1.0 - (-3.6)| / 0.02 = 130 steps -> 131 pulses (Fig. 9c: 50 states; Fig. 8 axis 50+50 pulses)
+FST LTP: |4.4 - (2.8)| / 0.032 = 50 steps -> 51 pulses (Fig. 9c: 50 states; Fig. 8 axis 50+50 pulses)
+FST LTD: |-2.2 - (-5.0)| / 0.056 = 50 steps -> 51 pulses (Fig. 9c: 50 states; Fig. 8 axis 50+50 pulses)
+
+======== C8 retention (Fig. 7d, 25 C): pixel readings and log-time extrapolation
+10 years = 3.1558e+08 s, log10 = 8.499 ; extrapolation beyond 1e5 s = 3156x (3.50 decades)
+marker log10 t (nominal 1, 5, 10, 50, ... 1e5 s): -0.02, 0.65, 0.96, 1.65, 1.98, 2.63, 2.93, 3.66, 3.96, 4.65, 4.95
+FST LVT: fit V = +0.107 -0.0313*log10(t)  -> V(1e5 s) -0.050, V(10 y) -0.159  (drawn line at 10 y: -0.163)
+FST HVT: fit V = +1.669 +0.0371*log10(t)  -> V(1e5 s) +1.855, V(10 y) +1.984  (drawn line at 10 y: +2.041)
+REF LVT: fit V = -0.465 -0.0319*log10(t)  -> V(1e5 s) -0.625, V(10 y) -0.736  (drawn line at 10 y: -0.780)
+REF HVT: fit V = +0.708 +0.0466*log10(t)  -> V(1e5 s) +0.941, V(10 y) +1.104  (drawn line at 10 y: +1.106)
+FST LVT fitted zero crossing (tick-0 reference) at t = 10^3.41 s
+  slope -0.0313 +/- 0.0038 V/decade (1 sigma, reading only); log10 t* = 3.41 +/- 0.22 (1 sigma, reading only)
+  common reference shift -0.02 V -> log10 t* = 2.77
+  common reference shift +0.02 V -> log10 t* = 4.05
+  if the dashed line were taken as 0 V instead (all readings 0.050 V lower): crossing at 10^1.81 s; this reference is NOT used, the dashed line is an annotation drawn off the tick scale
+  readings: last >= 0 at 10^3.96 s (+0.007 V), first < 0 at 10^4.65 s (-0.037 V)
+  markers at 10^3.7-10^4 s (+0.007 V) are within U_READ of 0 V; first marker clearly < 0 (> 1.5 U_READ): 10^4.95 s
+FST MW: 1 s 1.60 V, 1e5 s 1.94 V, drawn 10 y 2.20 V
+FST drift over 1 s -> 1e5 s: HVT +0.16 V, LVT -0.18 V
+REF MW: 1 s 1.20 V, 1e5 s 1.58 V, drawn 10 y 1.89 V
+REF drift over 1 s -> 1e5 s: HVT +0.23 V, LVT -0.15 V
+Fig. 7b FST LVT (FIG_READ, tick 0; dashed line there +0.019 V): cycle 1 -0.006 V, 1e4 +0.071 V, 1e8 +0.259 V
+Fig. 7c FST LVT pristine: outer edges +0.272 .. -0.095 V -> marker centres roughly +0.01 .. +0.17 V (+/-0.03 V, overlap)
+Fig. 7c FST LVT after 1e7 cycles: outer edges +0.278 .. +0.031 V -> marker centres roughly +0.14 .. +0.17 V (+/-0.03 V, overlap)
+
+======== C9 BACKGROUND (not from source): coaxial electrostatics
+Gauss: E(r) = Qp/(2*pi*epsilon*r) ; integral r0..r1 = log((r1/r0)**(Qp/(2*pi*epsilon)))
+|dV_FB| coax/planar (same areal sigma at r0) = log((((a + b + 1)/(a + 1))**epsilon_IL*(a + 1)**epsilon_FE)**(1/(a*epsilon_FE + b*epsilon_IL)))
+ratio - weighted mean (numeric spot checks): ['-1.1e-16', '0.0e+00', '-2.2e-16', '-3.3e-16', '0.0e+00', '-1.1e-16', '0.0e+00', '-2.2e-16']
+ratio is a weighted mean of g_IL = ln(1+a)/a and g_FE = ln((1+a+b)/(1+a))/b, each < 1
+  a=0.05 b=0.20: g_IL=0.976  g_FE=0.872
+  a=0.05 b=0.50: g_IL=0.976  g_FE=0.779
+  a=0.05 b=1.00: g_IL=0.976  g_FE=0.669
+  a=0.20 b=0.20: g_IL=0.912  g_FE=0.771
+  a=0.20 b=0.50: g_IL=0.912  g_FE=0.697
+  a=0.20 b=1.00: g_IL=0.912  g_FE=0.606
+  a=0.50 b=0.20: g_IL=0.811  g_FE=0.626
+  a=0.50 b=0.50: g_IL=0.811  g_FE=0.575
+  a=0.50 b=1.00: g_IL=0.811  g_FE=0.511
+ln(1+x) > x/(1+x) for x>0 (so g_IL > 1/(1+a) > g_FE): x/(x + 1)**2 > 0 and equals 0 at x=0
+IL voltage fraction coax > planar on grid a,b,kappa: True
+
+======== C10 ENGINEERING_INFERENCE scale: planar sheet charge for a rigid 0.5 V shift (sheet at Si/IL, linear stack)
+sigma/q = dV*3.9*eps0/(q*EOT) = 1.07764e+13 cm^-2 per (0.5 V, EOT 1 nm); scales as dV/EOT
+(EOT of the stack is not given in the source; this is a scaling relation, not a source value)
+
+======== C11 ENGINEERING_INFERENCE: average gate current implied by the update energy E = (1/N) sum V_G,i I_G,i t_write,i
+REF: E 141 pJ, |V_G| 1.0..3.6 V -> mean I_G 39.1667 .. 141.000 uA ; lower-bound J over W*L = 9.79 A/cm^2
+FST: E 201 pJ, |V_G| 2.2..5.0 V -> mean I_G 40.2000 .. 91.3636 uA ; lower-bound J over W*L = 10.1 A/cm^2
+(order-of-magnitude bound; tens of uA over a 400 um^2 gate implies >~10 A/cm^2, i.e. displacement (capacitive + switching) current rather than DC leakage is likely included in the measured I_G)
+
+================ APPENDIX A (2026-12-20, review round 1): i3_figread_native.py run (system Python, PyMuPDF; embedded page-10 image at native ~300 dpi; approximate, not digitized data; voltages vs the tick labelled 0)
+# command: python -I i3_figread_native.py <publisher PDF>
+page 10 embedded image xref 140: 1985 x 1703 px; placed on Rect(59.49778747558594, 256.9819030761719, 535.7777709960938, 665.701904296875) (pt) -> 300 dpi
+[7d FST] left frame col 1200; major-tick/frame centre rows [1300.0, 1367.0, 1434.5, 1502.5, 1569.5]; dashed-line centre row 1499.1518691588785
+  7d FST: 67.38 px/V, tick-0 row 1502.5, dashed line +0.050 V relative to tick 0
+  marker times: 1, 5, 10, 50, 100, 500, 1e3, 5e3, 1e4, 5e4, 1e5 s (x-axis decade ticks every ~81 px from 10^0 at col 1227)
+  [7d FST LVT olive] x~1232 apex 1225: top 1477 bottom 1513 diam 36 -> +0.111 V
+  [7d FST LVT olive] x~1285 apex 1280: top 1479 bottom 1515 diam 36 -> +0.082 V
+  [7d FST LVT olive] x~1308 apex 1305: top 1480 bottom 1516 diam 36 -> +0.067 V
+  [7d FST LVT olive] x~1365 apex 1361: top 1480 bottom 1516 diam 36 -> +0.067 V
+  [7d FST LVT olive] x~1388 apex 1388: top 1482 bottom 1518 diam 36 -> +0.037 V
+  [7d FST LVT olive] x~1446 apex 1441: top 1484 bottom 1519 diam 35 -> +0.015 V
+  [7d FST LVT olive] x~1470 apex 1465: top 1484 bottom 1519 diam 35 -> +0.015 V
+  [7d FST LVT olive] x~1527 apex 1524: top 1484 bottom 1520 diam 36 -> +0.007 V
+  [7d FST LVT olive] x~1550 apex 1549: top 1484 bottom 1520 diam 36 -> +0.007 V
+  [7d FST LVT olive] x~1610 apex 1605: top 1487 bottom 1523 diam 36 -> -0.037 V
+  [7d FST LVT olive] x~1633 apex 1629: top 1490 bottom 1525 diam 35 -> -0.074 V
+  [7d FST HVT orange] x~1232 apex 1222: top 1370 bottom 1405 diam 35 -> +1.707 V
+  [7d FST HVT orange] x~1285 apex 1278: top 1370 bottom 1405 diam 35 -> +1.707 V
+  [7d FST HVT orange] x~1308 apex 1304: top 1371 bottom 1406 diam 35 -> +1.692 V
+  [7d FST HVT orange] x~1365 apex 1360: top 1371 bottom 1406 diam 35 -> +1.692 V
+  [7d FST HVT orange] x~1388 apex 1385: top 1368 bottom 1404 diam 36 -> +1.729 V
+  [7d FST HVT orange] x~1446 apex 1441: top 1367 bottom 1402 diam 35 -> +1.751 V
+  [7d FST HVT orange] x~1470 apex 1465: top 1366 bottom 1401 diam 35 -> +1.766 V
+  [7d FST HVT orange] x~1527 apex 1522: top 1363 bottom 1398 diam 35 -> +1.811 V
+  [7d FST HVT orange] x~1550 apex 1551: top 1361 bottom 1397 diam 36 -> +1.833 V
+  [7d FST HVT orange] x~1610 apex 1605: top 1360 bottom 1396 diam 36 -> +1.848 V
+  [7d FST HVT orange] x~1633 apex 1631: top 1359 bottom 1395 diam 36 -> +1.863 V
+  [7d FST LVT olive line] x=1660: rows 1504-1507 -> -0.045 V
+  [7d FST LVT olive line] x=1900: rows 1511-1514 -> -0.148 V
+  [7d FST LVT olive line] x=1917: rows 1512-1515 -> -0.163 V
+  [7d FST LVT olive line] x=1940: rows 1512-1515 -> -0.163 V
+  [7d FST HVT orange line] x=1850: rows 1366-1369 -> +2.004 V
+  [7d FST HVT orange line] x=1900: rows 1364-1367 -> +2.033 V
+  [7d FST HVT orange line] x=1917: rows 1363-1367 -> +2.041 V
+  [7d FST HVT orange line] x=1940: rows 1362-1365 -> +2.063 V
+[7d REF] left frame col 1200; major-tick/frame centre rows [1022.0, 1089.5, 1157.0, 1224.0]; dashed-line centre row 1155.0090122566692
+  7d REF: tick rows [1022.0, 1089.5, 1157.0, 1224.0]; 67.33 px/V, tick-0 row 1157.0, dashed line +0.030 V relative to tick 0
+  [7d REF LVT olive] x~1225 apex 1228: top 1172 bottom 1209 diam 37 -> -0.498 V
+  [7d REF LVT olive] x~1280 apex 1279: top 1173 bottom 1208 diam 35 -> -0.498 V
+  [7d REF LVT olive] x~1305 apex 1303: top 1173 bottom 1208 diam 35 -> -0.498 V
+  [7d REF LVT olive] x~1361 apex 1364: top 1172 bottom 1209 diam 37 -> -0.498 V
+  [7d REF LVT olive] x~1388 apex 1390: top 1172 bottom 1209 diam 37 -> -0.498 V
+  [7d REF LVT olive] x~1441 apex 1443: top 1175 bottom 1211 diam 36 -> -0.535 V
+  [7d REF LVT olive] x~1465 apex 1468: top 1175 bottom 1211 diam 36 -> -0.535 V
+  [7d REF LVT olive] x~1524 apex 1524: top 1178 bottom 1214 diam 36 -> -0.579 V
+  [7d REF LVT olive] x~1549 apex 1548: top 1180 bottom 1215 diam 35 -> -0.601 V
+  [7d REF LVT olive] x~1605 apex 1608: top 1181 bottom 1217 diam 36 -> -0.624 V
+  [7d REF LVT olive] x~1629 apex 1628: top 1183 bottom 1218 diam 35 -> -0.646 V
+  [7d REF HVT orange] x~1225 apex 1223: top 1091 bottom 1127 diam 36 -> +0.713 V
+  [7d REF HVT orange] x~1280 apex 1280: top 1088 bottom 1124 diam 36 -> +0.757 V
+  [7d REF HVT orange] x~1305 apex 1305: top 1088 bottom 1124 diam 36 -> +0.757 V
+  [7d REF HVT orange] x~1361 apex 1366: top 1086 bottom 1123 diam 37 -> +0.780 V
+  [7d REF HVT orange] x~1388 apex 1384: top 1085 bottom 1120 diam 35 -> +0.809 V
+  [7d REF HVT orange] x~1441 apex 1446: top 1082 bottom 1119 diam 37 -> +0.839 V
+  [7d REF HVT orange] x~1465 apex 1467: top 1080 bottom 1116 diam 36 -> +0.876 V
+  [7d REF HVT orange] x~1524 apex 1521: top 1080 bottom 1114 diam 34 -> +0.891 V
+  [7d REF HVT orange] x~1549 apex 1548: top 1078 bottom 1114 diam 36 -> +0.906 V
+  [7d REF HVT orange] x~1605 apex 1603: top 1077 bottom 1112 diam 35 -> +0.928 V
+  [7d REF HVT orange] x~1629 apex 1627: top 1076 bottom 1111 diam 35 -> +0.943 V
+  [7d REF LVT olive line] x=1917: rows 1208-1211 -> -0.780 V
+  [7d REF HVT orange line] x=1917: rows 1081-1084 -> +1.106 V
+[7b FST] left frame col 1195; major-tick/frame centre rows [434.0, 510.5, 588.5, 665.0]; dashed-line centre row 663.5179822512844
+  7b FST: 77.25 px/V, tick-0 row 665.0, dashed line +0.019 V relative to tick 0
+  marker cycles: 10^0 ... 10^8
+  [7b FST LVT olive] x~1220 apex 1219: top 648 bottom 683 diam 35 -> -0.006 V
+  [7b FST LVT olive] x~1313 apex 1308: top 645 bottom 680 diam 35 -> +0.032 V
+  [7b FST LVT olive] x~1405 apex 1395: top 646 bottom 682 diam 36 -> +0.013 V
+  [7b FST LVT olive] x~1483 apex 1483: top 645 bottom 680 diam 35 -> +0.032 V
+  [7b FST LVT olive] x~1575 apex 1570: top 642 bottom 677 diam 35 -> +0.071 V
+  [7b FST LVT olive] x~1662 apex 1661: top 642 bottom 678 diam 36 -> +0.065 V
+  [7b FST LVT olive] x~1750 apex 1747: top 640 bottom 676 diam 36 -> +0.091 V
+  [7b FST LVT olive] x~1837 apex 1834: top 636 bottom 671 diam 35 -> +0.149 V
+  [7b FST LVT olive] x~1928 apex 1923: top 629 bottom 661 diam 32 -> +0.259 V
+  [7b FST HVT orange] x~1220 apex 1219: top 511 bottom 546 diam 35 -> +1.767 V
+  [7b FST HVT orange] x~1313 apex 1310: top 510 bottom 546 diam 36 -> +1.773 V
+  [7b FST HVT orange] x~1405 apex 1396: top 510 bottom 546 diam 36 -> +1.773 V
+  [7b FST HVT orange] x~1483 apex 1485: top 510 bottom 546 diam 36 -> +1.773 V
+  [7b FST HVT orange] x~1575 apex 1571: top 510 bottom 546 diam 36 -> +1.773 V
+  [7b FST HVT orange] x~1662 apex 1661: top 510 bottom 546 diam 36 -> +1.773 V
+  [7b FST HVT orange] x~1750 apex 1748: top 510 bottom 546 diam 36 -> +1.773 V
+  [7b FST HVT orange] x~1837 apex 1833: top 511 bottom 546 diam 35 -> +1.767 V
+  [7b FST HVT orange] x~1928 apex 1922: top 516 bottom 552 diam 36 -> +1.696 V
+[7c] frame rows [1001.5, 1583.5]; 166.3 px/V, 0 V row 1417.2 (cross-check: 0 V tick seen at rows 1414-1420 in the ASCII map)
+  [7c FST pristine LVT cluster] marker pixels span rows 1372-1433 -> +0.272 to -0.095 V (outer edges; marker height ~0.21 V)
+  [7c FST after 1e7 LVT cluster] marker pixels span rows 1371-1412 -> +0.278 to +0.031 V (outer edges; marker height ~0.21 V)
+
+================ APPENDIX B (2026-12-08, SUPERSEDED for Fig. 7d FST and Fig. 7b: those values were referenced to the grey dashed line, which sits +0.050 V (7d FST) / +0.019 V (7b) above tick 0; kept for traceability only)
+# Fig. 7d FST (700 dpi crop; y0 = dashed 0 V row 481, 157.6 px/V from frame rows)
+[col] file=fig7d_fst.png colour=olive y0=481.0 px_per_V=157.6 band=[425,545]
+  x=  548  V(x-5, x, x+5) = +0.067, +0.067, +0.067
+  x=  682  V(x-5, x, x+5) = +0.038, +0.038, +0.038
+  x=  737  V(x-5, x, x+5) = -0.054, -0.054, -0.054
+  x=  870  V(x-5, x, x+5) = +0.022, +0.022, +0.022
+  x=  925  V(x-5, x, x+5) = -0.016, -0.006, -0.006
+  x= 1060  V(x-5, x, x+5) = -0.029, -0.035, -0.029
+  x= 1113  V(x-5, x, x+5) = -0.029, -0.029, -0.035
+  x= 1250  V(x-5, x, x+5) = -0.035, -0.035, -0.035
+  x= 1305  V(x-5, x, x+5) = -0.035, -0.035, -0.035
+  x= 1440  V(x-5, x, x+5) = -0.079, -0.079, -0.079
+  x= 1495  V(x-5, x, x+5) = -0.124, -0.124, -0.124
+[line] file=fig7d_fst.png colour=olive y0=481.0 px_per_V=157.6 band=[470,545]
+  x= 1600  V(x-5, x, x+5) = -0.102, -0.102, -0.102
+  x= 1800  V(x-5, x, x+5) = -0.133, -0.133, -0.133
+  x= 2000  V(x-5, x, x+5) = -0.171, -0.171, -0.178
+  x= 2165  V(x-5, x, x+5) = -0.206, -0.206, -0.206
+  x= 2240  V(x-5, x, x+5) = -0.222, -0.222, -0.222
+[col] file=fig7d_fst.png colour=orange y0=481.0 px_per_V=157.6 band=[120,270]
+  x=  548  V(x-5, x, x+5) = +1.659, +1.653, +1.659
+  x=  682  V(x-5, x, x+5) = +1.659, +1.653, +1.659
+  x=  737  V(x-5, x, x+5) = +1.640, +1.640, +1.640
+  x=  870  V(x-5, x, x+5) = +1.640, +1.640, +1.640
+  x=  925  V(x-5, x, x+5) = +1.685, +1.685, +1.685
+  x= 1060  V(x-5, x, x+5) = +1.697, +1.697, +1.697
+  x= 1113  V(x-5, x, x+5) = +1.723, +1.723, +1.713
+  x= 1250  V(x-5, x, x+5) = +1.758, +1.758, +1.758
+  x= 1305  V(x-5, x, x+5) = +1.780, +1.786, +1.786
+  x= 1440  V(x-5, x, x+5) = +1.802, +1.802, +1.802
+  x= 1495  V(x-5, x, x+5) = +1.818, +1.818, +1.818
+[line] file=fig7d_fst.png colour=orange y0=481.0 px_per_V=157.6 band=[140,200]
+  x= 1600  V(x-5, x, x+5) = +1.875, +1.875, +1.875
+  x= 2165  V(x-5, x, x+5) = +2.002, +2.002, +2.002
+  x= 2240  V(x-5, x, x+5) = +2.018, +2.018, +2.018
+# Fig. 7d REF (700 dpi crop; y0 393, 156.7 px/V from tick labels)
+[col] file=fig7d_ref.png colour=olive y0=393.0 px_per_V=156.7 band=[405,545]
+  x=  548  V(x-5, x, x+5) = -0.526, -0.526, -0.526
+  x=  682  V(x-5, x, x+5) = -0.526, -0.609, -0.609
+  x=  737  V(x-5, x, x+5) = -0.526, -0.526, -0.526
+  x=  870  V(x-5, x, x+5) = -0.526, -0.609, -0.526
+  x=  925  V(x-5, x, x+5) = -0.526, -0.526, -0.526
+  x= 1060  V(x-5, x, x+5) = -0.558, -0.625, -0.625
+  x= 1113  V(x-5, x, x+5) = -0.565, -0.558, -0.558
+  x= 1250  V(x-5, x, x+5) = -0.603, -0.603, -0.603
+  x= 1305  V(x-5, x, x+5) = -0.632, -0.632, -0.632
+  x= 1440  V(x-5, x, x+5) = -0.654, -0.648, -0.654
+  x= 1495  V(x-5, x, x+5) = -0.676, -0.676, -0.676
+[line] file=fig7d_ref.png colour=olive y0=393.0 px_per_V=156.7 band=[480,540]
+  x= 1600  V(x-5, x, x+5) = -0.683, -0.683, -0.683
+  x= 2165  V(x-5, x, x+5) = -0.804, -0.804, -0.804
+[col] file=fig7d_ref.png colour=orange y0=393.0 px_per_V=156.7 band=[170,335]
+  x=  548  V(x-5, x, x+5) = +0.692, +0.692, +0.692
+  x=  682  V(x-5, x, x+5) = +0.737, +0.737, +0.737
+  x=  737  V(x-5, x, x+5) = +0.737, +0.737, +0.737
+  x=  870  V(x-5, x, x+5) = +0.753, +0.753, +0.753
+  x=  925  V(x-5, x, x+5) = +0.788, +0.782, +0.782
+  x= 1060  V(x-5, x, x+5) = +0.814, +0.820, +0.814
+  x= 1113  V(x-5, x, x+5) = +0.858, +0.858, +0.858
+  x= 1250  V(x-5, x, x+5) = +0.865, +0.865, +0.865
+  x= 1305  V(x-5, x, x+5) = +0.887, +0.887, +0.887
+  x= 1440  V(x-5, x, x+5) = +0.903, +0.903, +0.909
+  x= 1495  V(x-5, x, x+5) = +0.922, +0.916, +0.922
+[line] file=fig7d_ref.png colour=orange y0=393.0 px_per_V=156.7 band=[200,250]
+  x= 1600  V(x-5, x, x+5) = +0.970, +0.970, +0.970
+  x= 2165  V(x-5, x, x+5) = +1.088, +1.088, +1.088
+# Fig. 7b FST (700 dpi crop; y0 556.5, 180 px/V)
+[col] file=fig7b_fst.png colour=olive y0=556.5 px_per_V=180.0 band=[495,640]
+  x=  540  V(x-5, x, x+5) = -0.033, -0.033, -0.033
+  x=  745  V(x-5, x, x+5) = +0.006, +0.006, +0.006
+  x=  951  V(x-5, x, x+5) = -0.006, -0.006, -0.006
+  x= 1155  V(x-5, x, x+5) = +0.006, +0.006, +0.006
+  x= 1359  V(x-5, x, x+5) = +0.044, +0.044, +0.044
+  x= 1564  V(x-5, x, x+5) = +0.039, +0.044, +0.044
+  x= 1770  V(x-5, x, x+5) = +0.072, +0.072, +0.072
+  x= 1974  V(x-5, x, x+5) = +0.114, +0.114, +0.114
+[col] file=fig7b_fst.png colour=olive y0=556.5 px_per_V=180.0 band=[465,640]
+  x= 2178  V(x-5, x, x+5) = +0.242, +0.242, +0.242
+# Fig. 6c (800 dpi crop; x ticks -2..3 at 449.5..1783.5 -> 266.8 px/V, 0 V at 983.5; 4e-7 A dashed rows 222.5, 585.5, 951)
+[blobs] file=fig6c_800.png colour=blue x_at_0V=983.5 px_per_V=266.8 band=[160,470]
+  centre x=  768.8px (-0.805 V)  y= 446.4px  area=405
+  centre x=  782.7px (-0.753 V)  y= 399.9px  area=400
+  centre x=  796.1px (-0.703 V)  y= 351.6px  area=402
+  centre x=  808.8px (-0.655 V)  y= 301.2px  area=369
+  centre x=  822.0px (-0.605 V)  y= 248.8px  area=402
+  centre x=  835.2px (-0.556 V)  y= 190.3px  area=415
+  centre x=  853.5px (-0.487 V)  y= 205.7px  area=181
+  centre x= 1129.0px (+0.545 V)  y= 422.5px  area=354
+  centre x= 1142.2px (+0.595 V)  y= 363.0px  area=393
+  centre x= 1155.5px (+0.645 V)  y= 305.1px  area=424
+  centre x= 1169.1px (+0.696 V)  y= 247.6px  area=397
+  centre x= 1180.8px (+0.740 V)  y= 195.4px  area=295
+[blobs] file=fig6c_800.png colour=green x_at_0V=983.5 px_per_V=266.8 band=[530,835]
+  centre x=  504.3px (-1.796 V)  y= 770.5px  area=200
+  centre x=  595.6px (-1.454 V)  y= 779.4px  area=207
+  centre x=  876.6px (-0.401 V)  y= 824.4px  area=574
+  centre x=  889.2px (-0.354 V)  y= 768.1px  area=579
+  centre x=  902.0px (-0.306 V)  y= 708.5px  area=546
+  centre x=  915.5px (-0.255 V)  y= 645.1px  area=566
+  centre x=  929.5px (-0.202 V)  y= 578.7px  area=536
+  centre x=  948.7px (-0.131 V)  y= 552.2px  area=651
+  centre x= 1315.0px (+1.243 V)  y= 830.7px  area=166
+  centre x= 1328.5px (+1.293 V)  y= 776.1px  area=560
+  centre x= 1342.3px (+1.345 V)  y= 714.9px  area=530
+  centre x= 1355.8px (+1.395 V)  y= 654.3px  area=487
+  centre x= 1366.4px (+1.435 V)  y= 597.1px  area=402
+  centre x= 1382.0px (+1.494 V)  y= 576.0px  area=573
+  centre x= 1446.4px (+1.735 V)  y= 634.7px  area=158
+  centre x= 1475.3px (+1.843 V)  y= 737.1px  area=307
+  centre x= 1498.0px (+1.928 V)  y= 636.0px  area=153
+[blobs] file=fig6c_800.png colour=red x_at_0V=983.5 px_per_V=266.8 band=[900,1200]
+  centre x=  497.3px (-1.822 V)  y=1142.8px  area=1115
+  centre x=  551.2px (-1.620 V)  y=1149.6px  area=1380
+  centre x=  603.8px (-1.423 V)  y=1140.1px  area=989
+  centre x=  669.1px (-1.179 V)  y=1149.9px  area=1274
+  centre x=  714.0px (-1.010 V)  y=1149.3px  area=1229
+  centre x=  757.6px (-0.847 V)  y=1157.0px  area=874
+  centre x=  982.5px (-0.004 V)  y=1166.9px  area=1435
+  centre x=  988.9px (+0.020 V)  y=1131.5px  area=207
+  centre x=  995.3px (+0.044 V)  y=1095.8px  area=1428
+  centre x= 1002.5px (+0.071 V)  y=1059.1px  area=219
+  centre x= 1011.1px (+0.103 V)  y=1024.7px  area=1617
+  centre x= 1027.2px (+0.164 V)  y= 943.1px  area=2543
+  centre x= 1075.3px (+0.344 V)  y= 913.0px  area=209
+  centre x= 1182.3px (+0.745 V)  y=1016.9px  area=2013
+  centre x= 1252.7px (+1.009 V)  y=1016.3px  area=2087
+  centre x= 1323.5px (+1.274 V)  y= 952.5px  area=3724
+  centre x= 1336.3px (+1.322 V)  y=1017.3px  area=381
+  centre x= 1403.8px (+1.576 V)  y=1015.0px  area=748
+  centre x= 1468.0px (+1.816 V)  y=1016.2px  area=1300
+  centre x= 1537.3px (+2.076 V)  y=1015.1px  area=1158
+  centre x= 1568.9px (+2.194 V)  y=1174.7px  area=1395
+  centre x= 1575.4px (+2.219 V)  y=1137.8px  area=247
+  centre x= 1581.7px (+2.242 V)  y=1100.4px  area=1424
+  centre x= 1589.4px (+2.271 V)  y=1065.6px  area=206
+  centre x= 1595.1px (+2.292 V)  y=1030.0px  area=1465
+  centre x= 1615.9px (+2.370 V)  y= 951.9px  area=2317
+# note: red/green components with area > 900 px or y far from the marker column include arrow/label text; crossings in C6 are interpolated between the two marker centroids bracketing the 4e-7 A row
+# Fig. 5a (600 dpi crop; 0 V at x 1360, 120.7 px/V; 1e-7 A at y 690, 153 px/decade), inline read:
+  FST red col VG=-0.166 V: I at stroke centre 1.12e-07 A
+  FST red col VG=-0.083 V: I at stroke centre 3.31e-07 A
+  FST red col VG=+0.000 V: I at stroke centre 6.13e-07 A
+  FST red col VG=+0.083 V: I at stroke centre 1.05e-06 A
+  FST LVT branch at I=3.99e-07 A: VG=-0.054 V
+  VG=1.50 V FST stroke runs (first run = legend text): ['2.07e-04', '1.49e-05', '1.90e-07']
+  VG=1.50 V REF stroke runs (first run = legend text): ['6.32e-04', '1.02e-04', '5.04e-05']
