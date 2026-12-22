@@ -1,0 +1,112 @@
+sympy 1.14.0
+
+C1 stress time (count x (tRAS+tRP)) and aggressor-ON time
+  RowHammer/ColumnDisturb: total 4.0000 s, ON 2.8800 s, ON fraction 0.72000
+  RowPress: total 3.9882 s, ON 3.9874 s, ON fraction 0.99980
+  hold ratios: 70.2/7.8 = 9  70.2/7.2 = 9.75
+
+C2 I_CD/I_RT from Fig. 3g readings (log10 I, relative)
+  VG=-0.225: 3.8
+  VG=-0.2: 8.9
+  VG=-0.175: 23.4
+  VG=-0.1: 588.8
+  measured CD marker (3.07) over RT fit (1.78): 19.5
+  marker at -0.199 V: 3.07 vs own fit there 2.75: 2.1x ; next markers -0.173 (3.11 vs 3.11) 1.0x, -0.148 (3.64 vs 3.56) 1.2x ; fit-over-RT at -0.2: 8.9
+
+C3 thermionic limit SS >= ln(10) kT/q
+  T=300.0 K: 59.53 mV/dec
+  T=358.15 K: 71.06 mV/dec
+  Fig. 3g, 15.3 dec/V: SS=65.4 mV/dec -> T_max=329 K = 56 C
+  Fig. 1e, 14.9 dec/V (0.15-0.25 V): SS=67.1 mV/dec -> T_max=338 K = 65 C
+  Fig. 1e, 13.97 dec/V (6 points, 0.15-0.40 V): SS=71.6 mV/dec -> T_max=361 K = 88 C
+  Fig. 5d TCAD, 12.25 dec/V: SS=81.6 mV/dec -> T_max=411 K = 138 C
+
+C4 Fig. 3c: cycles per 0.1 V, plotted vs total-shift vs net-of-reference
+  100 nm: plotted 2138.3e3 ; 0.1V/total 164.2e3 ; 0.1V/(total-ref) 3448.3e3
+  165 nm: plotted 193.9e3 ; 0.1V/total 100.0e3 ; 0.1V/(total-ref) 192.3e3
+  170 nm: plotted 48.9e3 ; 0.1V/total 41.3e3 ; 0.1V/(total-ref) 50.9e3
+  180 nm: plotted 13.0e3 ; 0.1V/total 13.1e3 ; 0.1V/(total-ref) 13.9e3
+  195 nm: plotted 2187.1e3 ; 0.1V/total 204.1e3 ; 0.1V/(total-ref) 2040.8e3
+  net-of-reference / plotted, and change of (total-ref) that would give exact agreement:
+   100 nm: ratio 1.61 ; total-ref 0.029 uV ; needed change +0.018 uV
+   120 nm: ratio 0.91 ; total-ref 0.053 uV ; needed change -0.005 uV
+   140 nm: ratio 0.73 ; total-ref 0.059 uV ; needed change -0.016 uV
+   145 nm: ratio 0.87 ; total-ref 0.060 uV ; needed change -0.008 uV
+   155 nm: ratio 1.03 ; total-ref 0.070 uV ; needed change +0.002 uV
+   160 nm: ratio 1.03 ; total-ref 0.130 uV ; needed change +0.004 uV
+   165 nm: ratio 0.99 ; total-ref 0.520 uV ; needed change -0.004 uV
+   170 nm: ratio 1.04 ; total-ref 1.963 uV ; needed change +0.082 uV
+   175 nm: ratio 1.04 ; total-ref 5.350 uV ; needed change +0.206 uV
+   180 nm: ratio 1.07 ; total-ref 7.191 uV ; needed change +0.501 uV
+   185 nm: ratio 1.04 ; total-ref 1.973 uV ; needed change +0.072 uV
+   190 nm: ratio 1.04 ; total-ref 0.290 uV ; needed change +0.012 uV
+   195 nm: ratio 0.93 ; total-ref 0.049 uV ; needed change -0.003 uV
+   200 nm: ratio 0.96 ; total-ref 0.039 uV ; needed change -0.001 uV
+   205 nm: ratio 0.96 ; total-ref 0.039 uV ; needed change -0.001 uV
+   210 nm: ratio 1.83 ; total-ref 0.020 uV ; needed change +0.017 uV
+   215 nm: ratio 1.25 ; total-ref 0.030 uV ; needed change +0.008 uV
+  span: plotted cycles 210x ; total shift 16.3x
+
+C5 electrons per cycle, C_SN=10 fF
+  e/C_SN = 16.02 uV ; 0.1 V = 6242 e
+  Fig3c peak: 7.661 uV = 0.4782 e
+  4a EM+CC+SAMD d0: 3.37 uV = 0.2103 e
+  4a EM+CC+SAMD d1: 1.75 uV = 0.1092 e
+  4a CC+SAMD d0: 0.46 uV = 0.0287 e
+  4a CC+SAMD d1: 0.39 uV = 0.0243 e
+  4a SAMD d0: 0.012 uV = 0.0007 e
+  4c 7.8us: 111.2 uV = 6.9406 e
+  6b PWL 70.2us: 930 uV = 58.0460 e
+  6b NWL 70.2us: 315 uV = 19.6608 e
+
+C6 linear accumulation: N x dV at the DIMM counts, and cycles to 1 V (not physical past ~1 V)
+  EM+CC+SAMD d0: N*dV = 269.60 V ; cycles to 1 V = 2.97e+05 ; fraction of N = 0.00371
+  EM+CC+SAMD d1: N*dV = 140.00 V ; cycles to 1 V = 5.71e+05 ; fraction of N = 0.00714
+  CC+SAMD d0: N*dV = 36.80 V ; cycles to 1 V = 2.17e+06 ; fraction of N = 0.0272
+  CC+SAMD d1: N*dV = 31.20 V ; cycles to 1 V = 2.56e+06 ; fraction of N = 0.0321
+  SAMD d0: N*dV = 0.96 V ; cycles to 1 V = 8.33e+07 ; fraction of N = 1.04
+  RowPress PWL 70.2us: N*dV = 52.82 V ; cycles to 1 V = 1.08e+03 ; fraction of N = 0.0189
+  RowPress NWL 70.2us: N*dV = 17.89 V ; cycles to 1 V = 3.17e+03 ; fraction of N = 0.0559
+
+C7 implied dV at measured median HCfirst (Fig. 5a) with tail shifts (Fig. 4a)
+  0->1: 0.241 V ; 1->0: 0.232 V ; HC ratio 1.85 ; shift ratio 1.93
+  low whisker 0->1 0.344e5 x Fig3c peak 7.66 uV = 0.264 V
+  CC+SAMD cycles for the same dV: 0->1 5.2e+05, 1->0 6e+05
+
+C8 ColumnDisturb plateaus (Fig. 2 medians)
+  neighbour/aggressor: 0.54, 0.59 ; retention-subtracted 0.53, 0.58
+  far subarrays / retention: 7.6, 5.3 ; far/aggressor 0.086, 0.084
+  row profile 2nd/1st, 3rd/1st: RowHammer 0.47, 0.21 ; RowPress 0.73, 0.45
+  RowHammer 3rd neighbour / CD plateau: 1.06
+
+C9 RowPress hold: mean net current I=C dV/t
+  7.8us PWL: 0.1426 pA
+  70.2us PWL: 0.1325 pA
+  70.2us NWL: 0.0449 pA
+  dV ratio 930/111.2 = 8.36 for time ratio 9.0
+  PWL/NWL: 36 ns 0.21 ; 70.2 us 2.95
+  leakage needed for 0.1 V in 4 s on 10 fF: 0.250 fA
+
+C10 single-lump wordline coupling: R(CC+CW)V' + V = R CC dVa/dt
+  peak at end of ramp = A*C_C*R/t_r - A*C_C*R*exp(-t_r/(C_C*R + C_W*R))/t_r
+  RC_C = 0.515 ns ; C_W=0: peak 1.01 V
+  C_W for a 0.3 V peak: 3.46 pF ; tau 3.98 ns ; decay to 5% after 11.9 ns
+
+C11 Fig. 4a / Fig. 6b
+  CC+SAMD share of full: d0 0.136, d1 0.223 ; SAMD/full d0 0.0036
+  data-1 double-sided 1.75 uV vs single-sided NWL 3.10 uV: ratio 0.56
+  Fig. 5c data-0 self-limiting 0.46->0.12: 3.8x ; data-1 0.39->0.38: 1.03x
+  Fig. 5d sign change at -0.190 V vs VBBW -0.200 V: margin 10 mV ; shift with delta 0.18 V
+
+C12 coaxial background (not from the source)
+  dV = log((r_out/r_in)**(Q'/(2*pi*epsilon)))
+  C'_coax/C'_planar(area at r_in) = x/ln(1+x), x=t/r_in; series 1 + x/2 - x**2/12 + O(x**3)
+  d/dx ln-criterion ok; d/dx[x-ln(1+x)] =  x/(x + 1)  > 0, so ratio > 1
+  E(r_in)/(V/t) = x/ln(1+x) , E(r_out)/(V/t) = x/((1+x)ln(1+x)); x=0.5: 1.2331517311882159 0.8221011541254772
+
+C13 SAMD magnitude needed for ColumnDisturb, and exposure ratio
+  0.24 V over 8e7 cycles = 0.0030 uV/cycle (Fig. 4a axis floor 0.01 uV) ; leakage over 4 s = 0.60 fA
+  bitline-rail exposure RowPress/RowHammer timing = 1.385
+  far-subarray excess over retention: 118, 108 bitflips/row
+  activation-count ratio RowHammer/RowPress = 1408
+  VG shift between curves 0.540 V vs source-bias step 0.5 V: excess 40 mV
