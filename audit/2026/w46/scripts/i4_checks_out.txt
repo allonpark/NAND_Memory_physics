@@ -1,0 +1,67 @@
+sympy 1.14.0
+
+[0] Gateless 1T-DRAM for cryogenic memory applications | Applied Physics Letters 129 19 193301 | online [2026, 11, 10] | issue date [2026, 11, 9] | vor https://creativecommons.org/licenses/by/4.0/
+    authors: Seung-Bum Yim; Ki-Nam Park; Hyun-Jun Kang; Jun-Young Park; Sihyun Kim; Jaeyong Jeong; Joon-Kyu Han
+    phrase present: a gateless one-transistor DRAM (1T-DRAM) operation is demonstrated at cryogenic temperatures
+    phrase present: the latch window expands from 0.26 V at 300 K to 2.26 V at 4 K
+    phrase present: a large sensing margin of 414 μA at 4 K
+    phrase present: Suppressed Shockley–Read–Hall recombination at cryogenic temperatures improves static retention exceeding 500 s at 77 and 4 K
+    phrase present: with dynamic retention exceeding 1000 s
+    phrase present: potential of gateless 1T-DRAM for high-density cryogenic memory applications
+    word in abstract? silicon False
+    word in abstract? simulat False
+    word in abstract? TCAD False
+    word in abstract? measured False
+    word in abstract? fabricat False
+    word in abstract? floating False
+    word in abstract? impact False
+    word in abstract? bipolar False
+    word in abstract? hole False
+    word in abstract? bias False
+    word in abstract? nanowire False
+    word in abstract? trap False
+
+[1] window ratio 8.692 | rounding-only bounds 8.509 to 8.882 | difference 2.000 V
+    kT/q at 300 K = 25.85 mV
+    kT/q at 77 K = 6.635 mV
+    kT/q at 4 K = 0.3447 mV
+    window/(kT/q): 300 K 10.06 ; 4 K 6557. ; kT ratio 300/4 = 75.0
+
+[2] U(n_i->0) = n*p/(n*tau_p + p*tau_n)
+    p/U = tau_p + p*tau_n/n
+    generation limit (n=p=0): G = n_i*exp(a)/(tau_n + tau_p*exp(2*a)) ; midgap a=0: n_i/(tau_n + tau_p)
+    p/n needed for p/U = 500 s, illustrative tau_n = 1 us (tau_p neglected): 5.000e+8
+    n = n_S exp(-phi_b/kT): d ln(tau)/d(1/kT) = phi_b (tau_n, n_S, p held T-independent)
+
+[3] (1/kT_c - 1/kT_h): 300->77 K 112.0 /eV ; 77->4 K 2750. /eV
+    Ea = 1 meV: log10 ratio 300->77 K = 0.04865 ; 77->4 K = 1.194
+    Ea = 10 meV: log10 ratio 300->77 K = 0.4865 ; 77->4 K = 11.94
+    Ea = 100 meV: log10 ratio 300->77 K = 4.865 ; 77->4 K = 119.4
+    Ea giving a factor 10: 300->77 K 20.55 meV ; 77->4 K 0.8372 meV
+    log10[n_i(77 K)/n_i(300 K)] for Eg = 1.12 eV (T-independent, Nc,Nv ~ T^1.5): -28.13
+    log10[n_i(4 K)/n_i(300 K)] for Eg = 1.12 eV (T-independent, Nc,Nv ~ T^1.5): -699.0
+
+[4] V_L = BV (1+beta)^(-1/m) satisfies beta(M-1)=1 : True ; dV_L/dbeta = -BV*(beta + 1)**(-1 - 1/m)/m
+    m = 3  V_L/BV for beta = 1/10, 1, 10, 100: ['0.9687', '0.7937', '0.4496', '0.2147']
+    m = 5  V_L/BV for beta = 1/10, 1, 10, 100: ['0.9811', '0.8706', '0.6190', '0.3973']
+    dW/dbeta_up = -BV*(beta_up + 1)**(-1 - 1/m)/m (<0); dW/dbeta_dn = BV*(beta_dn + 1)**(-1 - 1/m)/m (>0)
+
+[5] 414 uA x 1 V = 414.0 uW (lower bound per volt if margin = I1 - I0); cells per 1 W and 1 V, continuous: 2415.5
+
+[6] zero losses among N cells at t: exponential mean lower 95% bound = N t / (-ln 0.05);  -ln0.05 = 2.9957
+    N = 1, t = 500 s: 166.9 s
+    N for loss fraction <= 0.010 at 95% with zero losses: 299
+    N for loss fraction <= 0.00010 at 95% with zero losses: 29956
+    N for loss fraction <= 1.0e-6 at 95% with zero losses: 2995731
+    one carrier per 500 s = 3.204e-22 A
+
+[7] coaxial DeltaV and planar limit sigma t/eps: True
+    units: E volt/meter ; DeltaV volt
+    |dV/dt| coax = G*q*t_s*(2*r_ch - t_s)*(-log(r_ch) + log(r_ch + t))/(2*epsilon) 
+    ratio to planar q G t_s t/eps = (1 - y/2) ln(1+x)/x : True ; limit x,y->0: 1
+    unit of q G t_s t/eps: volt/second
+    y = 1/10 : [('1/4', '0.8479'), ('1/2', '0.7704'), ('1', '0.6585')]
+    y = 1/4 : [('1/4', '0.7810'), ('1/2', '0.7096'), ('1', '0.6065')]
+    y = 1/2 : [('1/4', '0.6694'), ('1/2', '0.6082'), ('1', '0.5199')]
+
+all asserts passed (arithmetic/algebra only; says nothing about the paper's device)

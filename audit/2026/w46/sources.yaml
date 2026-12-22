@@ -1,0 +1,183 @@
+# W46 source manifest draft (ISO week 2026-11-09 .. 2026-11-15, Asia/Seoul)
+# Written by source-intake agent. Search/verification date: 2026-11-20 (KST). Repo not modified.
+# Evidence labels: SOURCE_REPORTED / AUTHOR_INTERPRETATION / ENGINEERING_INFERENCE / UNKNOWN / EXTRAPOLATION_ONLY
+# Quarantine copies of downloaded files: <local>\workplace\vnand-research\nand-ops\work\w46\quarantine (not for repo upload)
+
+week: 2026-W46
+window: {start: 2026-11-09, end: 2026-11-15, tz: Asia/Seoul}
+search_date: 2026-11-20
+count: 5
+summary:
+  full_text: 3          # w46-s2, w46-s3, w46-s5
+  abstract_only: 2      # w46-s1, w46-s4
+  metadata_only: 0
+  new_this_week: 4      # s1, s2, s3, s4 (dates re-verified 2026-12-22)
+  archive_gap: 1        # s5 (repository deposit in window, proceedings published earlier, exact date unverified)
+  direct_vnand_or_ctf: 1  # s1 (3D TLC NAND, controller/channel-model level, abstract only)
+dedup:
+  checked: [nand-ops/used_sources.md, "origin/main (git fetch done 2026-11-20) reports/knowledge/audit via git grep", "origin/reliability-w41,w42,w43 branches"]
+  result: "No DOI/arXiv id/title of the 5 sources found in used_sources.md or origin/main or the three AI draft branches. Only incidental hit: audit/2026/w42/rejected.md mentions arXiv 2608.14073 (different paper)."
+  w44_w45_window_check: "s1 online 2026-11-10, s3 2026-11-13, s4 2026-11-13 are inside W46. s2 online date unverified (see its date_note). None is a W44/W45 reserved candidate."
+date_policy: "Discovery date (2026-11-20) is NOT publication date. Crossref created/deposited is NOT publication date. online_date taken from Crossref published-online or repository/arXiv record as stated per source."
+
+sources:
+
+- id: w46-s1
+  title: "Dynamic Reprogramming Voltage Design and Optimization for 3D TLC NAND Flash Memory in Physical-Layer Storage Systems"
+  authors: ["Haihua Hu", "Chunru Xiong"]
+  venue: "Micromachines (MDPI), vol/issue/article: article id mi17111306 (volume 17, issue 11 inferred from URL; not independently checked)"
+  doi: 10.3390/mi17111306
+  stable_url: https://www.mdpi.com/2072-666X/17/11/1306
+  publication_date: "2026-11-10 (Crossref issued = published-online)"
+  online_date: "2026-11-10 (Crossref published-online [[2026,11,10]]; OpenAlex publication_date also 2026-11-10; no conflict)"
+  date_note: "Crossref created 2026-11-10T15:57:30Z is deposit time, not used as the date."
+  selection_class: new_this_week
+  source_access: abstract_only
+  access_detail: "Abstract read from Crossref metadata (fields: abstract). MDPI page and /pdf returned HTTP 403 / 'Access Denied' (Akamai) to curl and to the summarizing fetch tool; not bypassed. Not in Europe PMC (hitCount 0 on 2026-11-20). License per Crossref: CC BY 4.0 (gold OA), so full text exists but was NOT read by this agent."
+  read_ranges: "Crossref abstract only (about 900 characters). Body, tables, figures, equations: not read."
+  resolve_evidence:
+    - "doi.org/10.3390/mi17111306 -> HTTP 302 -> https://www.mdpi.com/2072-666X/17/11/1306 (2026-11-20)"
+    - "Crossref /works/10.3390/mi17111306: title and 2 authors match; published-online 2026-11-10; license CC BY 4.0"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "The paper treats 3D TLC NAND as a physical-layer storage component and states that reprogramming raises density and endurance but long-term data-retention degradation and persistent cell loss hurt reliability and channel stability."}
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "Proposed scheme: dynamic write (reprogramming) voltage design/optimization that extracts physical-layer channel parameters from real flash chips and feeds them into a threshold-voltage-distribution model for adaptive reprogramming voltage."}
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "A dynamic reprogramming voltage strategy from MLC mode to TLC mode is built from measured channel characteristics, aimed at reliable data refresh in SSD controllers."}
+    - {label: UNKNOWN, location: "n/a", fact: "No numerical result, chip identity, P/E-cycle or retention condition, or figure was read. Do NOT create numeric claims from this source."}
+  key_conditions: "UNKNOWN (not read)"
+  why_fits: "In-window 3D TLC NAND paper on retention-driven degradation and Vth distribution modeling (T10 literature; relates to T01/CTL retention at system level)."
+  vnand_directness: "Direct to 3D NAND (device class), but controller/channel-model level, not cell-physics level. Cell geometry (cylindrical coaxial) is not discussed in the abstract."
+  extrapolation_warnings:
+    - "Abstract-only: nothing about physical mechanism (charge loss path, detrapping, lateral migration) can be attributed to this paper."
+    - "Reprogramming voltage settings from a controller-level paper are not cell-level bias conditions and must not be mapped to product bias."
+  overlap_check: "No match in used_sources.md (W40-W44 reserved), origin/main, or reliability-w41/42/43 branches."
+  adoption_reason: "Only in-window item explicitly about 3D TLC NAND retention degradation; included as abstract_only with no numeric claims."
+
+- id: w46-s2
+  title: "2-Terminal refresh-free memory for high-density and low power consumption during data retention"
+  authors: ["Hyeontea Shin", "Yijoon Kim", "Jihong Park", "Ki Yeong Kim", "Kyounghwan Oh", "Ju Hong Park", "Chang-Ki Baek"]
+  venue: "Scientific Reports (Nature Portfolio), Article in Press (Accelerated Article Preview), open access CC BY-NC-ND 4.0 (Crossref license URL)"
+  doi: 10.1038/s41598-026-79954-5
+  publication_date: "2026-11-14"
+  online_date: "2026-11-14 (Crossref published-online/published/issued [2026,11,14]; article page 'Published' 2026-11-14 and citation_online_date 2026/11/14; no conflict). Received 2026-08-11, accepted 2026-11-04."
+  date_note: "Crossref created 2026-11-14T22:54:20Z is deposit time, not used as the date. Replaces the earlier metadata-only candidate (see withdrawn_candidates)."
+  selection_class: new_this_week
+  source_access: full_text
+  access_detail: "Open-access 'Article in Press' PDF (11 pages) obtained 2026-12-22 from https://www.nature.com/articles/s41598-026-79954-5_reference.pdf with ordinary redirect/cookie handling, no login; it is not the final typeset version of record. Quarantine copy in quarantine/r1/a.pdf (text extract a.txt, ~35.8k characters)."
+  read_ranges: "All 11 pages read (text, Tables 1-2, Figs. 1-6, Eq. (1), reference list); cited originals not read. Recorded by the section author 2026-12-22."
+  resolve_evidence:
+    - "Crossref: title, 7 authors, license CC BY-NC-ND 4.0, container Scientific Reports, online date 2026-11-14 (2026-12-22)"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "Proposed 2-terminal 1T-DRAM-type cell: multilayer nanowire of Si and SiGe storage regions with a Si buffer layer, surrounded by a polysilicon layer; valence-band offset at the Si/SiGe heterojunction suppresses hole diffusion; polysilicon reduces electron inflow so holes accumulate in the SiGe region."}
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "Reported figures of merit: standby current 4.5 pA when retaining state '1', holding-margin slope 220 mV/dec, operation within 10 ns; buffer layer suppresses excess hole generation and speeds write '0'. (Whether these come from TCAD or measurement is UNKNOWN until the body is read.)"}
+  key_conditions: "TCAD only for the proposed cell (calibrated to a published biristor); 20x20 nm2 nanowire, three 50 nm P regions, 10 nm SiO2, poly-Si wrap; temperature not stated in the paper."
+  why_fits: "Floating-body/charge-retention memory cell with a nanowire core surrounded by polysilicon (coaxial-like geometry), hole retention by band offsets, impact-ionization control; closest in-window device-physics item to a cylindrical storage geometry."
+  vnand_directness: "Indirect. 1T-DRAM-type 2-terminal cell, not charge-trap NAND; geometry is nanowire core with a surrounding poly layer, to be checked against the body."
+  extrapolation_warnings:
+    - "Article in Press, not final; numbers are the authors' device-level results for one proposed cell."
+    - "Do not transfer 1T-DRAM hole-retention mechanisms to VNAND CTL retention without a NAND-specific analysis."
+  overlap_check: "DOI/title not in used_sources.md (W40-W45) or origin/main."
+  adoption_reason: "Replaces the metadata-only 10.1016/j.sse.2026.109442 (no abstract, online date unverified). Listed as best reserve in the original rejected list; full text became obtainable on 2026-12-22."
+
+- id: w46-s3
+  title: "A Unified Device-Level Physical Framework for DRAM Read Disturbance"
+  authors: ["Zhaoqiang Bai", "Haocong Luo", "Xinhe Wang", "Xujing Li", "Yuelin Jiang", "Xuelu Huang", "Guilei Wang", "Hao Meng", "Ataberk Olgun", "Ismail Emir Yuksel", "F. Nisa Bostanci", "Jikun Wang", "Onur Mutlu"]
+  authors_note: "Author list as printed on PDF page 1 and in the arXiv API; the PDF affiliation block lists Beijing Superstring Academy of Memory Technology and ETH Zurich. arXiv API listed the authors up to Mutlu in the portion read; PDF first page matches."
+  venue: "arXiv preprint (cond-mat.mes-hall primary; cross-lists cs.AR, physics.app-ph); not peer reviewed as far as checked"
+  arxiv_id: "2611.17634 (v1)"
+  doi: "10.48550/arXiv.2611.17634 (arXiv-assigned; resolves at doi.org, not in Crossref)"
+  stable_url: https://arxiv.org/abs/2611.17634
+  publication_date: "2026-11-13 (arXiv v1 'published' 2026-11-13T01:08:31Z)"
+  online_date: "2026-11-13 (same, UTC; equals 2026-11-13 10:08 KST, inside window)"
+  date_note: "OpenAlex also says 2026-11-13; no conflict. arXiv ID prefix 2611 is consistent."
+  selection_class: new_this_week
+  source_access: full_text
+  access_detail: "PDF downloaded via curl from arxiv.org/pdf/2611.17634v1 (8.15 MB) and parsed with pdftotext into quarantine/. Page 6 timed out twice in the first pass (2026-11-20); it was read and rendered on 2026-12-22."
+  read_ranges: "PDF pages 1-5 and 7-17 read in full text (about 17.0k + 2.7k + 3.7k + 22.7k + 3.5k characters of extracted text). First pass 2026-11-20 (fulltext_notes_w46-s3.md). On 2026-12-22 page 6 and Figs. 1-7 were also read (rendered, vector coordinates), so all 17 pages are covered; cited originals not read."
+  resolve_evidence:
+    - "arXiv API id_list=2611.17634 returned totalResults=1 with matching title; published 2026-11-13T01:08:31Z"
+    - "doi.org/10.48550/arXiv.2611.17634 -> HTTP 302 -> https://arxiv.org/abs/2611.17634"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "Abstract; Sec. 2.1", fact: "DIMM tests at 85 C with a 4-s retention reference; RowHammer = ACT-PRE with tRAS 36 ns, tRP 14 ns, 8x10^7 activations; RowPress aggressor ON 70.2 us, 5.68x10^4 activations; ColumnDisturb 36 ns/14 ns, 8x10^7 accesses."}
+    - {label: SOURCE_REPORTED, location: "Fig. 3g caption; Sec. 3.1; Conclusions", fact: "Access-device OFF-state current is about 9x higher with the bitline held at 0 V (sense-amp held) than at 0.5 V (precharge) at VG = -0.2 V for a physical high storage state; measured with drain 1.0 V and body -0.7 V (Sec. 2.1)."}
+    - {label: SOURCE_REPORTED, location: "Sec. 2.2; Fig. 1 caption", fact: "TCAD baseline access device calibrated to array-averaged leakage of about 700,000 devices; representative coupling case uses 1.25 ns edges, VPP 2.5 V, VBBW -0.2 V, RWL 1 kOhm, CSN 10 fF, CC 515 fF; models include SRH, band-to-band tunneling, Fermi-Dirac statistics."}
+    - {label: SOURCE_REPORTED, location: "Fig. 3c caption; Sec. 3.1", fact: "Simulated charge loss per cycle varies by orders of magnitude with trap position near the passing wordline (36 ns ON, double-sided stress, hammer cycles for a 0.1 V storage-node shift)."}
+    - {label: AUTHOR_INTERPRETATION, location: "Sec. 3.2 / Fig. 4a", fact: "In the modeled 6F2 saddle-fin cell, removing electron migration (EM) cuts the RowHammer storage-node shift much more than removing sense-amp-mediated disturb (SAMD); the authors say the hierarchy may differ in 4F2 and 3D DRAM (left to future work)."}
+    - {label: AUTHOR_INTERPRETATION, location: "Sec. 4.1", fact: "Tail-versus-bulk hypothesis: rare effective traps explain earlier 0->1 first failures while the CC/SAMD-driven bulk explains the 1->0 majority at high hammer counts; the authors call it a working hypothesis."}
+    - {label: AUTHOR_INTERPRETATION, location: "Sec. 5", fact: "The authors state that a validated predictive compact model is beyond this paper's scope and must be tested on access patterns not used in calibration."}
+  key_conditions: "85 C, 6F2 saddle-fin DRAM access device, VBBW -0.2 V, VCORE-level bitline rails (VCORE value not stated in the pages read except 1.0 V bitline in Fig. 7), TCAD average-device calibration."
+  why_fits: "Disturb/retention-type floating-node charge evolution with trap-assisted transport, BTBT in TCAD, and leakage calibrated to measured arrays; the methodology (separate local trap, coupling, and shared-circuit boundary-condition contributions) is transferable as a thinking template for NAND program/read disturb and channel boosting (T02), but the device is NOT NAND."
+  vnand_directness: "Indirect. DRAM (planar-like saddle-fin access device, capacitor storage). Not a 3D NAND, not charge-trap storage, not cylindrical coaxial."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: do not carry DRAM RowHammer mechanisms (EM, CC, SAMD) or the ~9x leakage ratio to VNAND pass/disturb without a NAND-specific boundary-condition analysis (string-level shared bitline, boosted floating channel, coaxial field)."
+    - "The 9x ratio is a measured-and-fitted value for one DRAM access device and one bias pair; not a NAND quantity."
+    - "Hypotheses in Sec. 4 are interpretations backed by TCAD and DIMM data, not proofs; the paper itself notes average-device calibration does not validate rare-trap thresholds."
+  overlap_check: "No match in used_sources.md (W40-W44), origin/main, or branches. repo audit/2026/w42/rejected.md lists a different paper, arXiv 2608.14073 (SSD read disturbance)."
+  adoption_reason: "In-window, fully readable, quantitative device-physics paper on trap-assisted charge loss and leakage under shared-circuit bias; best readable item for T02/T03 analogies."
+
+- id: w46-s4
+  title: "Gateless 1T-DRAM for cryogenic memory applications"
+  authors: ["Yim", "Park", "Kang", "Park", "Kim", "Jeong", "Han"]
+  authors_note: "Surnames only, from Crossref (7 authors); full names to be taken from the Crossref record by the section author."
+  venue: "Applied Physics Letters (AIP Publishing), vol 129 issue 19, article 193301, open access CC BY 4.0 (Crossref license, VOR, start 2026-11-10)"
+  doi: 10.1063/5.0351216
+  publication_date: "2026-11-09 (Crossref issued/published) ; Crossref published-online 2026-11-10; OpenAlex 2026-11-09"
+  online_date: "2026-11-10 (Crossref published-online). Both 11-09 and 11-10 fall inside the W46 window (2026-11-09 .. 11-15)."
+  date_note: "Crossref created/deposited 2026-11-10 is deposit time, not used. Dates agree within one day and lie inside the window."
+  selection_class: new_this_week
+  source_access: abstract_only
+  access_detail: "Abstract taken from the Crossref record (2026-12-22). pubs.aip.org PDF and doi.org landing page returned HTTP 403 to curl (bot protection); not bypassed. No PMC/Europe PMC copy checked beyond Crossref. License is CC BY 4.0, so full text exists but was NOT read."
+  read_ranges: "Crossref abstract only (about 700 characters). Body, tables, figures, equations: not read."
+  resolve_evidence:
+    - "Crossref /works/10.1063/5.0351216: title, 7 authors, container Applied Physics Letters, volume 129 issue 19, article 193301, license CC BY 4.0"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "Gateless 1T-DRAM operation is demonstrated at cryogenic temperatures, motivated by cryogenic memory for quantum computing."}
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "Latch window expands from 0.26 V at 300 K to 2.26 V at 4 K, with a sensing margin of 414 uA at 4 K."}
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "Suppressed Shockley-Read-Hall recombination at cryogenic temperature is credited for static retention above 500 s at 77 K and 4 K and dynamic retention above 1000 s."}
+    - {label: UNKNOWN, location: "n/a", fact: "Device structure and dimensions, whether data are measured or simulated, bias conditions, how retention was defined and measured: not read."}
+  key_conditions: "UNKNOWN (not read) except temperatures 300 K, 77 K, 4 K named in the abstract."
+  why_fits: "Charge-retention memory cell whose authors credit better cryogenic static retention to suppressed SRH recombination (abstract; the abstract does not mention generation); a counterpart to the cryogenic GaN trapping item (freeze-out of thermal emission), and to the nanowire 1T-DRAM item."
+  vnand_directness: "None (gateless 1T-DRAM). Included for trap/recombination temperature dependence only."
+  extrapolation_warnings:
+    - "Abstract-only: no mechanism beyond the authors' one-sentence attribution may be attributed; no numeric claim beyond the abstract."
+    - "Cryogenic retention is not extrapolable to room-temperature or NAND retention."
+  overlap_check: "DOI/title not in used_sources.md or origin/main."
+  adoption_reason: "Replaces the JJAP charge-pumping accepted manuscript 10.35848/1347-4065/aec1ea, whose Crossref online date changed to 2026-11-25 so that first online availability is uncertain."
+
+- id: w46-s5
+  title: "Impact of Charge Carrier Trapping on GaN-HEMT Characteristics at Cryogenic Temperatures"
+  authors: ["Martin Fein", "Philipp Swoboda", "Simon Frank", "Ruediger Schwendemann", "Marc Hiller"]
+  venue: "PCIM Conference 2026 (Nuremberg), VDE Verlag, pp. 2735-2743 (per KITopen RIS); copy read is the KITopen preprint"
+  doi: "10.5445/IR/1000199117 (KITopen preprint record); original proceedings DOI 10.30420/566716362 (mEDRA, VDE Verlag)"
+  stable_url: https://publikationen.bibliothek.kit.edu/1000199117
+  publication_date: "UNVERIFIED for the proceedings. Conference ran 2026-06-09..2026-06-11 (web search, organizer-listed); the proceedings date itself was not confirmed. KITopen page shows 'Veroeffentlicht am 13.11.2026' (repository deposit)."
+  online_date: "2026-11-13 for the KITopen preprint copy only (repository page). Official proceedings online date: UNVERIFIED (Crossref has no record; DOI is registered with mEDRA; CSL-JSON from doi.org has no date)."
+  date_note: "The in-window date is a repository deposit date, not the first publication. Therefore classed archive_gap, not new_this_week."
+  selection_class: archive_gap
+  source_access: full_text
+  access_detail: "KITopen 'Preprint' PDF (12.0 MB) downloaded from the landing page link and parsed with pdftotext into quarantine/. License is 'KITopen-Lizenz' (not CC); only short paraphrase is used here."
+  read_ranges: "Extracted text characters 0 to about 25,800 of 33,283 read (abstract, Sec. 1-5, acknowledgments); first pass 2026-11-20 (fulltext_notes_w46-s5.md). On 2026-12-22 the reference list and Figs. 1-9 were also read (rendered; Figs. 6-9 from vector lines), so all 9 pages are covered; cited originals not read."
+  resolve_evidence:
+    - "doi.org/10.5445/IR/1000199117 -> HTTP 302 -> publikationen.bibliothek.kit.edu/1000199117 (2026-11-20)"
+    - "doi.org/10.30420/566716362 -> HTTP 302 -> tib.eu record; CSL-JSON via doi.org: title, 5 authors, container 'PCIM Conference 2026', publisher VDE Verlag, ISBN 9783800767168"
+    - "DataCite API (10.5445/ir/1000199117): title and 5 authors match"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "Sec. 2.2", fact: "DUT is a 50 mOhm Infineon GS-065-030-2L GaN-HEMT (Schottky gate); modified double-pulse test with parallel switch LS1 to limit self-heating; tmeas = 5 us; Rds,on averaged over 500 ns in the middle of tmeas; inductor 90 uH."}
+    - {label: SOURCE_REPORTED, location: "Sec. 4.2, Fig. 7", fact: "Static Rds,on falls by about a factor 4.5, from 42 mOhm to 9.6 mOhm, from room temperature to cryogenic (VDC 100 V, ID 10 A, VGS 6 V); hard switching adds about 2 mOhm, attributed to either higher Tj or hot-electron trapping."}
+    - {label: SOURCE_REPORTED, location: "Sec. 4.3, Fig. 8", fact: "At room temperature dRds,on versus idle drain bias VDS,idle (50/100/150/200 V; phases 3 min unbiased, 15 min biased, 15 min unbiased) peaks at 100 V; trapping time constant decreases with higher VDS,idle while de-trapping time constant shows no significant VDS,idle dependence."}
+    - {label: SOURCE_REPORTED, location: "Sec. 4.3, Fig. 9", fact: "At about 100 K (VDC 50 and 100 V) dynamic Rds,on variation stays within +-1 mOhm, the 100 V peak disappears, and hard-switching impact is much reduced."}
+    - {label: AUTHOR_INTERPRETATION, location: "Sec. 4.3", fact: "Suppressed dynamic behavior is attributed to trap freeze-out (Arrhenius-suppressed thermal emission at cryogenic temperature)."}
+    - {label: SOURCE_REPORTED, location: "Sec. 4.1, 4.3", fact: "Stated measurement limits: DUT temperature measured by a PCB-mounted PT1000 can differ from Tj by roughly 10 K (estimated), and there is no active temperature control, so the residual drift shows as a slight Rds,on decrease."}
+  key_conditions: "Commercial 650 V-class GaN-HEMT, double pulse variants, 10 A, VGS 6 V, 296 K vs 85-100 K (abstract and conclusion text say 77 K, results sections state 85 K / 100 K: internal inconsistency, flagged)."
+  why_fits: "HV device charge-trapping (dynamic on-resistance, hot-electron effects, drain-bias stress) with time-constant separation; the trap freeze-out argument is a counter-case to naive Arrhenius extrapolation of trapping/retention behavior."
+  vnand_directness: "None (GaN power HEMT). Relevance is methodological (bias-stress trap separation, temperature dependence of trapping)."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: GaN HEMT buffer/surface trapping does not map to VNAND charge-trap nitride or poly-Si grain-boundary traps."
+    - "Trap freeze-out reported only up to the stress durations used (15 min); the paper itself says long-term cryogenic trapping is future work."
+    - "Repository preprint; page/temperature inconsistency (77 K vs 85/100 K) means exact temperature per figure should be confirmed from the figures, which were not read."
+  overlap_check: "No match in used_sources.md, origin/main, or branches. W40 listed 10.3390/s26196254 (cryogenic CMOS HCI, a different paper)."
+  adoption_reason: "Fills the 3rd full-text slot with a readable HV-device trapping paper; labeled archive_gap because the official proceedings date predates the week (conference June 2026) and the in-window date is only the repository deposit."
+
+withdrawn_candidates:
+  - {id: w46-s2-old, doi: "10.1016/j.sse.2026.109442", reason: "metadata only (no abstract), online date unverified; kept as reserve for a later week if a PDF or API key becomes available"}
+  - {id: w46-s4-old, doi: "10.35848/1347-4065/aec1ea", reason: "2026-11-20 Crossref published-online 2026-11-13 (accepted manuscript) was replaced by 2026-11-25 on 2026-12-22 (print 2026-11-30); first online availability uncertain, new_this_week cannot be claimed; candidate for W48 (VOR date 2026-11-25), accepted-manuscript read notes exist (fulltext_notes_w46-s4.md)"}
+  - {id: reserve-ferro, doi: "10.1080/14686996.2026.2740253", reason: "Crossref published-online 2026-11-09 vs Europe PMC electronic publication and Crossref created 2026-10-12: first online date conflicts, not in-window reliable"}

@@ -1,0 +1,61 @@
+sympy 1.14.0
+
+[0] Dynamic Reprogramming Voltage Design and Optimization for 3D TLC NAND Flash Memory in Physical-Layer Storage Systems | ['Haihua Hu', 'Chunru Xiong'] | online [2026, 11, 10] | vol 17 issue 11 page 1306 | vor https://creativecommons.org/licenses/by/4.0/
+    phrase present: long-term data retention degradation and persistent cell loss
+    phrase present: effectively boost storage density and memory endurance
+    phrase present: proposes a dynamic write voltage design and optimization scheme
+    phrase present: extracts physical-layer channel parameters from real flash chips
+    phrase present: integrates them into the threshold voltage distribution model
+    phrase present: from MLC mode to TLC mode
+    phrase present: for reliable data refresh in SSD controllers
+    digits outside '3D': none -> no numerical result in the abstract
+    word 'error rate' in abstract: False
+    word 'RBER' in abstract: False
+    word 'lifetime' in abstract: False
+    word 'charge' in abstract: False
+    word 'trap' in abstract: False
+    word 'cylind' in abstract: False
+    word 'layer count' in abstract: False
+    word 'temperature' in abstract: False
+    word 'erase' in abstract: False
+    word 'ISPP' in abstract: False
+    word 'simulat' in abstract: False
+
+[1] coaxial DeltaV integral OK; planar limit sigma*t/epsilon ; unit of Q'/eps: volt
+
+[2] DeltaVth = N' ln(rg/rt)/(2 pi e2); channel-side field unchanged when V_PGM and DeltaVth rise equally
+    => ideal ISPP slope 1 in any radius; charge per volt dN'/dVth = 2 pi e2/ln(rg/rt)
+    areal charge per volt (at r_t), coax/planar = y/ln(1+y), series 1 + y/2 - y**2/12 + O(y**3)
+    y=1/2: y/ln(1+y) = 1.2332; ln(1+y)/y = 0.8109; S(y) = 0.1779
+    y=1: y/ln(1+y) = 1.4427; ln(1+y)/y = 0.6931; S(y) = 0.2787
+    y=2: y/ln(1+y) = 1.8205; ln(1+y)/y = 0.5493; S(y) = 0.3932
+
+[3] Q(h+u)+Q(h-u) = 2Q(h)[1 + h phi(h)/(2Q(h)) u^2 + O(u^4)]
+    read reference off by delta: u = delta/sigma; write level off by delta with re-optimized read: u = delta/(2 sigma) -> penalty 1/4
+    equal-z read level: z = (mu_b-mu_a)/(sigma_a+sigma_b)  OK
+    common shift leaves every z unchanged once the read level follows
+
+[4] h* = [W-(d7-d0)]/sum(s_k+s_k+1); gaps G_k = (d_k+1-d_k) + (s_k+s_k+1) h*  (sum = W, all z equal) OK
+    linear: equal gaps -> h_min/h0 = 1 - 1 q ; optimal -> 1 - q
+    quadratic: equal gaps -> h_min/h0 = 1 - 13/7 q ; optimal -> 1 - q
+    quadratic loss, equal widths, fresh z h0 = 3 (illustrative):
+      D/W=0.05: equal 0.9071, optimal 0.9500, Q 3.250e-03 vs 2.186e-03, worst-boundary ratio 1.49
+      D/W=0.10: equal 0.8143, optimal 0.9000, Q 7.286e-03 vs 3.467e-03, worst-boundary ratio 2.10
+      D/W=0.20: equal 0.6286, optimal 0.8000, Q 2.967e-02 vs 8.198e-03, worst-boundary ratio 3.62
+    MLC (3 gaps) vs TLC (7 gaps), same window and widths: h_MLC/h_TLC = 7/3
+      h_TLC=2.0: Q = 2.275e-02; h_MLC=4.667: Q = 1.531e-06
+      h_TLC=2.5: Q = 6.210e-03; h_MLC=5.833: Q = 2.717e-09
+      h_TLC=3.0: Q = 1.350e-03; h_MLC=7.000: Q = 1.280e-12
+
+[5] upward-only reachable TLC levels from MLC state i (0..3)
+    spread placement 2i: reachable [8, 6, 4, 2]; min log2 = 1.000 bit; mean log2 = 2.146 bit
+    compact placement i: reachable [8, 7, 6, 5]; min log2 = 2.322 bit; mean log2 = 2.679 bit
+    overshoot z=(U-mu)/s: dz/dt = (-mu' - z s')/s -> retention lowers overshoot iff -mu' > z s'
+    ISPP uniform landing in one step: variance Delta**2/12
+
+[6] residual mean square: fixed M^2, full adaptation s_e^2, gain g* = M^2/(M^2+s_e^2) -> M^2 s_e^2/(M^2+s_e^2)
+      s_e/M=0.5: full 0.250, g*=0.800, best 0.200 (units of M^2)
+      s_e/M=1.0: full 1.000, g*=0.500, best 0.500 (units of M^2)
+      s_e/M=2.0: full 4.000, g*=0.200, best 0.800 (units of M^2)
+
+all assertions passed

@@ -1,0 +1,48 @@
+sympy 1.14.0
+[1] window 2026-11-09 .. 2026-11-15 ; items 1-4 inside -> new_this_week; item 5: repository release 2026-11-13 is not the first publication (conference 2026-06-09 ) -> archive_gap
+[1] full_text 3 / 5 ; abstract_only 2 / 5
+[1] search 2026-11-20 is 5 days after window end
+[1] writing / issue date 2026-12-22 is 37 days after window end
+[2] C'coax/C'planar = E(r_ch)/(V/t) = x/log(x + 1) = 1/g(x) > 1 ; limit x->0: 1 ; at x=1/2: inner 1.233 outer 0.8221
+[2] units E: volt/meter ; dV: volt
+[3] boost-loss coax/planar - (1-y/2) g(x) = 0 ; volume factor = 1 - y/2 ; ratio = volume factor / C' ratio ; x=1/2,y=1/4: 0.7096 (item 4: 0.710)
+[3] unit of q G t_s t/eps: volt/second
+[4] 1/g: [1.233, 1.443, 1.820] ; g: [0.811, 0.693, 0.549] ; mid-dielectric lever arm at r_ch/t = 1: 0.415
+[4] item 5 lever arm is not g: at x=1 0.4150 vs g(1) = 0.6931 ; limits x->0: 1/2 vs 1
+[5] latch: M = (beta + 1)/beta for both items
+[6] holes: 12.6 ; qN/tau = 4.04 pA ; V_hold-V_LD2 = 0.040 V ; Eg - drop = 0.38 eV ; half-select read, write1 = [1.75, 3.25] V vs V_LU 1.53 V
+[6] S_f circle of equal area: 9.90
+[7] 8e7 x 50 ns = 4.00 s ; SS limit 85 degC = 71.1 mV/dec ; 65 mV/dec -> 54.4 degC ; 3.37 uV x 10 fF / q = 0.21 e
+[8] Ea for 10x: 20.6 meV (300->77 K), 0.84 meV (77->4 K) ; 95% lower bound, N=1, 500 s: 167. s ; 414 uA x 1 V = 207*watt/500000
+[9] 42/9.6 = 4.38 ; tau_e(77)/tau_e(100) at 0.1 eV = 54.0 ; Ea moving 6.4 -> 15 min (296->100 K, no T^2) = 11.1 meV ; 32.8/0.50 = 65.6
+[10] common shift leaves gaps unchanged ; residual(g=1) - residual(g=0) = -(M_dev - s_e)*(M_dev + s_e) -> > 0 iff s_e > M
+[11] quoted strings checked: 127 ; missing in item text: []
+[12] page ko 360 en 360 strict ko/en alternation: True
+[12] head ko 27 en 27 strict ko/en alternation: True
+[12] tail ko 146 en 146 strict ko/en alternation: True
+[12] i1 ko 31 en 31 strict ko/en alternation: True
+[12] i2 ko 41 en 41 strict ko/en alternation: True
+[12] i3 ko 42 en 42 strict ko/en alternation: True
+[12] i4 ko 34 en 34 strict ko/en alternation: True
+[12] i5 ko 39 en 39 strict ko/en alternation: True
+[13] nesting errors: [] ; unclosed: [] ; duplicate ids: [] ; TOC entries: 14 in order: True
+[13] cells per row in head/tail tables: {0: [4], 1: [1, 2], 2: [4], 3: [5], 4: [5], 5: [4], 6: [4]}
+[14] supplementary-table headings in page order: ['1', '2', '3', '4', '5', '6', '7']
+[14] item 1 references: ['1', '2']
+[14] item 2 references: ['3']
+[14] item 3 references: ['4']
+[14] item 4 references: ['5']
+[14] item 5 references: ['6']
+[15] forbidden hits in head+tail : {}
+[15] forbidden hits in i1 : {}
+[15] forbidden hits in i2 : {}
+[15] forbidden hits in i3 : {}
+[15] forbidden hits in i4 : {}
+[15] forbidden hits in i5 : {}
+[16] distinct doi.org links in Sources: 6 ['10.1038/s41598-026-79954-5', '10.1063/5.0351216', '10.30420/566716362', '10.3390/mi17111306', '10.48550/arXiv.2611.17634', '10.5445/IR/1000199117']
+[16] item 1 DOI present in item: ['10.3390/mi17111306']
+[16] item 2 DOI present in item: ['10.1038/s41598-026-79954-5']
+[16] item 3 DOI present in item: ['10.48550/arXiv.2611.17634']
+[16] item 4 DOI present in item: ['10.1063/5.0351216']
+[16] item 5 DOI present in item: ['10.30420/566716362', '10.5445/IR/1000199117']
+done

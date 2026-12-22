@@ -1,0 +1,91 @@
+sympy 1.14.0
+
+[C1] static RDS,on ratio
+ text 42/9.6 = 4.375 (source: approximately 4.5); 1/4.5 of 42 = 9.33
+ Fig.7 SS: 42.22 @ 296.4 K -> 9.60 @ 90.6 K, ratio 4.40; min 9.12; gaps [[94.3, 130.3], [208.5, 248.7], [249.0, 264.2]]
+ Fig.7 HS: 44.38 @ 294.5 K -> 10.68 @ 90.8 K, ratio 4.15; min 10.60; gaps []
+
+[C2] Fig.6 cross-check, 2.0-2.5 us window
+ 296 K: V=0.4574 V, I=9.674 A, R=47.28 mohm
+ 85 K: V=0.1121 V, I=9.692 A, R=11.57 mohm
+ ratio 4.09
+
+[C3] which temperature: coldest plotted point and drift
+ coldest Fig.7 point SS/HS [K]: 90.6 90.8 ; coolant LN2 77 K; labels 85 K (Fig.6), 100 K (Fig.9)
+ HS slope 90-115 K = 0.0451 mohm/K; HS mean at 98-102 K = 11.17 mohm
+ Fig.9 50_HS: fitted drift over 32.7 min = -0.90 mohm -> -20 K equivalent (HS slope)
+ Fig.9 100_HS: fitted drift over 32.7 min = -0.58 mohm -> -13 K equivalent (HS slope)
+ Fig.9 50_SS: fitted drift over 32.7 min = -0.65 mohm -> -14 K equivalent (HS slope)
+ Fig.9 100_SS: fitted drift over 32.7 min = -0.72 mohm -> -16 K equivalent (HS slope)
+ 50_HS: equivalent T at phase I 99 K, end of III 81 K (linear, below 90.8 K extrapolated); R_IIIend 10.30 vs coldest Fig.7 HS mean(90-94 K) 10.86
+ 100_HS: equivalent T at phase I 97 K, end of III 83 K (linear, below 90.8 K extrapolated); R_IIIend 10.40 vs coldest Fig.7 HS mean(90-94 K) 10.86
+ split at the coldest plotted HS point (90.8 K); line through the 98-102 K mean with the 90-115 K slope
+  line value at 90.8 K = 10.75 mohm; lowest plotted HS value in Fig.7 = 10.60 mohm
+  50_HS: in range 98.9 -> 90.8 K = 8.1 K; below range (EXTRAPOLATION_ONLY) 10.1 K; R_IIIend 10.30 mohm is below every plotted Fig.7 HS value: True
+  100_HS: in range 96.7 -> 90.8 K = 5.8 K; below range (EXTRAPOLATION_ONLY) 7.8 K; R_IIIend 10.40 mohm is below every plotted Fig.7 HS value: True
+  dT(50_HS) = 20.0 +- 4.2 K (k=1, assumed u)
+  dT(100_HS) = 12.9 +- 2.8 K (k=1, assumed u)
+
+[C4] sheet-resistance model R = L/(W q n mu): Delta n/n0 = R0/R1 - 1 if mu, L, W, contacts unchanged
+ symbolic (n0-n1)/n0 - (1 - R0/R1) = 0
+ RT 50 V SS: R_I 40.5, R_II 66.4, dR 25.9 mohm, dR/R 64 %, n loss 39 %; last-5-min rise 2.16; end III above I 9.6 mohm (37 %)
+ RT 50 V HS: R_I 46.8, R_II 69.8, dR 23.1 mohm, dR/R 49 %, n loss 33 %; last-5-min rise 1.47; end III above I 4.9 mohm (21 %)
+ RT 100 V SS: R_I 42.8, R_II 75.6, dR 32.8 mohm, dR/R 77 %, n loss 43 %; last-5-min rise 0.25; end III above I 7.3 mohm (22 %)
+ RT 100 V HS: R_I 46.4, R_II 78.5, dR 32.1 mohm, dR/R 69 %, n loss 41 %; last-5-min rise 0.11; end III above I 5.6 mohm (17 %)
+ RT 150 V SS: R_I 42.1, R_II 73.5, dR 31.4 mohm, dR/R 75 %, n loss 43 %; last-5-min rise 0.39; end III above I 6.4 mohm (20 %)
+ RT 150 V HS: R_I 45.2, R_II 76.5, dR 31.3 mohm, dR/R 69 %, n loss 41 %; last-5-min rise 0.22; end III above I 4.7 mohm (15 %)
+ RT 200 V SS: R_I 42.2, R_II 66.8, dR 24.6 mohm, dR/R 58 %, n loss 37 %; last-5-min rise 0.38; end III above I 3.8 mohm (15 %)
+ RT 200 V HS: R_I 46.0, R_II 71.1, dR 25.1 mohm, dR/R 55 %, n loss 35 %; last-5-min rise 0.50; end III above I 3.2 mohm (13 %)
+ CT 50 V SS: step 0.17 mohm, dR/R 1.5 %, n loss 1.5 %; suppression absolute x153, normalized x42
+ CT 100 V SS: step 0.50 mohm, dR/R 4.7 %, n loss 4.5 %; suppression absolute x65, normalized x16
+ static-R factor contained in absolute suppression (100 V SS): 3.98
+
+[C5] bias-synchronous steps in Fig.9 (common-slope lines, white-noise SE; correlated drift not included)
+ 50_SS: on +0.22 +- 0.01, off -0.12 +- 0.03 mohm; point scatter 0.032; mean 11.11; half range 0.41
+ 100_SS: on +0.59 +- 0.03, off -0.42 +- 0.02 mohm; point scatter 0.051; mean 10.97; half range 0.58
+ 50_HS: on +0.04 +- 0.04, off -0.05 +- 0.04 mohm; point scatter 0.136; mean 10.68; half range 0.65
+ 100_HS: on -0.08 +- 0.05, off +0.04 +- 0.04 mohm; point scatter 0.145; mean 10.69; half range 0.59
+ SS-HS mean offset in Fig.9: 50 V +0.43, 100 V +0.28 mohm; = 9 and 6 K of HS slope
+
+[C6] hard-switching increment
+ Fig.7 92 K: HS-SS = 1.32 mohm = 14 % of SS
+ Fig.7 150 K: HS-SS = 1.09 mohm = 8 % of SS
+ Fig.7 200 K: HS-SS = 0.86 mohm = 4 % of SS
+ Fig.7 250 K: HS-SS = 2.23 mohm = 8 % of SS
+ Fig.7 293 K: HS-SS = 3.31 mohm = 8 % of SS
+ Fig.8 50 V: HS-SS phase I +6.3, end II +3.5; difference of dR_II -2.8 mohm
+ Fig.8 100 V: HS-SS phase I +3.5, end II +2.8; difference of dR_II -0.7 mohm
+ Fig.8 150 V: HS-SS phase I +3.0, end II +3.0; difference of dR_II -0.1 mohm
+ Fig.8 200 V: HS-SS phase I +3.8, end II +4.3; difference of dR_II +0.5 mohm
+
+[C7] time constants at RT (Fig.8)
+ 50 V SS: t63 rise 3.86 min, t50 fall 6.24 min, prompt drop fraction 22 %, tail tau 8.0 [7.1, 9.2] min, tail amplitude 10.8 mohm (42 %)
+ 50 V HS: t63 rise 3.05 min, t50 fall 3.55 min, prompt drop fraction 24 %, tail tau 7.5 [6.8, 8.3] min, tail amplitude 12.6 mohm (55 %)
+ 100 V SS: t63 rise 1.65 min, t50 fall 1.92 min, prompt drop fraction 36 %, tail tau 6.4 [5.7, 7.2] min, tail amplitude 12.3 mohm (38 %)
+ 100 V HS: t63 rise 1.54 min, t50 fall 1.68 min, prompt drop fraction 36 %, tail tau 6.0 [5.5, 6.6] min, tail amplitude 13.8 mohm (43 %)
+ 150 V SS: t63 rise 0.72 min, t50 fall 0.63 min, prompt drop fraction 45 %, tail tau 5.8 [5.2, 6.6] min, tail amplitude 9.5 mohm (30 %)
+ 150 V HS: t63 rise 0.72 min, t50 fall 0.75 min, prompt drop fraction 45 %, tail tau 5.5 [5.0, 6.0] min, tail amplitude 11.3 mohm (36 %)
+ 200 V SS: t63 rise 0.37 min, t50 fall 0.28 min, prompt drop fraction 54 %, tail tau 5.4 [4.7, 6.3] min, tail amplitude 6.3 mohm (26 %)
+ 200 V HS: t63 rise 0.36 min, t50 fall 0.28 min, prompt drop fraction 56 %, tail tau 3.2 [2.9, 3.5] min, tail amplitude 6.5 mohm (26 %)
+ log-log slope of t63 rise (SS) vs V: -1.68 (descriptive, 4 points); ratio 50 V/200 V rise 10.6, fall t50 22, tail 1.5
+
+[C8] thermal emission tau_e = exp(Ea/kT)/(gamma sigma T^2)
+ tau(T2)/tau(T1) = T1**2*exp(E_a*(T1 - T2)/(T1*T2*k))/T2**2
+ Ea=0.05 eV: 296->100 K x4.08e+02; 100->85 K x3.85e+00; 100->77 K x9.54e+00
+ Ea=0.1 eV: 296->100 K x1.90e+04; 100->85 K x1.07e+01; 100->77 K x5.40e+01
+ Ea=0.2 eV: 296->100 K x4.14e+07; 100->85 K x8.32e+01; 100->77 K x1.73e+03
+ Ea=0.3 eV: 296->100 K x9.00e+10; 100->85 K x6.45e+02; 100->77 K x5.54e+04
+ Ea=0.5 eV: 296->100 K x4.25e+17; 100->85 K x3.87e+04; 100->77 K x5.67e+07
+ T^2 factor alone 296->100 K: 8.76
+ Ea that moves a 6.4 min RT tail to 15 min at 100 K without T^2 factor: 11 meV
+
+[C9] pulse energy and duty
+ I^2 R t at 42 mohm: 21.0 uJ per pulse, average over 7 s 3.00 uW; unit check 2.1e+4*Prefix(micro, mu, -6, 10)*Prefix(milli, m, -3, 10) J
+ I^2 R t at 9.6 mohm: 4.8 uJ per pulse, average over 7 s 0.69 uW; unit check 4.8e+3*Prefix(micro, mu, -6, 10)*Prefix(milli, m, -3, 10) J
+ t_fw/t_idle = 1.4e-07; phase II bias duty in HS vs phase I exposure ratio = 7e+06; samples in 15 min at 7 s = 129
+
+[C10] coaxial background (not from the source)
+ integral E dr - Q/(2 pi eps) ln(ro/ri) = 0
+ r_c/t=1, sheet mid-dielectric: lever arm 0.415 vs planar 0.500
+ r_c/t=2, sheet mid-dielectric: lever arm 0.450 vs planar 0.500
+ r_c/t=5, sheet mid-dielectric: lever arm 0.477 vs planar 0.500

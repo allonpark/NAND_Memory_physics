@@ -1,0 +1,153 @@
+SymPy 1.14.0
+
+C1 standby power P = I*V [S]
+  ours: 3.6 pW (source 3.61)
+  biristor: 1768 pW (source 1760)
+  TRAM I=0.65 (text): 0.3575 pW (source 0.36)
+  TRAM I=0.36 (figure label): 0.198 pW (source 0.36)
+C2 Table 1 ratios: 2706.645056726094 36.95299837925446
+C3 read ratio: 1500000.0
+
+C4 Eq.(1): I_A = M*beta*I_Btot with I_Btot = I_B + (M-1)*beta*I_Btot
+  residual vs source: 0 ; pole at M = [(beta + 1)/beta]
+
+C5 mean of V*I over 0.4 V for constant slope S: I = I0*10^((V-V0)/S)
+  ours: 77.35 pW
+  TRAM: 1.678e+04 pW
+  I multiplier per +0.1 V: S=220: 2.85  S=151 (local, F): 4.59  S=72: 24.5
+  V_hold - V_LD2 = 0.040000000000000036 V;  V_LD1 - V_hold = 0.62 V
+
+C6 carrier count in P2 = p*Area*L
+  hold '1' 6.3e17: 12.6  (Poisson sqrt(N)/N = 0.28)
+  after write-0 3.0e17: 6  (Poisson sqrt(N)/N = 0.41)
+  no buffer 7.1e17: 14.2  (Poisson sqrt(N)/N = 0.27)
+  acceptors P2 1.1e18: 22  (Poisson sqrt(N)/N = 0.21)
+  acceptors P3 1e17: 2  (Poisson sqrt(N)/N = 0.71)
+  residual fraction 3.0/6.3 = 0.476
+  electron spacing at 4.5 pA: 35.6039252 ns
+  charge-control scale q*N/tau_h (tau_h = 5e-7 s [S], N = 12.6): 4.03748511768 pA
+
+C7 II energy budget (band edges are figure readings, +-0.03 eV)
+  hold 0.8 V, Fig.2d: E_C drop 1.32 eV; minus 0.92 eV (SiGe, S): +0.40; minus 1.12 eV (Si, A): +0.20
+  write-0, buffer, Fig.5b: E_C drop 0.54 eV; minus 0.92 eV (SiGe, S): -0.38; minus 1.12 eV (Si, A): -0.58
+  write-0, no buffer, Fig.5b: E_C drop 0.52 eV; minus 0.92 eV (SiGe, S): -0.40; minus 1.12 eV (Si, A): -0.60
+  Boltzmann factor for missing 0.38 eV at 300 K [A]: 4.1331480792985467e-07
+  figure-independent check: qV = 0.50 eV above the N2 Fermi level for an electron at the N1 Fermi level; Eg - qV = 0.42 eV (non-degenerate N2: E_C(N2) >= E_F, so kinetic energy <= qV + thermal excess)
+  Boltzmann factor for 0.42 eV at 300 K [A]: 8.796512828926831e-08
+  consistency: E_C(N1)-E_C(N2) = 0.34 eV (F) = qV - degeneracy(N1) - (E_C-E_F)(N2), i.e. N1 degeneracy does not add to qV
+  4.5 pA over scatter of measured off-current 3e-13..2e-12 A (Fig.1c, F): 2.25 to 15.0
+  rate ratio no-buffer/buffer: text 1.1e28 -> 99.99999999999999  figure 2.1e28 -> 190.9
+  pairs per nm of peak width in 6 ns: 50.4 (no buffer, 2.1e28) 0.264 (buffer)
+
+C8 valence-offset leverage exp(dEv/kT), dEv = 0.22 eV [S]; T not given in source [A]
+  300 K: 4964
+  358 K: 1250
+
+C9 oxide cross-section: shape factor S_f = C'/eps
+  coax S_f = 2*pi/log((r_i + t)/r_i)
+  equal-area r_i=11.28 nm: 9.90; equal-perimeter r_i=12.73 nm: 10.84; planar 4 faces 80/10 = 8.00; two faces 4.00
+  square-in-square (FD, h=1,0.5,0.25 nm): 10.2989 10.2595 10.2441; analytic 8+4*0.5588 = 10.235
+
+C10 potential change of the wire when p rises by 6.3e17 cm^-3 [S]; eps_ox=3.9, eps_Si=11.7 [A]; poly equipotential, infinite uniform wire (upper bound for this charge)
+  all-around square: oxide 0.114 V, + centre 0.029 V = 0.143 V;  with p=1e18: 0.227 V
+  two-sided 2D slab: oxide 0.292 V, + centre 0.049 V = 0.341 V;  with p=1e18: 0.541 V
+  Fig.4b reading: 0.30 +- 0.03 V at P2 (state 0 -> 1)
+  extra positive sheet needed in the all-around case to reach 0.30 V, /q: 4.33e+11 cm^-2
+
+C11 write-1 oxide field upper bound: full 5.7 V [S] across 10 nm [S] (no band bending, no body potential) [A]
+  coax equal-area: E(r_i) = 7.96, E(r_o) = 4.22 MV/cm
+  coax equal-perimeter: E(r_i) = 7.72, E(r_o) = 4.33 MV/cm
+  planar average 5.7 V/10 nm = 5.70 MV/cm (reference only)
+  body at -E_C: Fig.4a E_C(P) about -2.3 eV -> about 2.3 V: equal-area E(r_i) = 3.21 MV/cm
+
+C12 half-select levels on a cross-point, half-bias around V_hold [A]; V_LU 1.53, V_LD2 0.76 [S]
+  write 1: 3.25 V
+  read: 1.75 V
+  write 0: 0.15 V
+C13 all-'1' array hold power per 2^30 cells: 3.8654705664 mW
+C14 written-0 hold current (F) 10^-12.86 = 1.4e-13 A; quasi-static HRS at 0.8 V (Fig.2a, F) 10^-15.2 = 6.3e-16 A; ratio 219
+C15 read-1 current at 5.3 ns into the pulse (F) 10^-9.57 = 2.7e-10 A -> ratio to 1 pA 269
+C16 band offsets: 1.12-0.92-0.22 = -0.02 eV conduction-band share (1.12 eV assumed)
+
+=== figure reading (system Python, embedded images) ===
+Fig2a frame
+ dark columns: [119, 120, 678, 679, 849, 850, 1407, 1408, 1409]
+ dark rows   : [114, 556, 557]
+Fig2a section (2), orange branch: V, log10 I
+  0.84 -11.13 (run 5 px)
+  0.86 -10.98 (run 4 px)
+  0.88 -10.82 (run 3 px)
+  0.90 -10.69 (run 3 px)
+  0.92 -10.58 (run 3 px)
+  0.94 -10.52 (run 3 px)
+  0.96 -10.45 (run 3 px)
+  0.98 -10.38 (run 3 px)
+  1.00 -10.30 (run 4 px)
+  1.02 -10.18 (run 3 px)
+  1.04 -10.08 (run 3 px)
+  1.06 -9.96 (run 4 px)
+  1.08 -9.87 (run 3 px)
+  1.10 -9.77 (run 3 px)
+  1.12 -11.87 (run 1 px)
+  1.14 -11.84 (run 1 px)
+  1.16 -9.57 (run 3 px)
+  1.18 -9.50 (run 3 px)
+  1.20 -9.43 (run 3 px)
+  1.22 -9.36 (run 3 px)
+  1.24 -9.30 (run 3 px)
+  1.26 -9.26 (run 1 px)
+  1.28 -9.13 (run 3 px)
+  1.30 -9.02 (run 3 px)
+  1.32 -8.92 (run 3 px)
+  1.34 -8.82 (run 3 px)
+  1.36 -8.72 (run 3 px)
+  1.38 -8.58 (run 3 px)
+  1.40 -8.36 (run 2 px)
+  1.42 -8.24 (run 1 px)
+  kept: [np.float64(0.84), np.float64(0.86), np.float64(0.88), np.float64(0.9), np.float64(0.92), np.float64(0.94), np.float64(0.96), np.float64(0.98), np.float64(1.0), np.float64(1.02), np.float64(1.04), np.float64(1.06), np.float64(1.08), np.float64(1.1), np.float64(1.16), np.float64(1.18), np.float64(1.2), np.float64(1.22), np.float64(1.24), np.float64(1.26), np.float64(1.28), np.float64(1.3), np.float64(1.32), np.float64(1.34), np.float64(1.36), np.float64(1.38), np.float64(1.4), np.float64(1.42)]
+Fig3 frame
+ dark columns: [107, 612]
+ dark rows   : [73, 472]
+TRAM(blue) 0.55:-12.09 0.57:-11.87 0.59:-11.61 0.61:-11.29 0.63:-11.01 0.65:-10.72 0.67:-10.54 0.69:-10.31 0.71:-9.94 0.73:-9.69 0.75:-9.39 0.77:-9.06 0.79:-8.64 0.81:-8.47 0.83:-8.19 0.85:-7.89 0.87:-7.65 0.89:-7.42 0.91:-7.18 0.93:-7.11 0.95:-6.90
+  arithmetic mean of V*I over 0.55-0.95 V = 1.31e+04 pW
+biristor(red) 1.33:-8.51 1.35:-8.08 1.37:-7.67 1.39:-7.39 1.41:-7.12 1.43:-7.01 1.45:-6.96 1.47:-6.90 1.49:-6.84 1.51:-6.81 1.53:-6.73 1.55:-6.69 1.57:-6.66 1.59:-6.62 1.61:-6.58 1.63:-6.54 1.67:-6.51 1.73:-6.43
+  arithmetic mean of V*I over 1.33-1.73 V = 2.92e+05 pW
+ours (Fig 2a) mean V*I over 0.80-1.20 V = 111 pW
+end-point slope 0.80-1.20 V: 209 mV/dec
+end-point slope 0.80-1.42 V: 200 mV/dec
+ours, window starting at V_LD2: 0.76-1.16 V = 73.9 pW
+local slope 0.80-0.90 V: 151 mV/dec
+Fig6 frame
+ dark columns: [109, 110, 298, 450, 637, 638, 872, 873, 874, 1401]
+ dark rows   : [24, 217, 218]
+ dark columns: [109, 110, 298, 450, 637, 638, 872, 873, 874, 1401]
+ dark rows   : [20, 213, 214]
+Fig6b read-0 plateau (col 990..1015): [(np.float64(-11.969072164948454), 3), (np.float64(-14.791237113402062), 6), (np.float64(-11.969072164948454), 3)]
+Fig6b hold after read-0 (cols 1100,1200,1350): [(np.float64(-12.858247422680412), 2), (np.float64(-12.858247422680412), 2), (np.float64(-12.858247422680412), 2)]
+Fig6a hold line row 130: log10 I = -11.20
+Fig6a read-1 trace, t(ns): log10 I (grey, lowest run)
+  10.4: -10.04 (3 px)
+  11.1: -9.96 (3 px)
+  11.8: -9.88 (3 px)
+  12.5: -9.88 (3 px)
+  13.2: -9.80 (3 px)
+  13.9: -9.77 (2 px)
+  14.6: -9.69 (2 px)
+  15.3: -9.57 (3 px)
+  16.0: -9.49 (3 px)
+  16.7: -9.38 (2 px)
+  17.4: -9.19 (3 px)
+  18.1: -8.84 (6 px)
+  18.8: -7.29 (26 px)
+  19.5: -6.02 (5 px)
+  20.2: -6.09 (9 px)
+Fig4b E_C columns (native px), dark and grey rows between y=90 and 260:
+  E_C grey(0) 0.67 eV, dark(1) 0.43 eV, shift 0.25 eV
+  col 965 dark [182, 183, 184, 185, 186, 187, 190, 191] grey [163, 164, 165]
+  E_C grey(0) 0.67 eV, dark(1) 0.37 eV, shift 0.30 eV
+  col 975 dark [190, 191, 192] grey [164, 165]
+  E_C grey(0) 0.63 eV, dark(1) 0.36 eV, shift 0.27 eV
+  col 985 dark [191, 192] grey [166, 167, 168, 169]
+  E_C grey(0) 0.57 eV, dark(1) 0.36 eV, shift 0.21 eV
+  col 995 dark [191, 192, 193] grey [172, 173, 174]
+Fig2a HRS at 0.80 V: log10 I = -15.2 [473, 474, 475]
