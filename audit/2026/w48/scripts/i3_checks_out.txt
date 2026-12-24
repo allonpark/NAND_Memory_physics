@@ -1,0 +1,107 @@
+sympy 1.14.0
+
+[C1] Eq.(2) as the solution of a rate equation, sum rule, limit to Eq.(3)
+ dNp/dD - [lam*kap*beta*D^(beta-1) - Np/Dc] = 0
+ Not+Nit = D**beta*kappa   (free of lambda and Dc)
+ beta=1, lam=1: Np - kap*Dc*(1-exp(-D/Dc)) = 0
+ numeric g(3,2/3): series 0.519892659  sympy 0.519892658741
+
+[C2] Fig.8 parameters put into Eq.(2) reproduce Fig.1(c) and Fig.6 (units: 1e10 cm-2, krad)
+ 1 rad/s, 10 krad: Not 7.610 Nit 2.318 sum 9.928 ; Fig.1c 7.606 2.312 sum 9.917
+ 167u  kappa 9.51 beta 0.683 Dc 0.178 krad lam 0.990 | max |curve-model| Not 0.25 Nit 0.28
+ 1m    kappa 7.94 beta 0.592 Dc 0.051 krad lam 0.863 | max |curve-model| Not 0.33 Nit 0.04
+ 0.1   kappa 3.09 beta 0.697 Dc 1.614 krad lam 0.684 | max |curve-model| Not 0.05 Nit 1.12
+ 1     kappa 2.14 beta 0.666 Dc 7.273 krad lam 0.448 | max |curve-model| Not 0.03 Nit 0.05
+ tau_c = Dc/q (s): {'167u': '1.06e+06', '1m': '5.14e+04', '0.1': '1.61e+04', '1': '7.27e+03'}  ratio max/min 146
+ decades in dose rate: 3.78
+ exposure time: 60 krad@1 rad/s 16.7 h; 50 krad@0.1 5.8 d; 10 krad@1 mrad/s 116 d; 3 krad@0.167 mrad/s 208 d
+
+[C3] held-out points
+ 1 rad/s 60 krad: Not pred 19.44 meas 21.58 (-10%); Nit 13.44 / 13.77 (-2%); total 32.88 / 35.36 (-7.0%)
+ 0.1 rad/s 50 krad: Not pred 15.55 meas 19.11 (-19%); Nit 32.38 / 32.81 (-1%); total 47.93 / 51.92 (-7.7%)
+ 1 mrad/s 5 krad: Not pred 3.03 meas 2.77 (+9%); Nit 17.43 / 19.79 (-12%); total 20.46 / 22.56 (-9.3%)
+ largest measured dose in 6e, 6f: 4.998 4.998  orange points at [5.0, 10.0]
+
+[C4] what the 60-krad total tests: independent refits to the plotted 1 rad/s points, D<=10 krad
+ power law on total only: 2.177 D^0.659 -> total(60) 32.4 (measured 35.4, -8%)
+ two independent power laws: Not 2.205 D^0.537 -> 19.9 ; Nit 0.0629 D^1.60 -> 43.3 ; total 63.1 (+79%)
+ Fig.8 kappa,beta: total(60) = 32.75 ; fully coupled linear kappa*D = 64.7
+ bars: kappa +-0.056 beta +-0.0129 -> total(60) rel. 5.9% if uncorrelated
+ lambda profile (kappa,beta,Dc refitted at each lambda; SSE in (1e10)^2):
+  lam 0.250 SSE 0.831 rms 0.263 | kappa 2.34 beta 0.616 Dc 2.29 | 60 krad: Not 22.1 Nit 7.1 total 29.2
+  lam 0.300 SSE 0.618 rms 0.227 | kappa 2.32 beta 0.627 Dc 3.37 | 60 krad: Not 21.5 Nit 8.7 total 30.2
+  lam 0.350 SSE 0.520 rms 0.208 | kappa 2.29 beta 0.634 Dc 4.54 | 60 krad: Not 20.5 Nit 10.2 total 30.7
+  lam 0.448 SSE 0.443 rms 0.192 | kappa 2.27 beta 0.640 Dc 6.92 | 60 krad: Not 18.3 Nit 12.9 total 31.2
+  lam 0.600 SSE 0.407 rms 0.184 | kappa 2.25 beta 0.645 Dc 10.64 | 60 krad: Not 14.9 Nit 16.5 total 31.5
+  lam 0.750 SSE 0.394 rms 0.181 | kappa 2.24 beta 0.647 Dc 14.29 | 60 krad: Not 12.0 Nit 19.6 total 31.6
+  lam 0.894 SSE 0.389 rms 0.180 | kappa 2.23 beta 0.648 Dc 17.77 | 60 krad: Not 9.5 Nit 22.1 total 31.7
+  lam 1.000 SSE 0.387 rms 0.179 | kappa 2.23 beta 0.648 Dc 20.34 | 60 krad: Not 7.9 Nit 23.8 total 31.7
+  SSE at the Fig.8 parameters 0.513 ; resolution floor of one 0.2 V gate step: 0.617/sqrt(12) = 0.18 e10
+
+[C5] oxide capacitance and the conversion actually used in Fig.6
+ 3.9*eps0/0.75 um = 4.604e-09 F/cm2 (printed 4.60e-9); Cox/q = 2.874 e10 cm-2/V
+  1 rad/s  1 krad: peak shift 0.8 V, plotted Not 2.482 -> 3.102 e10 /V ; printed Cox would give 2.30
+  1 rad/s  2 krad: peak shift 1.0 V, plotted Not 3.099 -> 3.099 e10 /V ; printed Cox would give 2.87
+  1 rad/s  5 krad: peak shift 1.8 V, plotted Not 5.570 -> 3.094 e10 /V ; printed Cox would give 5.17
+  1 rad/s 10 krad: peak shift 2.4 V, plotted Not 7.400 -> 3.083 e10 /V ; printed Cox would give 6.90
+  0.1 rad/s  1 krad: peak shift 0.8 V, plotted Not 2.476 -> 3.095 e10 /V ; printed Cox would give 2.30
+  0.1 rad/s  6 krad: peak shift 1.6 V, plotted Not 4.935 -> 3.084 e10 /V ; printed Cox would give 4.60
+  mean 3.093 e10 cm-2/V -> Cox 4.956e-09 F/cm2, 7.6% above printed; equivalent oxide 0.697 um
+
+[C6] round trip: simulated GS peak shift against the input Not (mid of 99% top)
+  1 rad/s 10 krad, fixed sigma   sim shift 4.1 V, measured 2.4 V, q*Not/Cox 2.65 V, q*(Not+Nit)/Cox 3.45 V; Ipk sim/exp 1.32; Ib(0 V) sim/exp 2.46
+  1 rad/s 10 krad, adjusted      sim shift 5.1 V, measured 2.4 V, q*Not/Cox 2.65 V, q*(Not+Nit)/Cox 3.45 V; Ipk sim/exp 1.01; Ib(0 V) sim/exp 1.62
+  0.1 rad/s 6 krad, fixed        sim shift 4.8 V, measured 1.6 V, q*Not/Cox 1.71 V, q*(Not+Nit)/Cox 3.75 V; Ipk sim/exp 1.60; Ib(0 V) sim/exp 2.95
+  0.1 rad/s 6 krad, adjusted     sim shift 5.8 V, measured 1.6 V, q*Not/Cox 1.71 V, q*(Not+Nit)/Cox 3.75 V; Ipk sim/exp 1.03; Ib(0 V) sim/exp 1.36
+  recombination maximum at sigma_n*n = sigma_p*p: offset from midgap (kT/2)ln(sh/se), 300 K: {8000: 116.0, 2200: 99.0, 500: 80.0} meV
+  Fig.9 peaks (nA) exp [2.15, 2.67, 6.27, 7.33, 8.22, 10.78] sim [2.17, 3.58, 7.05, 7.99, 8.86]
+  Fig.9 peak shifts (V), 0.43/1.66/2.1/3 krad: exp [1.0, 1.0, 0.8, 0.4] sim [0.87, 0.52, 0.52, 0.52] ; Fig.6g Not [1.856, 1.43, 1.084, 0.949] -> V at 3.093e10/V: [0.6, 0.46, 0.35, 0.31]
+
+[C7] charge state of the Fig.7 spectra (donor: positive when above EF; range 0-1.12 eV)
+  peak heights: donor 1.762 acceptor 4.176 per eV (figure about 1.75, 4.17)
+  donors charged at midgap: width 0.25 -> 0.197, 0.29 -> 0.242, uniform lower half -> 0; acceptors below midgap 4.8e-05
+  threshold (N 1e15, ni 1e10): phiF 0.298 eV, EF-Ev 0.262; donors charged: uniform 0.53, 0.25 0.67, 0.29 0.68
+   60 krad shift estimate (uniform): 75.2% of measured total
+   60 krad shift estimate (gauss): 80.4% of measured total
+
+[C8] Fig.4 at fixed current: held-out shift error
+  1 rad/s, 60 krad: 
+   I=1e-9 A: meas -24.94 pred -22.44 offset 2.50 V; shift meas 10.69 pred 8.19 (-23%)
+   I=1e-8 A: meas -25.70 pred -23.41 offset 2.29 V; shift meas 10.99 pred 8.70 (-21%)
+   I=1e-7 A: meas -26.72 pred -24.43 offset 2.29 V; shift meas 11.35 pred 9.06 (-20%)
+   I=1e-5 A: meas -32.26 pred -29.87 offset 2.39 V; shift meas 11.65 pred 9.26 (-21%)
+   Gaussian spectra at 1e-9 A: -24.53 -> shift error -4%
+   0.1 rad/s 50 krad, 1e-9 A: shift meas 14.8, pred 11.6 (-21%), width refitted -5%
+   1 mrad/s 10 krad, 1e-9 A: shift meas 10.3, pred 7.4 (-29%), width refitted -9%
+   -14% of Vth with a 2.4 V offset needs |Vth(60)| = 17 V; Fig.6 total gives a shift of 12.3 V (printed Cox) 
+   crude tangent (3.2-10 uA): Vth meas -28.4 pred -25.9 -> -8.7%
+
+[C9] when is Not(D) non-monotonic? lambda_crit(beta) from Eq.(2a)
+  beta 0.550: lambda_crit 0.817
+  beta 0.590: lambda_crit 0.844
+  beta 0.670: lambda_crit 0.891
+  beta 0.683: lambda_crit 0.898
+  beta 0.700: lambda_crit 0.906
+  beta 0.800: lambda_crit 0.949
+   167u: lambda 0.990 vs 0.898 -> non-monotonic
+   1m: lambda 0.863 vs 0.845 -> non-monotonic
+   0.1: lambda 0.684 vs 0.905 -> monotonic
+   1: lambda 0.448 vs 0.889 -> monotonic
+   0.167 mrad/s peak: Not 1.77 at 0.28 krad; first irradiated dose 0.43 krad
+
+[C10] manual benchmark Eq.(1): units and size
+  F=0e+00 V/cm: Y=3.83e-07, g0*D*Y at 10 krad = 2.91e+10 cm-3
+  F=1e+04 V/cm: Y=1.20e-02, g0*D*Y at 10 krad = 9.13e+14 cm-3
+  F=1e+05 V/cm: Y=9.01e-02, g0*D*Y at 10 krad = 6.85e+15 cm-3
+  F=1e+06 V/cm: Y=4.63e-01, g0*D*Y at 10 krad = 3.52e+16 cm-3
+  Eq.(1b) Nit: 10 krad 6.94e+09, 5 Mrad 2.54e+12 cm-2
+
+[C11] Nit share of the total at each dose (plotted points)
+   1 [(1.0, -0.15), (2.0, 0.12), (4.99, 0.13), (10.0, 0.25), (60.0, 0.39)]
+   0.1 [(1.0, 0.24), (5.99, 0.54), (8.0, 0.57), (15.0, 0.64), (49.99, 0.63)]
+   1m [(1.0, 0.81), (3.0, 0.88), (5.0, 0.88)]
+   167u [(1.66, 0.91), (2.1, 0.93), (3.0, 0.95)]
+
+[C12] coaxial background: sheet charge at the channel surface, single dielectric
+  dV = log((r_o/r_i)**(Q/(2*pi*epsilon)))
+  true areal N / planar (eps/t)(dV/q), at the inner surface, t/r_in = x: {0.1: 1.049, 0.25: 1.12, 0.5: 1.233, 1.0: 1.443}

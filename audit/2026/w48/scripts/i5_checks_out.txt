@@ -1,0 +1,57 @@
+sympy 1.14.0
+[0] On the mechanisms of wake-up and fatigue in TiN/Hf0.5Zr0.5O2/TiN ferroelectric capacitors | Applied Physics Letters 129 21 212902 | online [2026, 11, 23]
+    phrase present: defect-mediated changes in domain pinning without resolvable changes in phase composition
+    phrase present: in situ piezoresponse force microscopy
+    phrase present: domain depinning during wake-up and domain repinning during fatigue
+    phrase present: no systematic phase transformations or irreversible ferroelastic switching during electrical cycling
+    phrase present: wake-up originates from redistribution of pre-existing charged defects
+    phrase present: driven first by charge accumulation on these defects and later by defect generation
+    phrase present: a key factor in polarization instability
+    word in abstract? planar False
+    word in abstract? thickness False
+    word in abstract? nm False
+    word in abstract? MV/cm False
+    word in abstract? cycles False
+    word in abstract? oxygen False
+    word in abstract? vacanc False
+    word in abstract? temperature False
+    word in abstract? leakage False
+    word in abstract? imprint False
+    word in abstract? endurance False
+    word in abstract? orthorhombic False
+    word in abstract? NAND False
+    word in abstract? transistor False
+    digits outside the formula: []
+
+[1] sheet: E(z<ud) = sigma*(u - 1)/epsilon ; E(z>ud) = sigma*u/epsilon
+    mean field: 0 | <E^2> sheet: -sigma**2*u*(u - 1)/epsilon**2 | <E^2> uniform: sigma**2/(12*epsilon**2)
+    <E^2> equal at u = [1/2 - sqrt(6)/6, sqrt(6)/6 + 1/2] [0.09175, 0.9082]
+    u = 1/20  <E^2> ratio sheet/uniform = 0.5700  rms ratio = 0.7550  peak-field ratio = 1.900
+    u = 1/10  <E^2> ratio sheet/uniform = 1.080  rms ratio = 1.039  peak-field ratio = 1.800
+    u = 1/4  <E^2> ratio sheet/uniform = 2.250  rms ratio = 1.500  peak-field ratio = 1.500
+    u = 1/2  <E^2> ratio sheet/uniform = 3.000  rms ratio = 1.732  peak-field ratio = 1.000
+
+[2] 1 uC/cm^2 = 6.242e+12 elementary charges per cm^2
+    mid-film sheet, 1e12 cm^-2, eps_r = 30 (assumed): +/- 3015854.69457762*volt/meter
+    in MV/cm: 0.03016 | density for 1 MV/cm: 3.32e+13 cm^-2
+
+[3] converted film fraction delta = g*f0 (film-volume fraction)
+    g = 1/10 [('2/5', '4.00%'), ('3/5', '6.00%'), ('4/5', '8.00%')]
+    g = 1/5 [('2/5', '8.00%'), ('3/5', '12.0%'), ('4/5', '16.0%')]
+    g = 1/2 [('2/5', '20.0%'), ('3/5', '30.0%'), ('4/5', '40.0%')]
+
+[4] log of (wake-up rate / charging rate) at N* = 0
+    example N* = 7321.  S(N*) = 0.9983  dS/dN at N* = 0
+    at N*: share released from initial pinning 0.2998 | newly repinned 0.001459
+    charging-only limit N->oo: S -> 1 - A (floor); a generation term B(N/Ng)^m has no floor in this form
+
+[5] independent-site overlap f1*f2 = 0.06000 | full nesting min(f1,f2) = 0.2000
+    independent regions for f = 0.10 +/- 0.05 (95%, normal approx.): 139
+
+[6] bound volume charge -div P = -P/r
+    E(r) at V=0 = -P*(-a + b + log(a**r/b**r))/(epsilon*r*log(a/b))
+    x = 1/4 | P-induced field, units P/eps: inner 0.120 outer -0.104 | mid-wall sheet vs planar (sigma/2eps): inner 1.062 outer 0.9501 | E(in)/(V/t) 1.120 E(out)/(V/t) 0.8963
+    x = 1/2 | P-induced field, units P/eps: inner 0.233 outer -0.178 | mid-wall sheet vs planar (sigma/2eps): inner 1.124 outer 0.9172 | E(in)/(V/t) 1.233 E(out)/(V/t) 0.8221
+    x = 1 | P-induced field, units P/eps: inner 0.443 outer -0.279 | mid-wall sheet vs planar (sigma/2eps): inner 1.245 outer 0.8774 | E(in)/(V/t) 1.443 E(out)/(V/t) 0.7213
+
+[7] peak-field ratio at u = 0.09175 : 1.816

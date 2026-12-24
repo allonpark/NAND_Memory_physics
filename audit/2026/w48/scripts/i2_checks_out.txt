@@ -1,0 +1,81 @@
+sympy 1.14.0
+
+C1 areal capacitance uF/cm2: SiO2 0.2158, 5 nm stack 1.692, 9 nm stack 1.108; EOT 5 nm 2.04 nm, 9 nm 3.12 nm; C5/C_S 7.84, C5/C9 1.53
+C2 depletion charge q*ND*t = 3.685e-07 C/cm2 = 2.30e+12 /cm2; saturated mean channel field = 0.234 MV/cm (figure 5b about 0.22)
+
+C3 closed form EC-EF at z=0+: = -Vg + WF - chi_InOx - D/C (fully depleted, no holes, no trapped charge)
+  SiO2 -5 V 3.993; 5 nm -3 V 3.982; 9 nm -3 V 3.867; 9 nm -3.11 V 3.977 eV (figure: about 4.0)
+  matching Vg for 9 nm to 5 nm at -3 V: -3.115 V
+  band gap 2.9 -> EF below EV by 1.09 (SiO2), 1.08 (5 nm) eV
+  Vg at which EF reaches EV: SiO2 -3.91 V, 5 nm -1.92 V
+  dielectric field in this model (same D in all layers), MV/cm: SiO2 1.07, HfOx 0.29, AlOx 0.74; drop in SiO2 1.71 V, 5 nm stack 0.22 V, 9 nm stack 0.33 V
+  Pt/HfOx electron barrier from Table 1: 3.15 eV
+
+C4 onset of depletion: model vs measured (Fig. 4, Fig. 5b)
+  model flat part ends (fig): SiO2 -1.15 V, stack +0.85 V, difference 2.00 V; closed form difference at equal EF-EC: 1.99 V
+  I=1e-11 A: measured difference 0.90 V; depth below own onset: SiO2 3.54 V, stack 2.44 V, deficit of stack 1.10 V; stack bias for equal depth -4.10 V
+  I=1e-10 A: measured difference 0.86 V; depth below own onset: SiO2 3.66 V, stack 2.52 V, deficit of stack 1.14 V; stack bias for equal depth -4.14 V
+  I=1e-9 A: measured difference 0.76 V; depth below own onset: SiO2 3.86 V, stack 2.62 V, deficit of stack 1.24 V; stack bias for equal depth -4.24 V
+
+C5 the same channel charge expressed in the other stack (mV)
+  SiO2 stress end, printed                   188.9 mV -> 2.54e+11 /cm2; 5 nm: 24.1/29.1/33.9 mV; 9 nm: 36.8/41.4/45.8 mV
+  SiO2 25C stress end, printed                30.1 mV -> 4.05e+10 /cm2; 5 nm: 3.8/4.6/5.4 mV; 9 nm: 5.9/6.6/7.3 mV
+  SiO2 residual after 1 h recovery, fig 55    55.0 mV -> 7.41e+10 /cm2; 5 nm: 7.0/8.5/9.9 mV; 9 nm: 10.7/12.1/13.3 mV
+  SiO2 fig 75                                 75.0 mV -> 1.01e+11 /cm2; 5 nm: 9.6/11.6/13.4 mV; 9 nm: 14.6/16.5/18.2 mV
+  (three numbers: charge at gate-side interface / uniform / far surface of the channel)
+  5 nm overshoot, fig          -69 mV -> 7.29e+11 /cm2 (u about 9.0e+10: +-5 mV reading, 10% capacitance)
+  9 nm overshoot -3 V, fig     -88 mV -> 6.08e+11 /cm2 (u about 7.0e+10: +-5 mV reading, 10% capacitance)
+  9 nm overshoot -3.11 V, fig  -63 mV -> 4.36e+11 /cm2 (u about 5.6e+10: +-5 mV reading, 10% capacitance)
+  ratio of 5 nm overshoot charge to SiO2 stress-end charge 2.9; to SiO2 residual charge 7.2-9.8
+  same ratios, charge at far surface: 2.0; 5.1-7.0
+  equal channel charge predicts 9 nm/5 nm overshoot ratio in volts: 1.53 (interface) 1.42 (uniform) 1.35 (far); read 1.28 (-3 V), 0.91 (-3.11 V)
+
+C6 thickness scaling of the positive part
+  uniform bulk density: dV = n*t1**2/(2*epsilon) -> ratio t2**2/t1**2 = 81/25 = 3.24; sheet at HfOx/AlOx interface: ratio 9/5 = 1.8
+  25 C net ratio 21.2; equal hidden negative part needed: 24 mV (ratio 3.24), 73 mV (ratio 1.8)
+  65 C net ratio 10.9; equal hidden negative part needed: 116 mV (ratio 3.24), 387 mV (ratio 1.8)
+  85 C net ratio 11.3; equal hidden negative part needed: 264 mV (ratio 3.24), 871 mV (ratio 1.8)
+  85 C ratio after adding the SiO2-derived negative part (24, 37 mV): 8.9; after adding the read overshoot (69, 88 mV): 6.5
+
+C7 effective read delay: sweep -1 V to 2 V in 0.1 s (range from Fig. 7, 5 nm stack; one linear up-sweep assumed)
+  Vth read at -0.5 V: 16.7 ms after stress end = 5.2 decades longer than 100 ns
+  Vth read at -0.2 V: 26.7 ms after stress end = 5.4 decades longer than 100 ns
+  Vth read at 0.0 V: 33.3 ms after stress end = 5.5 decades longer than 100 ns
+  Vth read at 0.2 V: 40.0 ms after stress end = 5.6 decades longer than 100 ns
+  alternative range -2 V to 2 V (Fig. 4b, initial curve), one linear up-sweep assumed:
+  Vth read at -0.5 V: 37.5 ms = 5.6 decades longer than 100 ns
+  Vth read at 0.2 V: 55.0 ms = 5.7 decades longer than 100 ns
+
+C8 fast loss between stress-end point and 1 s recovery point (85/65/25 C)
+  9 nm 85C: 828 -> 600 mV, loss 228 mV (28%); if read at 0.02 s: 134 mV/decade
+  9 nm 65C: 370 -> 250 mV, loss 120 mV (33%); if read at 0.02 s: 71 mV/decade
+  9 nm 25C: 64 -> 33 mV, loss 31 mV (48%); if read at 0.02 s: 18 mV/decade
+  5 nm 85C: 73 -> 68 mV, loss 5 mV (7%); if read at 0.02 s: 3 mV/decade
+  9 nm 85 C 1-10 s: 157 mV/decade
+  illustration only: 134 mV/decade carried back from 0.02 s to 100 ns (5.3 decades) = 0.71 V
+  9 nm 85 C recovery read at 700 s: 198 mV after -3.11 V, 87 mV after -3 V, ratio 2.3
+
+C9 time dependence (fig)
+  5 nm 85C exponent 100-3600 s 0.34, 1000-3600 s 0.26; 9 nm 85C 100-1000 s 0.43, 1000-3600 s 0.87; 9 nm 65C 1000-3600 s 0.78
+  zero crossing (s): 5 nm 85C 804; 9 nm 85C 1542 (-3 V), 9 nm 85C 1936 (-3.11 V); 9 nm 65C 932; 9 nm 25C 145; 5 nm 65C 2417
+  slope at the end, mV per 1000 s (2500-3600 s): 5 nm 85C -19; 9 nm 85C -37
+
+C10 two-component form dV = P0 exp(-t/tp) - N0 exp(-t/tn)
+  zero at t* = log(P0/N0)/(1/tau_p - 1/tau_n)  check: 0
+  t*>0 needs P0>N0 and tau_p<tau_n; since P(t)>=0, N0 >= N(t) >= |overshoot(t)|
+  lower bounds at stress end, 85 C: 5 nm N>=69, P>=142 mV (at least 49% of P is hidden); 9 nm N>=88, P>=916 mV (10%)
+
+C11 two-point apparent Ea of the net shift (eV)
+  SiO2 25-85: 0.28; 5 nm 65-85: 0.40; 9 nm 25-65: 0.38, 65-85: 0.42
+
+C12 charge needed for the largest shift: 828.1 mV x C9 = 9.17e-07 C/cm2 = 5.7e+12 /cm2; over 100 um x 50 um and 3600 s = 1.3e-14 A (Fig. 4 floor about 1e-13 A)
+
+C13 recovery bias relative to onset (I=1e-9 A, fig): channel charge at 0 V, C*(0-Von): SiO2 0.25, stack 0.64 uC/cm2
+
+C14 coaxial background: line charge lam on a cylinder r_s, gate at r_g > r_s, one dielectric
+  dV = r_s*sigma*log((h + r_s)/r_s)/epsilon ; dV/planar -> limit h/r_s->0: 1 ; at h/r_s = 1/4, 1/2, 1: [0.893, 0.811, 0.693]
+
+C15 SiO2 device, read from Figs. 6b, 6d (V at fixed current; initial, after stress, after recovery)
+  I=5e-09 A: stress shift -144 mV, left after recovery -70 mV (51% recovered)
+  I=1e-08 A: stress shift -160 mV, left after recovery -59 mV (63% recovered)
+  I=3e-08 A: stress shift -187 mV, left after recovery -57 mV (70% recovered)

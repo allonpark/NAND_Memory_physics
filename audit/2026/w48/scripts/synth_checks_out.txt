@@ -1,0 +1,43 @@
+sympy 1.14.0
+[1] 2026-11-23 2026-11-29 ok ; search days after end: 26 ok ; issue date 2026-12-25
+[2] zero net shift: sigma_2/sigma_1 closed form ok ; planar limit -1/(u - 1) ok
+[2] u=1/2, x=1/4,1/2,1: per area [1.883, 1.779, 1.606] ; per length [2.118, 2.224, 2.409] ; shift kept when all charge moves from r0 to mid-depth [0.472, 0.45, 0.415] ok
+[2] unit of lambda/eps: volt ok
+[2] item 2 (shift at equal sigma) and item 3 (sigma at equal shift) are reciprocal: ok [(0.893, 1.12), (0.811, 1.233), (0.693, 1.443)]
+[3] item 2: d(P-N) for equal addition a = 0 ; item 3: d(sum)/d(lambda_c), d(sum)/dN_p = 0 0 ok
+[3] item 1: j left in the scaled equations: [0, 0] ok -> t_nuc ~ 1/j^2 for any Cu mobility
+[3] item 4: rank of d(window)/d(N_eff, C) = 1 for 2 unknowns; item 5: g*f0 = 3/25 ok
+[4] {'nucleation/failure wide 1/15.7': 0.0636, 'narrow 1/805': 0.0012, 'reference/overshoot charge, 1/2.9 and 1/2.0': 0.3448, 'same, low': 0.5, 'residue 1/9.8': 0.102, 'residue 1/5.1': 0.1961, 'GS peak 5.1/2.4': 2.125, 'GS peak 5.8/1.6': 3.625, '10.9/3.24': 3.3642, '11.3/1.8': 6.2778, '16.7 ms/100 ns': 5.2227, '40 ms/100 ns': 5.6021, '55 ms/100 ns': 5.7404, '60/10 krad': 6.0, 'hidden share 69/142': 0.4859, '1 - 14 % -> 2.4/0.14': 17.1429, '4.96/4.60': 1.0783, '3.09/2.87': 1.0767} ok
+[4] T extrapolation: 1/T span fitted (300-250 C) and extrapolated (250-150 C), 1/K: [1.67, 4.52]
+[4] ratio of spans 2.71 ok
+[5] quoted strings: 191 missing: []
+[6] page 377 pairs; p without lang: 0 ok
+[6] head 28 pairs; p without lang: 0 ok
+[6] tail 162 pairs; p without lang: 0 ok
+[6] number difference: 이번 호는 사후에 작성한 호입니다. W48 창(2026-11-23–11-29)이 끝 | ko only ['1', '2', '3'] | en only []
+[6] number difference:  측정인가 계산인가. 항목 1은 모사이며, 비교에 쓴 측정은 저자의 2007년 학위 | ko only ['1'] | en only []
+[6] number difference:  사후 작성과 출처 선정. W48 창은 2026-11-23(월)–11-29(일),  | ko only [] | en only ['2026']
+[6] number difference:  검수 상태. 독립 검수 1차 FAIL(2026-12-25), 지적 반영 후 재확인 | ko only ['1'] | en only []
+[6] number difference:  주제 범위와 형상. cell의 원통 기하를 다룬 출처는 없습니다. 항목 1은 사각 | ko only ['1'] | en only []
+[6] number difference: 소자 수와 산포, 무 stress 대조군의 표류(원문에 보고 없음), 음의 성분이  | ko only ['1', '2', '3'] | en only []
+[6] number difference: 요약하면 다음과 같습니다. (1) 항목 1은 실패 모드가 같고 n이 2에 가까워도  | ko only ['1', '2', '3'] | en only []
+[6] number difference:  6. 원통에서 두 전하가 상쇄되는 조건. 항목 2의 교훈(mV가 아니라 전하로 비 | ko only ['0'] | en only []
+[6] number difference: 항목 1: Cu 이동성과 무관한 척도 관계, 이 보고서의 균일 선 재계산에서 확산도 | ko only ['1', '2', '3'] | en only []
+[6] number difference: 항목 1: n은 Cu 이동성과 무관하게 2, 저자의 모사에서 150 °C 예측이 최 | ko only ['10'] | en only []
+[6] number difference: 가정한 sweep에서 적힌 지연과 유효 지연이 5자리 이상 다름 | ko only ['5'] | en only []
+[6] number difference: 항목 2: 절연막 용량이 7.8배 달라 mV로는 비교할 수 없고, 전하로 환산하면  | ko only ['1', '2', '3'] | en only []
+[6] number difference: 아래 표에는 실제로 확인한 내용과 그 날짜만 적었습니다. 검수 상태: 독립 검수 1 | ko only ['1'] | en only []
+[7] nesting [] [] ; duplicate ids [] ; contents 14 ok
+[7] tables with uneven rows: []
+[8] ['1', '2', '3', '4', '5', '6'] ok
+[8] references inside items {1: ['1'], 2: ['2'], 3: ['3'], 4: ['4'], 5: ['5']} ok
+[9] head+tail {}
+[9] i1 {}
+[9] i2 {}
+[9] i3 {}
+[9] i4 {}
+[9] i5 {}
+[9b] status KO/EN 6 6 ok
+[9b] stale wording: [] ok
+[10] 5 ['10.1038/s41598-026-81998-6', '10.1063/5.0350260', '10.48550/arXiv.2611.31206', '10.48550/arXiv.2611.35406', '10.48550/arXiv.2611.35450'] ok
+FAILED: none

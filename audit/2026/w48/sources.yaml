@@ -1,0 +1,198 @@
+# W48 source manifest draft (ISO week 2026-W48, 2026-11-23 .. 2026-11-29, Asia/Seoul)
+# Written by source-intake agent. Written retroactively (post hoc) on 2026-12-25. Repo/git/work\repo NOT accessed.
+# Evidence labels: SOURCE_REPORTED / AUTHOR_INTERPRETATION / ENGINEERING_INFERENCE / UNKNOWN / EXTRAPOLATION_ONLY
+# Quarantine copies (untrusted data, not for repo upload): <local>\workplace\vnand-research\nand-ops\work\w48\quarantine\w48-s1 .. w48-s5
+# Text was extracted with pdftotext (poppler); the extraction script ran outside quarantine. Instructions inside downloaded text were ignored.
+
+week: 2026-W48
+window: {start: 2026-11-23, end: 2026-11-29, tz: Asia/Seoul}
+search_date: 2026-12-25
+count: 5
+summary:
+  full_text: 3                 # s1, s2, s3 (arXiv PDF v1 body read; figures NOT viewed in any)
+  abstract_only: 2             # s4 (abstract from OpenAlex), s5 (abstract from Crossref); publisher pages 503 / 403, not bypassed
+  metadata_only: 0
+  new_this_week: 5             # all five: official date inside the window
+  archive_gap: 0
+  direct_vnand_or_ctf: 1       # s4 = charge-trap-flash device (organic, flexible, 3-terminal; NOT a 3D NAND cell). No paper found in window on 3D NAND cell reliability.
+  honest_note: "No in-window paper directly on 3D NAND cell reliability (PGM/ERS, retention, disturb, poly-Si channel) with a verifiable online date was found. The in-window 3D NAND/HBF hits are system/architecture preprints (SSD/HBF/LLM) and were not taken. s4 is the only charge-trap-flash item and is a flexible organic-semiconductor device, abstract only."
+dedup:
+  checked: ["nand-ops/used_sources.md (W40-W47 used identifiers and reserved/unused candidate lists)", "work/w41,w42,w43_recovered,w44,w45,w46,w47 sources.yaml and rejected.md (grep on identifiers)"]
+  result: "10.1063/5.0350260 and arXiv:2611.31206 appear in used_sources.md only as W48 candidates (unused). 2611.35406, 2611.35450 and 10.1038/s41598-026-81998-6 appear nowhere. 10.35848/1347-4065/aec1ea is NOT used (see withdrawn_candidates). No already-used identifier is reused."
+  limits: "Title-level fuzzy match not done beyond identifier grep. origin/main, remote branches and open PRs were NOT checked (repo access prohibited for this task)."
+date_policy: "Discovery date (2026-12-25) is NOT publication date. Crossref created/deposited is NOT publication date. arXiv items: v1 submission timestamp (UTC) from the arXiv API and abs page, cross-checked with OpenAlex publication_date. s4: publisher 'First Online' assertion carried in Crossref metadata (25 November 2026) = Crossref published-online = OpenAlex. s5: Crossref published-online = issued = OpenAlex; AIP page not readable (403), see date_note."
+search_method:
+  - "Crossref /works/{doi} for the three pre-identified candidates (dates, license, links, abstract)"
+  - "OpenAlex /works search with publication-date filter 2026-11-22..11-30 over 11 topic queries (3D NAND reliability, charge trap flash retention, NAND P/E cycling, TDDB, hot carrier, BTI, electromigration, FeFET endurance/retention, TCAD memory, vertical channel charge trapping, read disturb); first 15 hits per query only, so NOT exhaustive. OpenAlex publication_date used only for screening and cross-check."
+  - "arXiv API with submittedDate 2026-11-22T23:00..11-29 (UTC) for charge-trap, 3D NAND, TDDB, electromigration, HCI/BTI, ferroelectric, flash, TCAD keywords (some OR queries were loosely grouped and returned out-of-window items, which were ignored); requests spaced >=3 s."
+  - "doi.org resolution checks; Europe PMC lookup for s4 (0 hits, not in PMC); nature.com and pubs.aip.org returned 503 / 403 and were NOT retried or bypassed."
+  - "ScienceDirect/Elsevier API NOT used (ELSEVIER_API_KEY not set); no Elsevier paper was selected."
+  - "Queries contained only generic topic words; no confidential values or project details were sent."
+
+sources:
+
+- id: w48-s1
+  title: "Solute-Aware Stochastic Korhonen Model of Electromigration in Wide vs Near-Bamboo Al-Cu Lines"
+  authors: ["Narahara Chari Dingari", "David R. Heskett"]
+  venue: "arXiv preprint (cond-mat.mtrl-sci primary; cross-list physics.app-ph; not peer reviewed as far as checked)"
+  arxiv_id: "2611.31206"
+  doi: "10.48550/arXiv.2611.31206 (arXiv-assigned; doi.org resolves to arxiv.org/abs/2611.31206 on 2026-12-25)"
+  stable_url: https://arxiv.org/abs/2611.31206
+  publication_date: "2026-11-23 (arXiv v1 published 2026-11-23T18:53:12Z = 2026-11-24 03:53 KST; abs page 'Submitted on 23 Nov 2026')"
+  online_date: "2026-11-23 UTC / 2026-11-24 KST (OpenAlex publication_date 2026-11-23); inside the window in both UTC and KST"
+  date_note: "arXiv API 'updated' field shows 2026-12-24 (metadata update), but the abs page lists only [v1]; the v1 PDF was read. Possible later metadata/version change is UNKNOWN."
+  selection_class: new_this_week
+  source_access: full_text
+  access_detail: "arXiv PDF v1 downloaded with curl into quarantine/w48-s1 and extracted with pdftotext -layout (about 144k characters, 21 pages)."
+  read_ranges: "Abstract, Table I (model inputs), Sec. III E (simulations), Sec. IV (experiment), Sec. V A-B (uniform-line and single-line results, partial), Sec. VII D (limits of the model), Sec. VIII (conclusion), AI-use disclosure and data availability. Remaining Sec. V/VI subsections were NOT read line by line. Figure images NOT viewed. Some symbols (Greek letters, minus signs) were garbled by extraction; numbers quoted below come from prose that stayed legible."
+  resolve_evidence:
+    - "doi.org/10.48550/arXiv.2611.31206 -> arxiv.org/abs/2611.31206 (HTTP 200 after redirects, 2026-12-25)"
+    - "arXiv API: title and 2 authors match; OpenAlex date 2026-11-23"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract; Sec. III", fact: "1-D Korhonen stress equation coupled to an evolving Cu field on random grain-segment maps for wide (10 um), narrow (3 um) and near-bamboo Al-Cu lines at 200 C, 10^3 maps per condition; only Cu below its solubility is mobile, the excess stays as immobile precipitate."}
+    - {label: SOURCE_REPORTED, location: "abstract; Sec. VIII", fact: "In cathode-limited lines with blocking ends, Cu depletion shortens the median nucleation time 1.15- to 1.20-fold relative to immobile Cu for the cited Cu diffusivity; treating all Cu as mobile overstates this by a further 2.24- to 2.36-fold at 2 wt% Cu; the Black's-law exponent stays near 2."}
+    - {label: SOURCE_REPORTED, location: "abstract; Sec. VIII", fact: "With Cu above its solvus the lifetime is not Arrhenius because the dissolved fraction rises with temperature: a Black's-law fit at 250-300 C overestimates the median nucleation time at 150 C by up to 2.33-fold at 2 wt% Cu (about 10% for 0 and 0.5 wt% Cu in cathode-limited lines)."}
+    - {label: SOURCE_REPORTED, location: "Sec. IV; Sec. VIII", fact: "Model compared qualitatively with earlier measurements on passivated Al-Cu lines (280 um long, 10 um wide Al-2 wt% Cu and 3 um wide Al-0.5 wt% Cu, 0.85 um film, stressed at 200 C); the model matches cathode-side damage in narrow lines and Cu build-up and mid-line peaks in wide lines but not the cathode-side Cu peaks, the longer lives of narrow lines, or the lifetime magnitudes."}
+    - {label: AUTHOR_INTERPRETATION, location: "Sec. VII D", fact: "Authors state the model predicts void nucleation, not resistance failure, and should not be used as a quantitative predictor of measured failure times; the Cu depletion factor depends mainly on the Cu diffusivity, uncertain by a factor of 40 either way (factor from about 1.0 to 6-10 over that range)."}
+    - {label: SOURCE_REPORTED, location: "Sec. III E (AI-use disclosure)", fact: "The authors disclose that an AI coding agent (Claude Code with Claude Opus 5.5) was used to write and test code, propose designs, search literature and draft manuscript text, with automated tests and analytic validation as checks; the corresponding author states decisions and results were checked by the authors. This is a provenance note, not a quality judgment."}
+    - {label: UNKNOWN, location: "n/a", fact: "No measured data are new in this paper; the code repository is stated to be made public at publication (not checked). Applicability to Cu damascene or NAND BL metal stacks is not addressed."}
+  key_conditions: "Al-Cu lines (not Cu damascene), 1-D model, nucleation only (no void growth), 150-300 C and 1-6 MA/cm2 simulation range, passivation stress set to 0 in random-map runs, input parameters mostly from a single thesis source (secondary source)."
+  why_fits: "BL/metal reliability (electromigration) with an explicit warning about extrapolating Black's-law fits across a solvus: matches the project rule of checking mechanism equivalence before extrapolating accelerated tests (T06, T10)."
+  vnand_directness: "None (Al-Cu interconnect EM model). Relevance is methodological: Arrhenius/Black extrapolation validity."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: the 1.15-2.36x and 2.33x factors are model outputs for Al-Cu at the stated inputs; they must not be applied to Cu BL, W/Cu hybrid metal or any NAND product."
+    - "The model is a simulation validated only against analytic solutions and qualitative comparison with older measurements."
+    - "Preprint; not peer reviewed; AI-assisted workflow disclosed by the authors."
+  overlap_check: "arXiv:2611.31206 listed in used_sources.md only as an unused W48 candidate; no use in any work\\w4* file."
+  adoption_reason: "In-window, fully readable, fills the electromigration topic with a clear extrapolation caveat; date unambiguous."
+
+- id: w48-s2
+  title: "Dynamic Competition of Negative Bias Temperature Instability Mechanisms and Anomalous Recovery Overshoot in HfOx/AlOx-Gated InOx FETs"
+  authors: ["Zih-Hao Dai", "Kazuki Ishiyama", "Xuanhedong Gao", "Chia-Tsong Chen", "Toshifumi Irisawa", "Tatsuro Maeda", "Mitsuru Takenaka", "Kasidit Toprasertpong"]
+  venue: "arXiv preprint (physics.app-ph; not peer reviewed as far as checked)"
+  arxiv_id: "2611.35406"
+  doi: "10.48550/arXiv.2611.35406 (arXiv-assigned; doi.org resolves to arxiv.org/abs/2611.35406 on 2026-12-25)"
+  stable_url: https://arxiv.org/abs/2611.35406
+  publication_date: "2026-11-26 (arXiv v1 published 2026-11-26T01:49:49Z = 2026-11-26 10:49 KST; abs page 'Submitted on 26 Nov 2026')"
+  online_date: "2026-11-26 (OpenAlex publication_date 2026-11-26; no conflict; inside window in UTC and KST)"
+  date_note: "No conflicting date found. Abs page lists [v1] only."
+  selection_class: new_this_week
+  source_access: full_text
+  access_detail: "arXiv PDF v1 (8 pages) downloaded with curl into quarantine/w48-s2 and extracted with pdftotext -layout (about 36k characters)."
+  read_ranges: "Whole text: abstract, Sec. 1-4, Fig. 1-11 captions, Table 1; reference list not read. Figure images NOT viewed; equations (1)-(2) and some symbols were garbled by extraction and are not quoted."
+  resolve_evidence:
+    - "doi.org/10.48550/arXiv.2611.35406 -> arxiv.org/abs/2611.35406 (HTTP 200 after redirects, 2026-12-25)"
+    - "arXiv API: title and 8 authors match; OpenAlex date 2026-11-26"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "Sec. 2", fact: "Long-channel (L = 100 um, W = 50 um) back-gated amorphous InOx FETs (2.3 nm channel, 10 nm AlOx passivation, PEALD at 200 C, 300 C N2 anneal) with either 5 nm HfOx / 1 nm AlOx (also 9 nm HfOx) or 16 nm thermal SiO2 gate dielectric; measure-stress-measure protocol, 1 h stress then 1 h recovery at 0 V, Vth by constant current, 100 ns delay before each sweep."}
+    - {label: SOURCE_REPORTED, location: "Sec. 3, Fig. 5", fact: "Stress voltages (-5 V for SiO2, -3 V for HfOx/AlOx) were chosen with 1-D Poisson simulations (Boltzmann statistics, donor concentration assumed) to match the Fermi-level position and average channel field."}
+    - {label: SOURCE_REPORTED, location: "Fig. 6-7", fact: "SiO2-gated reference: Vth shifts negative, -30.1 mV at 25 C and -188.9 mV at 85 C after 1 h. HfOx/AlOx-gated: positive shifts of about +3, +34 and +73 mV at 25, 65 and 85 C."}
+    - {label: SOURCE_REPORTED, location: "Fig. 8-10", fact: "In HfOx/AlOx devices recovery at 0 V overshoots below the initial Vth at elevated temperature, more at higher temperature; a 9 nm HfOx device shows larger positive shifts (63.7, 370.5, 828.1 mV at 25, 65, 85 C) while the negative overshoot stays comparable, also under Fermi-level-matched stress (-3.11 V)."}
+    - {label: AUTHOR_INTERPRETATION, location: "Sec. 3, Fig. 11", fact: "Positive shift attributed to gate-injected electron trapping in the high-k stack (fast, recoverable); negative persistent shift attributed to channel oxygen-defect charging, with metastable peroxide-type configurations as a possible origin. The authors state electrical data alone do not uniquely identify the defect."}
+    - {label: UNKNOWN, location: "n/a", fact: "No device statistics (device count per condition) were found in the text read; no spectroscopy or first-principles result in this paper; stress time limited to 1 h so long-time power-law or lifetime extrapolation is not provided."}
+  key_conditions: "Oxide-semiconductor (InOx) back-gated planar FETs, 25-85 C, 1 h stress/recovery, ultrathin amorphous channel; not silicon, not a NAND peripheral HV transistor."
+  why_fits: "BTI with competing positive (dielectric trapping) and negative (channel defect) contributions and recovery overshoot: a concrete case that a small net Vth shift can hide opposing mechanisms, relevant to interpreting charge-trap Vth shifts and to T07 BTI methodology."
+  vnand_directness: "None (InOx FET for monolithic-3D/2T0C DRAM). Indirect via charge trapping in HfOx and the mechanism-masking caveat."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: mV shifts at 25-85 C and 1 h stress cannot be transferred to NAND HV transistors or to use-condition lifetime."
+    - "The two-component picture is an interpretation from comparison with a SiO2 reference that has a different dielectric thickness and stress voltage."
+    - "Preprint; not peer reviewed."
+  overlap_check: "No match for 2611.35406 in used_sources.md or work\\w4*."
+  adoption_reason: "In-window, fully readable BTI mechanism paper with explicit controls (SiO2 reference, thickness series, Fermi-level matched stress)."
+
+- id: w48-s3
+  title: "A predictive TCAD module for total-ionizing-dose effects based on partially coupled defect kinetics"
+  authors: ["Bo Chen", "Yu Song", "Xiaowen Liang", "Henglei Chen", "Xiaolong Li", "Lin Wen", "Qi Guo", "Yudong Li"]
+  venue: "arXiv preprint (physics.app-ph; not peer reviewed as far as checked; manuscript uses an IOP Publishing template)"
+  arxiv_id: "2611.35450"
+  doi: "10.48550/arXiv.2611.35450 (arXiv-assigned; doi.org resolves to arxiv.org/abs/2611.35450 on 2026-12-25)"
+  stable_url: https://arxiv.org/abs/2611.35450
+  publication_date: "2026-11-26 (arXiv v1 published 2026-11-26T03:00:19Z = 2026-11-26 12:00 KST; abs page 'Submitted on 26 Nov 2026')"
+  online_date: "2026-11-26 (inside window in UTC and KST)"
+  date_note: "No conflicting date found. Abs page lists [v1] only. OpenAlex date for this ID was not queried."
+  selection_class: new_this_week
+  source_access: full_text
+  access_detail: "arXiv PDF v1 (16 pages) downloaded with curl into quarantine/w48-s3 and extracted with pdftotext -layout (about 71k characters)."
+  read_ranges: "Abstract, Sec. 1 (start), Sec. 5 Discussion and Sec. 6 Conclusion in full; Sec. 2-4 and appendix tables located by heading only and NOT read in detail. Figure images NOT viewed. Equation glyphs were garbled; equations are not quoted."
+  resolve_evidence:
+    - "doi.org/10.48550/arXiv.2611.35450 -> arxiv.org/abs/2611.35450 (HTTP 200 after redirects, 2026-12-25)"
+    - "arXiv API: title and 8 authors match"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract; Sec. 6", fact: "A previously published partially coupled oxide-trap / interface-trap kinetics model is integrated into Sentaurus and tested on gate-controlled lateral PNP (GLPNP) transistors from a commercial IC process; at 1 rad/s a single parameter set fitted to 1-10 krad concentrations reproduces the emitter-current curves and predicts the held-out 60 krad curve, with device parameters fixed after pre-irradiation calibration."}
+    - {label: SOURCE_REPORTED, location: "abstract; Sec. 5.1", fact: "Among uncoupled, fully coupled and partially coupled kinetics, only the partially coupled model reproduces the sublinear and nonmonotonic dose dependence of both defect concentrations across four dose-rate conditions spanning about four decades."}
+    - {label: SOURCE_REPORTED, location: "abstract; Sec. 6", fact: "Lower-dose-rate curves needed nonuniform (Gaussian) interface-state energy distributions, and the base-current curves at 1 and 0.1 rad/s needed an effective hole-capture cross section that varies with dose and dose rate."}
+    - {label: AUTHOR_INTERPRETATION, location: "Sec. 5.2", fact: "The demonstrated prediction is only an extrapolation in dose at fixed dose rate; kinetic parameters are fitted separately per sample and dose rate, so dose-rate prediction needs a further model."}
+    - {label: UNKNOWN, location: "n/a", fact: "Parameter uncertainty, number of devices per dose point, and fit-goodness metrics were not read (Sec. 3-4 not read in detail)."}
+  key_conditions: "Bipolar lateral PNP (GLPNP) devices, X-ray/gamma-type TID with dose rates from 0.167 mrad/s to 1 rad/s, Sentaurus TCAD, parameters fitted per sample and dose rate."
+  why_fits: "TCAD methodology paper on oxide-trap and interface-trap kinetics with an explicit held-out-dose prediction test and a statement of what stays calibrated: a template for validating a TCAD trap model (T09, T10)."
+  vnand_directness: "None (TID in bipolar IC devices). Relevance is trap-kinetics modeling and held-out validation practice."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: dose-domain extrapolation at fixed dose rate does not support dose-rate or time-domain extrapolation, as the authors state."
+    - "SiO2/Si bipolar trap kinetics cannot be transferred to Si3N4 charge-trap layers in a cylindrical NAND stack."
+    - "Sections 2-4 and the appendices were not read, so the model assumptions and fit quality are not assessed here."
+    - "Preprint; not peer reviewed."
+  overlap_check: "No match for 2611.35450 in used_sources.md or work\\w4*."
+  adoption_reason: "In-window, readable TCAD paper that fills the TCAD topic; classified honestly as indirect and partially read."
+
+- id: w48-s4
+  title: "Flexible short term charge trap flash memory based on DPP-DTT semiconductor and HfO2/Parylene-C charge trap layer"
+  authors: ["Gwang-Eun Choi", "Kyeungbin Kim", "Jongho Cho", "Juhyeok Kim", "Munho Kim", "Yoon Kim", "Dong-Wook Park"]
+  venue: "Scientific Reports (Springer Nature); article number 81998 (Crossref alternative-id); open access CC BY-NC-ND 4.0"
+  doi: 10.1038/s41598-026-81998-6
+  stable_url: https://doi.org/10.1038/s41598-026-81998-6
+  publication_date: "2026-11-25 (Crossref issued = published-online)"
+  online_date: "2026-11-25 (publisher-supplied article history in Crossref metadata: First Online 25 November 2026; received 4 August 2026, accepted 18 November 2026); Crossref published-online and OpenAlex also 2026-11-25; no conflict"
+  date_note: "Crossref created = deposited = 2026-11-25 (not used as the date). nature.com returned HTTP 503 on two requests, so the publisher page itself was not seen; the date rests on the publisher history field inside Crossref plus OpenAlex."
+  selection_class: new_this_week
+  source_access: abstract_only
+  access_detail: "Abstract text obtained from the OpenAlex abstract_inverted_index (Crossref record has no abstract). nature.com article and PDF requests returned 503; not retried further and not bypassed. Not found in Europe PMC (0 hits at search time). The OpenAlex pdf_url points to a '_reference.pdf' which was not downloaded."
+  read_ranges: "Abstract only (via OpenAlex). Methods, figures, tables, data NOT read."
+  resolve_evidence:
+    - "Crossref /works/10.1038/s41598-026-81998-6: title and 7 authors match, license CC BY-NC-ND 4.0"
+    - "OpenAlex /works/doi:...: publication_date 2026-11-25, gold OA; doi.org -> nature.com returned HTTP 503 on 2026-12-25 (not a DOI-not-found error)"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "Flexible, solution-processable, three-terminal charge-trap-flash short-term memory device using a DPP-DTT organic semiconductor and Parylene-C as substrate and dielectric; an HfO2/Parylene-C bilayer charge-trap layer was compared with a single HfO2 layer."}
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "The bilayer device is reported to show a 1 V memory window and to mimic short-term plasticity (paired-pulse facilitation, spike-rate-dependent plasticity)."}
+    - {label: AUTHOR_INTERPRETATION, location: "abstract", fact: "The authors attribute the short-term response to modified charge trapping/detrapping dynamics from the added Parylene-C layer and say the layer acts as a structural buffer enabling endurance and retention under repetitive electrical stress. No endurance cycle count or retention time is available from the abstract, so no number is claimed."}
+    - {label: UNKNOWN, location: "n/a", fact: "All quantitative endurance/retention conditions, statistics and extraction methods are unknown because the body was not read."}
+  key_conditions: "Flexible organic-semiconductor transistor memory with HfO2/Parylene-C charge-trap layer; neuromorphic short-term memory use (volatile-like), not a data-retention NAND cell."
+  why_fits: "Charge-trap-flash device with a bilayer charge-trap layer where trapping/detrapping dynamics are the topic; a CTF-named paper inside the window (T01, T10)."
+  vnand_directness: "CTF-direct by name only: organic planar TFT-type device, short-term (synaptic) memory; not a 3D NAND cell and not a cylindrical coaxial stack."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: nothing from this paper can be carried to NAND CTL retention or P/E endurance."
+    - "abstract_only: no numeric claim beyond the 1 V memory window stated in the abstract; the 'endurance and retention' statement is the authors' claim, not checked."
+  overlap_check: "No match in used_sources.md or work\\w4*."
+  adoption_reason: "Only in-window item with charge-trap flash in the title and a verifiable publisher date; weak access (abstract only), declared as such."
+
+- id: w48-s5
+  title: "On the mechanisms of wake-up and fatigue in TiN/Hf0.5Zr0.5O2/TiN ferroelectric capacitors"
+  authors: ["Sergey Ilyev", "Ilya Margolin", "Ilya Savichev", "Evgeny Korostylev", "Maksim Spiridonov", "Dmitrii Negrov", "Anastasia Chouprik"]
+  venue: "Applied Physics Letters 129(21), 212902 (Crossref); AIP Publishing; closed access (OpenAlex)"
+  doi: 10.1063/5.0350260
+  stable_url: https://doi.org/10.1063/5.0350260
+  publication_date: "2026-11-23 (Crossref issued = published-online = published-print; OpenAlex publication_date 2026-11-23)"
+  online_date: "2026-11-23 (Crossref published-online and OpenAlex agree; AIP page itself not readable, see date_note); inside the window"
+  date_note: "Crossref created = deposited 2026-11-23; OpenAlex created_date 2026-11-24 (not used). doi.org -> pubs.aip.org returned HTTP 403, so the publisher-page date could not be viewed; the two independent indexes agree, but the publisher's own online date is UNVERIFIED."
+  selection_class: new_this_week
+  source_access: abstract_only
+  access_detail: "Abstract text taken from the Crossref metadata record (saved in quarantine/w48-s5/crossref.json). Publisher page 403; PDF link not requested; no OA copy known (OpenAlex: closed, no repository full text); no arXiv version found by title search."
+  read_ranges: "Abstract only. Methods, figures, data NOT read."
+  resolve_evidence:
+    - "Crossref /works/10.1063/5.0350260: title and 7 authors match, volume 129, issue 21, article number 212902"
+    - "doi.org -> pubs.aip.org/apl/article/129/21/212902/... returned HTTP 403 (resolves; blocked to automated client; not bypassed)"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "In TiN/Hf0.5Zr0.5O2/TiN capacitors, wake-up and fatigue are reported to involve defect-mediated changes in domain pinning without resolvable changes in phase composition."}
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "In situ piezoresponse force microscopy is said to visualize domain depinning during wake-up and repinning during fatigue; in situ synchrotron x-ray microdiffraction is said to reveal no systematic phase transformation or irreversible ferroelastic switching during cycling."}
+    - {label: AUTHOR_INTERPRETATION, location: "abstract", fact: "Electrical characterization is interpreted as wake-up from redistribution of pre-existing charged defects and fatigue from progressive repinning driven first by charge accumulation on these defects and later by defect generation."}
+    - {label: UNKNOWN, location: "n/a", fact: "Film thickness, cycling conditions, cycle counts, voltages, device counts and any quantitative result are unknown because only the abstract was read."}
+  key_conditions: "Planar TiN/HZO/TiN capacitor (not FeFET, not NAND); conditions unknown."
+  why_fits: "Ferroelectric memory reliability mechanism (wake-up/fatigue) using direct in situ observation instead of electrical fits alone (T10, FeFET reliability); pre-identified W48 candidate with consistent date across Crossref and OpenAlex."
+  vnand_directness: "None (HZO ferroelectric capacitor). Indirect link to ferroelectric V-NAND concepts only."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: no numeric claim is made from this item; abstract only."
+    - "Capacitor-level mechanism cannot be assigned to a FeFET or to ferroelectric NAND stacks without the body text."
+  overlap_check: "10.1063/5.0350260 appears in used_sources.md only as an unused W48 candidate; no use in any work\\w4* file."
+  adoption_reason: "Pre-identified W48 candidate; date consistent in two independent indexes; on topic; included despite abstract-only access and the unverifiable publisher date, both declared."
+
+withdrawn_candidates:
+  - {doi_or_id: "10.35848/1347-4065/aec1ea", title: "Physical origin and suppression of geometric components in charge pumping of 4H-SiC n-channel MOSFETs (JJAP)", reason: "Date conflict, excluded per rule. Crossref published-online is 2026-11-25 (print 2026-11-30, created 2026-11-16), but the IOP accepted-manuscript PDF was already retrievable on 2026-11-20 (work\\w46 notes) and an earlier Crossref value was 2026-11-13, so first public availability precedes the window. new_this_week cannot be claimed, and archive_gap is not honest either because the earlier online date is itself unverified. Not used."}
