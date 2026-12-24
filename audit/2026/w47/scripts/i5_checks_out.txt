@@ -1,0 +1,86 @@
+sympy 1.14.0
+
+[C1] area, breakdown current density, stress time
+ A = 0.0003141592653589793 cm2 ; J at 1e-3 A = 3.18 A/cm2 ; compliance 0.042 A = 134.0 A/cm2
+ 1e4 cycles x 10 ms per polarity = 100 s
+
+[C2] Eq.(1): Nt = Cox*MW/(q*A); implied Cox/A vs Fig.8 accumulation C
+ unit check: centimeter**(-2)
+ DP     MW 5.0 V Nt(text) 1.35 Nt(Fig.9a) 1.36 e13 | implied Cox/A 0.433 uF/cm2 = 135.9 pF | Fig.8 C 134.3 pF -> Nt 1.33 e13
+ 1/8/1  MW 5.7 V Nt(text) 1.64 Nt(Fig.9a) 1.50 e13 | implied Cox/A 0.461 uF/cm2 = 144.8 pF | Fig.8 C None pF
+ 2/6/2  MW 7.3 V Nt(text) 2.03 Nt(Fig.9a) 2.03 e13 | implied Cox/A 0.446 uF/cm2 = 140.0 pF | Fig.8 C 139.9 pF -> Nt 2.03 e13
+ 3/4/3  MW 9.3 V Nt(text) 2.26 Nt(Fig.9a) 2.25 e13 | implied Cox/A 0.389 uF/cm2 = 122.3 pF | Fig.8 C 121.0 pF -> Nt 2.24 e13
+ 4/2/4  MW 9.1 V Nt(text) 2.21 Nt(Fig.9a) 2.24 e13 | implied Cox/A 0.389 uF/cm2 = 122.2 pF | Fig.8 C None pF
+ RP     MW 8.7 V Nt(text) 2.11 Nt(Fig.9a) 2.11 e13 | implied Cox/A 0.389 uF/cm2 = 122.1 pF | Fig.8 C 121.0 pF -> Nt 2.09 e13
+ 1/8/1 with Fig.9a Nt: implied C 132.7 pF
+ eps0*A/C [nm of vacuum]: {'DP': 2.071, '2/6/2': 1.988, '3/4/3': 2.299, 'RP': 2.299}
+ effective k(HfO2) if k(Al2O3)=8.0, 12/10 nm: {'DP': 17.5, '2/6/2': 20.5, '3/4/3': 12.5, 'RP': 12.5}
+ effective k(HfO2) if k(Al2O3)=9.0, 12/10 nm: {'DP': 13.6, '2/6/2': 15.3, '3/4/3': 10.4, 'RP': 10.4}
+
+[C3] is the window saturated at +-10 V? (Fig.8e readings, V)
+  DP     +-6 1.8  +-8 3.1  +-10 5.0 ; slope 6->8 0.67, 8->10 0.95 V per V
+  1/8/1  +-6 2.3  +-8 3.6  +-10 5.7 ; slope 6->8 0.64, 8->10 1.06 V per V
+  2/6/2  +-6 4.6  +-8 5.8  +-10 7.3 ; slope 6->8 0.59, 8->10 0.75 V per V
+  3/4/3  +-6 3.2  +-8 5.2  +-10 9.3 ; slope 6->8 1.00, 8->10 2.06 V per V
+  4/2/4  +-6 3.8  +-8 5.9  +-10 9.1 ; slope 6->8 1.03, 8->10 1.60 V per V
+  RP     +-6 4.2  +-8 6.1  +-10 8.7 ; slope 6->8 0.95, 8->10 1.28 V per V
+  Welch 3/4/3 - RP: 0.6 V, se 0.42, nu 3.9, p 0.225, 95% CI +-1.2 V (n=3 each, SD read from figure)
+  Welch 3/4/3 - 4/2/4: 0.2 V, se 0.43, nu 3.9, p 0.667, 95% CI +-1.2 V (n=3 each, SD read from figure)
+  Welch 3/4/3 - DP: 4.3 V, se 0.44, nu 3.8, p 0.000796, 95% CI +-1.3 V (n=3 each, SD read from figure)
+
+[C4] charge-centroid factor for Eq.(1): dVFB = Q * (distance centroid->gate / eps), planar
+ N_true/N_Eq1 (centroid at mid-CTL) = 2*(k_A*t_C + k_H*(t_B + t_T))/(k_A*t_C + 2*k_H*t_B)
+  k_A 8.0, k_H 12.52: mid 1.39; tunnel-side edge 1.12; blocking-side edge 1.84
+  k_A 9.0, k_H 10.36: mid 1.44; tunnel-side edge 1.11; blocking-side edge 2.07
+
+[C5] breakdown vs +-10 V operation
+  DP     markers 14, |VBD| 8.1-10.7 V, below 10 V: 13/14; in rank order (tolerance 0.003 in ln|V|): False; slope as plotted 12.0, after sorting 16.3; 10 V / weakest = 1.23
+  2/6/2  markers 15, |VBD| 11.4-13.4 V, below 10 V: 0/15; in rank order (tolerance 0.003 in ln|V|): True; slope as plotted 33.1, after sorting 33.1; 10 V / weakest = 0.88
+  3/4/3  markers 14, |VBD| 12.8-13.9 V, below 10 V: 0/14; in rank order (tolerance 0.003 in ln|V|): True; slope as plotted 42.2, after sorting 42.2; 10 V / weakest = 0.78
+  RP     markers 15, |VBD| 15.5-16.7 V, below 10 V: 0/15; in rank order (tolerance 0.003 in ln|V|): True; slope as plotted 44.0, after sorting 44.0; 10 V / weakest = 0.65
+  drawn fit lines, end points (eye): DP (2.092,-1.84)-(2.371,1.50): 12.0 ; 2/6/2 (2.434,-3.9)-(2.595,1.4): 32.9
+  Fig.10a |BDV| DP(black) -7.58  1/8/1(green) -8.34 ; text DP -8.4, 1/8/1 -7.6
+  exp of text ln limits: [8.1, 10.7, 11.4, 13.5, 12.8, 13.9, 15.5, 16.6]
+  asymptotic rel. SD of a Weibull slope, n=15: 0.201 -> 44 +- 8.9
+  RP J at +10,+15 V (Fig.10a): ['1.1e-07', '1.4e-07'] A/cm2 (text about 3e-6); 1/8/1 at +12,+15 V: ['1.6e-06', '2.5e-06']
+
+[C6] endurance (text values), window P-E
+  DP     3.7 -> 0.7 V, kept 19 %, lost 3.0 V
+  1/8/1  4.2 -> 1.0 V, kept 24 %, lost 3.2 V
+  3/4/3  6.8 -> 5.4 V, kept 79 %, lost 1.4 V
+  4/2/4  6.5 -> 5.4 V, kept 83 %, lost 1.1 V
+  RP     6.8 -> 5.2 V, kept 76 %, lost 1.6 V
+  Fig.11a readings at 1e3 cycles: 3/4/3 3.8+2.8 = 6.6 V -> 5.4 V in the last decade (1.2 of 1.4 V total loss); RP 3.0+3.28 = 6.3 -> 5.2; DP 1.9+0.5 = 2.4 -> 0.7
+
+[C7] retention: text '10-year' values vs the drawn lines
+  10 y = 315576000.000000 s ; log10(10y/1e4 s) = 4.5 decades
+  DP     1e4 s +1.24/-1.43 (window 2.67); 10 y +0.65/-0.83 (window 1.48, 55 % of 1e4 s); slopes -0.133/+0.133 V/dec
+  1/8/1  1e4 s +1.23/-1.44 (window 2.67); 10 y +0.80/-0.61 (window 1.41, 53 % of 1e4 s); slopes -0.097/+0.185 V/dec | text +0.97/-0.90 (window 1.87), reached on the line at 10^6.7 / 10^6.9 s
+  2/6/2  1e4 s +2.23/-2.13 (window 4.36); 10 y +1.44/-1.54 (window 2.98, 68 % of 1e4 s); slopes -0.176/+0.133 V/dec
+  3/4/3  1e4 s +3.38/-2.78 (window 6.16); 10 y +2.40/-2.25 (window 4.65, 75 % of 1e4 s); slopes -0.216/+0.117 V/dec | text +3.37/-2.60 (window 5.97), reached on the line at 10^4.0 / 10^5.5 s
+  4/2/4  1e4 s +2.64/-2.46 (window 5.10); 10 y +2.12/-1.42 (window 3.54, 69 % of 1e4 s); slopes -0.116/+0.232 V/dec | text +2.58/-1.54 (window 4.12), reached on the line at 10^4.5 / 10^8.0 s
+  RP     1e4 s +2.85/-2.58 (window 5.43); 10 y +1.96/-2.13 (window 4.09, 75 % of 1e4 s); slopes -0.199/+0.100 V/dec
+
+[C8] coaxial vs planar, same layers 2/10/10 nm on channel radius r0; rho = r0/22 nm (dimensionless sweep, not a product)
+ dV_i = True (matches Q'/(2 pi eps) ln(b/a))
+ k_A 8.0, k_H 12.52 (fitted to 121 pF); planar MW shares RP3/DP4/RP3: [0.351, 0.4, 0.249]; planar E(Al2O3) at 10 V, no trapped charge, no band bending: 5.44 MV/cm
+  rho 0.5: E_T(r0) x1.87, E_B(inner) x0.90, E_T/E_B 2.09; MW per uniform volume charge x0.69; per sheet at mid-CTL x0.71; volume share inner/outer RP 0.24/0.36; MW shares [0.31, 0.41, 0.28]
+  rho 1: E_T(r0) x1.47, E_B(inner) x0.95, E_T/E_B 1.55; MW per uniform volume charge x0.78; per sheet at mid-CTL x0.79; volume share inner/outer RP 0.26/0.34; MW shares [0.33, 0.4, 0.27]
+  rho 2: E_T(r0) x1.25, E_B(inner) x0.98, E_T/E_B 1.27; MW per uniform volume charge x0.86; per sheet at mid-CTL x0.87; volume share inner/outer RP 0.28/0.32; MW shares [0.34, 0.4, 0.26]
+  rho 4: E_T(r0) x1.13, E_B(inner) x0.99, E_T/E_B 1.14; MW per uniform volume charge x0.92; per sheet at mid-CTL x0.92; volume share inner/outer RP 0.29/0.31; MW shares [0.34, 0.4, 0.26]
+  rho 100: E_T(r0) x1.01, E_B(inner) x1.00, E_T/E_B 1.01; MW per uniform volume charge x1.00; per sheet at mid-CTL x1.00; volume share inner/outer RP 0.30/0.30; MW shares [0.35, 0.4, 0.25]
+ k_A 9.0, k_H 10.36 (fitted to 121 pF); planar MW shares RP3/DP4/RP3: [0.364, 0.4, 0.236]; planar E(Al2O3) at 10 V, no trapped charge, no band bending: 4.83 MV/cm
+  rho 0.5: E_T(r0) x1.84, E_B(inner) x0.88, E_T/E_B 2.09; MW per uniform volume charge x0.71; per sheet at mid-CTL x0.72; volume share inner/outer RP 0.24/0.36; MW shares [0.33, 0.41, 0.27]
+  rho 1: E_T(r0) x1.45, E_B(inner) x0.94, E_T/E_B 1.55; MW per uniform volume charge x0.79; per sheet at mid-CTL x0.80; volume share inner/outer RP 0.26/0.34; MW shares [0.34, 0.4, 0.25]
+  rho 2: E_T(r0) x1.24, E_B(inner) x0.97, E_T/E_B 1.27; MW per uniform volume charge x0.87; per sheet at mid-CTL x0.87; volume share inner/outer RP 0.28/0.32; MW shares [0.35, 0.4, 0.25]
+  rho 4: E_T(r0) x1.12, E_B(inner) x0.99, E_T/E_B 1.14; MW per uniform volume charge x0.92; per sheet at mid-CTL x0.93; volume share inner/outer RP 0.29/0.31; MW shares [0.36, 0.4, 0.24]
+  rho 100: E_T(r0) x1.01, E_B(inner) x1.00, E_T/E_B 1.01; MW per uniform volume charge x1.00; per sheet at mid-CTL x1.00; volume share inner/outer RP 0.30/0.30; MW shares [0.36, 0.4, 0.24]
+ planar limit r0*ln((r0+b)/(r0+a)) -> -a + b
+
+[C9] small arithmetic
+  AFM reductions Ra, Rq: 32.5 48.3 %
+  Bragg d(28 deg) = 3.184 A;  Bragg d(31 deg) = 2.882 A;  Bragg d(30.4 deg) = 2.938 A;
+  Table 1 cycles x single-mode GPC [nm]: {'DP': 9.97, '1/8/1': 10.05, '2/6/2': 9.98, '3/4/3': 10.06, '4/2/4': 9.99, 'RP': 9.99}
+  Nt per CTL volume, 2.26e13/1e-6 cm = 2.26e+19 cm-3 (uniform, Eq.(1) charge)
+  TEM: arrow 166 px vs 10 nm bar 133 134 px -> 12.5 12.4 nm (labels 10.86, 10.99; ellipsometry 9.96, 9.99); arrow ends read by eye
+  Plasma-on time per nm: DP 200 W x 2 s / 0.105 nm; RP 2600 W x 15 s / 0.074 nm; source-energy ratio per nm = 138.0 (source power, not dose at the wafer)

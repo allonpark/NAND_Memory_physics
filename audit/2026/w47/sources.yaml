@@ -1,0 +1,209 @@
+# W47 source manifest draft (ISO week 2026-W47, 2026-11-16 .. 2026-11-22, Asia/Seoul)
+# Written by source-intake agent. Written retroactively (post hoc) on 2026-12-25. Repo/git/work\repo NOT accessed.
+# Evidence labels: SOURCE_REPORTED / AUTHOR_INTERPRETATION / ENGINEERING_INFERENCE / UNKNOWN / EXTRAPOLATION_ONLY
+# Quarantine copies (untrusted data, not for repo upload): <local>\workplace\vnand-research\nand-ops\work\w47\quarantine\w47-s1 .. w47-s5
+# Text was extracted with pdftotext (poppler) or EuropePMC JATS stripping; scripts were run outside quarantine with python -I.
+
+week: 2026-W47
+window: {start: 2026-11-16, end: 2026-11-22, tz: Asia/Seoul}
+search_date: 2026-12-25
+count: 5
+summary:
+  full_text: 5                 # s1-s5 (all read from the paper body; figures NOT viewed in any)
+  abstract_only: 0
+  metadata_only: 0
+  new_this_week: 4             # s1, s2, s3, s4 (all arXiv v1, official arXiv submission date in window)
+  archive_gap: 1               # s5 (MDPI Micromachines, online 2026-08-15, not in used_sources.md or work\w4*)
+  direct_vnand_or_ctf: 2       # s1 = 3D NAND wafer used as analog compute (device-direct, NOT reliability physics); s5 = HfO2 charge-trap layer (CTF-direct, planar MIS capacitor, NOT a 3D NAND cell)
+  honest_note: "No in-window paper directly on 3D NAND cell reliability (PGM/ERS, retention, disturb, poly-Si channel) with verifiable online date and readable full text was found. s1 is the only in-window 3D NAND item and is a CIM application paper."
+dedup:
+  checked: ["nand-ops/used_sources.md (W40-W46 used DOIs, W44 reserved list, W46 replaced list)", "work/w41,w42,w43_recovered,w44,w45,w46 sources.yaml and rejected.md (DOI/arXiv-id match)"]
+  result: "None of the 5 DOIs/arXiv ids appears in used_sources.md or in any work\\w4* sources.yaml / rejected.md. The three W46 withdrawn DOIs were not used (see rejected.md)."
+  limits: "Title-level fuzzy match not done beyond reading the lists. origin/main, remote branches and open PRs were NOT checked (repo access prohibited for this task)."
+date_policy: "Discovery date (2026-12-25) is NOT publication date. Crossref created/deposited is NOT publication date. For arXiv items the date is the arXiv v1 submission timestamp (UTC) from the arXiv API, cross-checked with OpenAlex publication_date. For s5 the date is Crossref published-online = PMC epub = OpenAlex."
+search_method:
+  - "Crossref /works (query + from/until-online-pub-date 2026-11-16..22 and from/until-pub-date 2026-11-10..24) over ~30 NAND/CTF/TDDB/HCI/BTI/FeFET/EM/TCAD queries: very noisy, used for date fields only"
+  - "OpenAlex /works search with publication-date filters (11-12..11-25 and 2026-08-01..11-15 open-access) over ~45 queries; some queries hit HTTP 429 and were retried once in a second run, so the search is NOT exhaustive"
+  - "arXiv API: keyword queries plus category sweeps (physics.app-ph, cond-mat.mes-hall, cond-mat.mtrl-sci, cs.ET, cs.AR, eess.SY) with submittedDate 2026-11-16..22"
+  - "Europe PMC REST for s5 full text; doi.org HEAD for resolution. ScienceDirect/Elsevier API NOT used (ELSEVIER_API_KEY not set); no Elsevier paper was selected."
+  - "Queries contained only generic topic words; no confidential values or project details were sent."
+
+sources:
+
+- id: w47-s1
+  title: "3D-NAND-CIM: A Hybrid-Bonded 3D-NAND-Flash-based Analog In-Memory-Compute macro offering 4.8M weights/mm2"
+  authors: ["Pritish Narayanan", "Athanasios Vasilopoulos", "Geoffrey W. Burr", "Manuel Le Gallo", "Bill Filipiak", "Hernan Castro", "Jeremy Binfet", "Jeremy Hirst", "Henry Utomo", "Kunal Parekh", "Bharat Bhushan", "Rajasekhar Venigalla", "Kyle Kirby", "Urs Egger", "Jose Luquin", "Vara Prasad Jonnalagadda", "Athanasios Siampakos", "Theodore Antonakopoulos", "Kohji Hosokawa", "Masatoshi Ishii", "Yasuteru Kohda", "Seiji Munetoh", "Abhairaj Singh", "Alexander Friz", "Julian Buechel", "Iason Chalas", "Charles Mackin", "Akul Malhotra", "Akira Goda", "Duane Mills", "Gregory Atwood", "Mark Helm", "Jeffrey Burns", "Vijay Narayanan", "Hsinyu Tsai", "Abu Sebastian"]
+  authors_note: "Author list transcribed from the PDF first page of v1 (IBM Research and Micron Technology); one diacritic name simplified."
+  venue: "arXiv preprint (cs.ET; cross-list cs.AR); PDF footer says accepted at the 2027 IEEE International Solid-State Circuits Conference (not yet published there as of reading)"
+  arxiv_id: "2611.27479"
+  doi: "10.48550/arXiv.2611.27479 (arXiv-assigned; doi.org HEAD -> 302 -> arxiv.org/abs/2611.27479 on 2026-12-25)"
+  stable_url: https://arxiv.org/abs/2611.27479
+  publication_date: "2026-11-20 (arXiv v1 published 2026-11-20T11:28:43Z = 20:28 KST)"
+  online_date: "2026-11-20 (same; OpenAlex publication_date 2026-11-20; no conflict)"
+  date_note: "A v2 dated 3 Dec 2026 exists (after the window). Facts below are from v1 (dated 20 Nov 2026 on its PDF). v2 text was only grep-scanned, not compared in detail."
+  selection_class: new_this_week
+  source_access: full_text
+  access_detail: "arXiv PDF v1 and latest (v2) downloaded with curl into quarantine/w47-s1/{v1,v_latest_v2}; v1 text extracted with pdftotext (about 20.9k characters, short ISSCC-style paper)."
+  read_ranges: "v1 full extracted text (title, abstract, Sec. on hybrid bonding, programming, MVM, ADC, Fig. 4/5 captions and prose, conclusions, acknowledgments). Figure images NOT viewed; plotted values appear only where the text states them. v2: keyword scan only."
+  resolve_evidence:
+    - "doi.org/10.48550/arXiv.2611.27479 -> 302 -> arxiv.org/abs/2611.27479 (2026-12-25)"
+    - "arXiv API id_list returned the entry; published 2026-11-20T11:28:43Z; OpenAlex date 2026-11-20"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract; Sec. 1", fact: "A 14 nm FinFET logic die is hybrid-bonded (chip-on-wafer) onto a custom 3D NAND flash memory wafer; reported weight density 4.8M weights/mm2, weights programmed to one of 16 conductance levels (4-bit target)."}
+    - {label: SOURCE_REPORTED, location: "Sec. on testing", fact: "Programming is block erase followed by device-by-device programming with a Fowler-Nordheim-type programming voltage on one wordline layer while unselected wordlines are inhibited; the cells are programmed to analog conductance states rather than digital Vth states."}
+    - {label: SOURCE_REPORTED, location: "Fig. 4 and text", fact: "Measured MVM error (standard deviation relative to maximum output) is roughly constant across the first 48 tiers, listed values 2.33% to 2.84% for the six plotted tiers; the authors place this between 3-bit and 4-bit weight quantization with 8-bit inputs and state it includes IR drop, weight-programming error and quantization."}
+    - {label: SOURCE_REPORTED, location: "Fig. 5 and text", fact: "At a 360 ns MVM time the macro reaches 4.2 TOPS/W and 0.58 TOPS/mm2 at an error equivalent to 3-bit weights (area estimate covers ADC, drivers, SRAM, about 5 mm2 of logic-side circuits)."}
+    - {label: SOURCE_REPORTED, location: "Fig. 5 and text", fact: "WideResNet-16-8 with all 11 M weights on chip: test accuracy 95.96% (CIFAR-10) and 76.57% (CIFAR-100) versus software baselines 96.39% and 79.8%; the abstract states drops of 0.4% and 3.23%."}
+    - {label: SOURCE_REPORTED, location: "ADC description", fact: "The 'charge-retention' feature in the abstract is an ADC capacitor mode that keeps residual charge between bit-slices to reduce quantization error. It is NOT a statement about charge retention of the NAND cells."}
+    - {label: UNKNOWN, location: "n/a", fact: "Cell geometry (channel hole, cylindrical coaxial stack), layer thicknesses, cell-level retention/disturb/endurance, temperature dependence and drift of programmed conductance were not found in the text extract. No reliability conclusion can be drawn."}
+  key_conditions: "Prototype vehicle, 48 tiers examined of the NAND arrays, four NAND arrays sharing row-line hybrid bonds, read voltage about 500 mV on column lines, single-point measurements as reported; temperature and post-programming time of the measurements not found."
+  why_fits: "In-window paper whose substrate is a real 3D NAND wafer used as analog memory; relevant to analog-conductance programming accuracy and tier-to-tier uniformity (T10 literature; context for T01/T02 cell-level questions)."
+  vnand_directness: "Direct (device used is 3D NAND flash), but at the circuit/application level. It does not address PGM/ERS physics, retention or disturb mechanisms."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: MVM noise and accuracy numbers are for this prototype and these input/weight statistics; do not map them to digital-mode NAND reliability or to product bias."
+    - "The word 'retention' in the abstract refers to ADC charge, not data retention."
+    - "Preprint, not yet peer reviewed (ISSCC 2027 acceptance is the authors' footer statement); v2 may differ from v1."
+  overlap_check: "No match for 2611.27479 in used_sources.md or work\\w4*."
+  adoption_reason: "Only in-window paper found that directly uses a 3D NAND wafer with measured data; readable in full."
+
+- id: w47-s2
+  title: "Towards Cryogenic AI Hardware: Over 99% Precision In-Memory Computing at 4 K with 3-bit Ferroelectric Hf0.5Zr0.5O2 Capacitors"
+  authors: ["Ella Paasio", "Simon Thomann", "Rikhard Ranta", "Ruhan Kartik", "Sozaraj Rasappa", "Andrea Padovani", "Hussam Amrouch", "Sayani Majumdar"]
+  venue: "arXiv preprint (cond-mat.mtrl-sci primary; not peer reviewed as far as checked)"
+  arxiv_id: "2611.23489"
+  doi: "10.48550/arXiv.2611.23489 (arXiv-assigned; doi.org HEAD -> 302 -> arxiv.org/abs/2611.23489 on 2026-12-25)"
+  stable_url: https://arxiv.org/abs/2611.23489
+  publication_date: "2026-11-17 (arXiv v1 published 2026-11-17T20:41:27Z = 2026-11-18 05:41 KST)"
+  online_date: "2026-11-17 UTC (OpenAlex 2026-11-17; inside window in both UTC and KST)"
+  date_note: "No conflicting date found."
+  selection_class: new_this_week
+  source_access: full_text
+  access_detail: "arXiv PDF v1 downloaded with curl into quarantine/w47-s2 and parsed with pdftotext (about 24k characters)."
+  read_ranges: "Abstract and body text including Fig. 1-9 captions, conclusions, and references list skimmed. Figure images NOT viewed. pdftotext dropped superscripts, so exponents (retention time, cycle counts) are reconstructed from context and the abstract; confirm in the PDF figures."
+  resolve_evidence:
+    - "doi.org/10.48550/arXiv.2611.23489 -> 302 -> arxiv.org/abs/2611.23489 (2026-12-25)"
+    - "arXiv API: title and 8 authors match; OpenAlex date 2026-11-17"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract; Fig. 3-4", fact: "HZO ferroelectric capacitors (FeCAP, 50 x 50 um2, about 3 pF at 4 K) used as multilevel analog memories; I-V/P-V loops are stable from 4 K to 300 K after wake-up with 10^3 bipolar 1 kHz pulses at 3 V; at 3 V programming the memory window is 2.8 V and at 1 V it is 1.4 V."}
+    - {label: SOURCE_REPORTED, location: "Fig. 5; text", fact: "Wake-up at 300 K gives 28% higher remanent polarization than wake-up at 4 K followed by warming to 300 K; wake-up temperature strongly affects analog linearity."}
+    - {label: AUTHOR_INTERPRETATION, location: "Sec. A", fact: "The wake-up temperature effect is called not well understood; the authors hypothesize oxygen-vacancy redistribution, domain pinning or phase transformation."}
+    - {label: SOURCE_REPORTED, location: "Fig. 6a; Fig. 7; abstract", fact: "At 4 K the polarization retention of two states shows no degradation over about 10^5 s (exponent reconstructed); endurance exceeds 1E9 cycles with polarization degradation below 8% (abstract); at 300 K linearity and polarization degrade after about 10^7 cycles of 2 V while no significant degradation is seen after about 10^8 pulses at 4 K (exponents reconstructed from extraction)."}
+    - {label: SOURCE_REPORTED, location: "Fig. 4c", fact: "Cooling to 4 K reduces leakage current significantly and switching is 78% faster (abstract)."}
+    - {label: SOURCE_REPORTED, location: "Fig. 8-9; abstract", fact: "Charge-domain MVM shows linearity of 1 and error probability below 1% for 4x4 and 4x8 configurations below 3 V; hyperdimensional-computing accuracy up to 92% at 4 K (abstract), 91% for test vectors at both 300 K and 4 K in the text."}
+  key_conditions: "Planar HZO capacitor (not a transistor, not a NAND cell), 4 K to 300 K, voltages up to 3 V, laboratory cryogenic probe station."
+  why_fits: "Ferroelectric memory-device reliability (endurance/fatigue, retention, leakage, wake-up) with temperature as the variable; useful as a counter-example to simple Arrhenius extrapolation of fatigue and retention (T10, FeFET reliability)."
+  vnand_directness: "Indirect. HZO FeCAP at cryogenic temperature; not 3D NAND, not charge-trap storage."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: cryogenic improvement of endurance and retention cannot be carried to operating temperature; the paper itself shows degradation at 300 K."
+    - "Retention here is 10^5 s at 4 K only; no thermally accelerated retention."
+    - "Exponents were reconstructed from garbled text; verify against the figures before quoting numbers."
+  overlap_check: "No match in used_sources.md or work\\w4*. W42 used a different HZO endurance preprint (arXiv 2610.20154)."
+  adoption_reason: "In-window, fully readable FeFET-family reliability data (endurance, fatigue, retention, leakage) with explicit temperature dependence."
+
+- id: w47-s3
+  title: "Multilevel AlScN Ferroelectric Diode Crossbar Arrays with Sub-200 nm Cells for Selector-Free Nonvolatile Memory"
+  authors: ["Kwan-Ho Kim", "Zekun Hu", "Krishna Karthikeya Chemudupati", "Taarana Jammula", "Yinuo Zhang", "Rajeev Kumar Rai", "Dhiren K. Pradhan", "Zirun Han", "Eric A. Stach", "Roy H. Olsson", "Deep Jariwala"]
+  venue: "arXiv preprint (physics.app-ph primary; not peer reviewed as far as checked)"
+  arxiv_id: "2611.21381"
+  doi: "10.48550/arXiv.2611.21381 (arXiv-assigned; doi.org HEAD -> 302 -> arxiv.org/abs/2611.21381 on 2026-12-25)"
+  stable_url: https://arxiv.org/abs/2611.21381
+  publication_date: "2026-11-16 (arXiv v1 published 2026-11-16T16:41:58Z = 2026-11-17 01:41 KST)"
+  online_date: "2026-11-16 UTC (OpenAlex 2026-11-16; inside window in both UTC and KST)"
+  date_note: "No conflicting date found."
+  selection_class: new_this_week
+  source_access: full_text
+  access_detail: "arXiv PDF v1 downloaded with curl into quarantine/w47-s3 and parsed with pdftotext (about 70k characters)."
+  read_ranges: "Abstract, device/fabrication, Fig. 2 endurance/fatigue passage, Sec. 'Multilevel Retention and Inference Emulation', discussion of limits (write endurance, disturb); methods skimmed via keyword scan. Figure images NOT viewed. Some numbers with plus/minus signs were garbled by extraction and are not quoted."
+  resolve_evidence:
+    - "doi.org/10.48550/arXiv.2611.21381 -> 302 -> arxiv.org/abs/2611.21381 (2026-12-25)"
+    - "arXiv API: title and 11 authors match; OpenAlex date 2026-11-16"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "10 nm Al0.64Sc0.36N ferroelectric diodes scaled to 100 nm junction diameter; 200 nm cells integrated into a 128x128 (2 kB) passive crossbar; polarization reversal with 50 ns pulses at about 16 pJ/um2 (about 0.5 pJ per 200 nm cell); pulsed programming at 17.5 V, 1 kHz gives ON/OFF 4.2x10^3 in a 200 nm cell."}
+    - {label: SOURCE_REPORTED, location: "Fig. 2f text", fact: "Fatigue of the ferroelectric capacitor is reported by PUND charge difference versus cycles at several amplitudes; larger programming voltages give larger switching charge but terminate earlier in hard breakdown. The authors state this is capacitor fatigue, NOT the write endurance of the diode memory."}
+    - {label: SOURCE_REPORTED, location: "Fig. 5 text", fact: "Eight programmed current levels spanning about 1e-10 to 1e-8 A remain resolvable over 10^3 s in one 200 nm device; the extreme states were monitored for over 5x10^4 s with modest drift; the level spacing is smaller than the cell-to-cell ON-current spread, so three-bit array operation would need write-verify."}
+    - {label: AUTHOR_INTERPRETATION, location: "Fig. 5b text", fact: "A power-law extrapolation of the two extreme states projects a memory window of order 10^2 at ten years (3.15x10^8 s) at room temperature; the authors call it an upper bound because it spans nearly four decades beyond the data and was taken at room temperature only."}
+    - {label: SOURCE_REPORTED, location: "Fig. 5c-d text", fact: "Hardware-aware simulation with measured levels and quantization-aware training reaches 91.70 +/- 0.12% on CIFAR-10 ResNet-20 versus FP32 92.16 +/- 0.14%; direct mapping of raw levels caused a substantial drop."}
+    - {label: UNKNOWN, location: "Sec. discussion", fact: "The authors list write endurance, read/write disturb and elevated-temperature retention (85 C, 125 C) as not yet established."}
+  key_conditions: "Passive crossbar, selector-free, room-temperature retention and one device for the multilevel retention trace; open-loop pulse programming."
+  why_fits: "Memory-device reliability scorecard (fatigue, breakdown, retention, disturb gaps) with candid scope statements; transferable as a checklist for what is and is not shown in FE memory papers (T10, FeFET/memory reliability)."
+  vnand_directness: "Indirect. Nitride ferroelectric diode crossbar; not 3D NAND, not charge trap."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: the ten-year retention projection is explicitly an upper bound from room-temperature data."
+    - "Fig. 2f fatigue of the capacitor must not be reported as device write endurance."
+    - "Single representative device for the retention traces; statistics across the array for retention are not shown in the text read."
+  overlap_check: "No match in used_sources.md or work\\w4*."
+  adoption_reason: "In-window, fully readable, with unusually explicit statements of what reliability data is missing."
+
+- id: w47-s4
+  title: "Asymmetric Transistor Aging Under Thermal Gradients"
+  authors: ["Alex Grinshpun", "Firas Ramadan", "Freddy Gabbay"]
+  venue: "arXiv preprint (eess.SY; not peer reviewed as far as checked)"
+  arxiv_id: "2611.25096"
+  doi: "10.48550/arXiv.2611.25096 (arXiv-assigned; doi.org HEAD -> 302 -> arxiv.org/abs/2611.25096 on 2026-12-25)"
+  stable_url: https://arxiv.org/abs/2611.25096
+  publication_date: "2026-11-18 (arXiv v1 published 2026-11-18, PDF stamp 18 Nov 2026)"
+  online_date: "2026-11-18 (OpenAlex 2026-11-18; no conflict)"
+  date_note: "No conflicting date found."
+  selection_class: new_this_week
+  source_access: full_text
+  access_detail: "arXiv PDF v1 downloaded with curl into quarantine/w47-s4 and parsed with pdftotext (about 22k characters, short paper)."
+  read_ranges: "Whole paper text (abstract, Sec. I-IV, Tables I-III, reference list skimmed). Fig. 1-2 (block diagrams) NOT viewed. Stress duration or lifetime target of the aging run was not found in the text."
+  resolve_evidence:
+    - "doi.org/10.48550/arXiv.2611.25096 -> 302 -> arxiv.org/abs/2611.25096 (2026-12-25)"
+    - "arXiv API: title and 3 authors match; OpenAlex date 2026-11-18"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "Sec. III, Table I", fact: "Aging simulation of 16 nm FinFET logic with TMI-based aging libraries and Cadence Spectre; 1 GHz, SS corner, ULVT clock buffers and SVT standard cells; duty cycles 10% and 50%; temperature pairs (125 C, 110 C) and (105 C, 90 C)."}
+    - {label: SOURCE_REPORTED, location: "Table II", fact: "Setup scenario: slack after aging of -41.5, -40.2, -32.5 and -31 ps (cases 1-4); violations occur when the launch path is hotter and ages faster."}
+    - {label: SOURCE_REPORTED, location: "Table III", fact: "Hold scenario: slack after aging of -4, -2.5, -2.1 and -1.7 ps (cases 5-8) when the capture path ages faster."}
+    - {label: AUTHOR_INTERPRETATION, location: "Sec. I, IV", fact: "Gradients of 10-15 C produce non-uniform BTI aging that uniform-temperature signoff misses; the paper argues signoff should include thermal-gradient-aware aging."}
+    - {label: UNKNOWN, location: "n/a", fact: "Fresh-state slack, stress duration/lifetime, the BTI model parameters inside the TMI libraries, and any measured silicon data were not found in the text. The results are simulation only."}
+  key_conditions: "16 nm FinFET logic library simulation; two hand-built scenarios, 8 cases; no measured data."
+  why_fits: "BTI aging with temperature as the controlling variable, translated to timing; a methodological contrast to cell-level HCI/BTI work for HV transistors (T07). Marked as circuit-level simulation."
+  vnand_directness: "None (logic FinFET timing). Relevance is the temperature sensitivity of BTI and the weakness of a uniform worst-case assumption."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: results are for 16 nm FinFET logic and cannot be applied to NAND peripheral high-voltage transistors, which have different oxide thickness, bias and mechanisms."
+    - "Simulation depends on a vendor TMI aging model whose parameters are not given; absolute ps values are not transferable."
+    - "Short preprint with two scenarios; no sensitivity analysis shown."
+  overlap_check: "No match in used_sources.md or work\\w4*."
+  adoption_reason: "In-window, fully readable BTI/aging paper that fills the BTI topic; weak physics depth, labeled as such."
+
+- id: w47-s5
+  title: "Selective Plasma Mode Modulation in HfO2 Charge Trap Layers via RP/DP/RP Atomic Layer Deposition for Enhanced Memory Performance and Interface Quality"
+  authors: ["Byungwook Kim", "Yongwoon Jang", "Hyeonwu Nam", "Changyun Hong", "Minkyun Kang", "Wookyung Lee", "Changbun Yoon"]
+  venue: "Micromachines (MDPI), vol. 17, issue 8 (Crossref); open access CC BY 4.0"
+  doi: 10.3390/mi17080965
+  pmcid: PMC13515094
+  stable_url: https://www.mdpi.com/2072-666X/17/8/965
+  publication_date: "2026-08-15 (Crossref issued = published-online)"
+  online_date: "2026-08-15 (Crossref published-online [[2026,8,15]]; PMC epub 15 Aug 2026; OpenAlex 2026-08-15; no conflict)"
+  date_note: "Crossref created 2026-08-17 is deposit time, not used."
+  selection_class: archive_gap
+  archive_gap_note: "Online 100 days before the W47 window. Not in used_sources.md or any work\\w4* list. Admitted as the single archive_gap to supply a CTL-direct paper."
+  source_access: full_text
+  access_detail: "Full text taken from Europe PMC fullTextXML (PMC13515094; CC BY 4.0) into quarantine/w47-s5, tags stripped. www.mdpi.com was NOT requested (previous weeks saw Akamai 403)."
+  read_ranges: "Entire body: abstract, Sec. 1-4 (introduction, methods, results 3.1-3.2, conclusions). Figures and tables (images, Table 1-2) NOT viewed; results are from the prose. Superscripts verified in the JATS XML (10^4 cycles, 10^4 s)."
+  resolve_evidence:
+    - "doi.org/10.3390/mi17080965 -> 302 -> https://www.mdpi.com/2072-666X/17/8/965 (2026-12-25)"
+    - "Crossref: title and 7 authors match, CC BY 4.0; Europe PMC record PMC13515094 matches title and 7 authors"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "Sec. 2.1", fact: "Planar MIS capacitors on p-Si: Al2O3 tunnel layer 2 nm / HfO2 charge trap layer 10 nm / Al2O3 blocking layer 10 nm / Al electrode (200 um diameter); HfO2 deposited by direct-plasma (DP) and remote-plasma (RP) PEALD at 240 C, RP/DP/RP sublayer splits 1/8/1, 2/6/2, 3/4/3, 4/2/4 nm; 500 C N2 anneal 20 min."}
+    - {label: SOURCE_REPORTED, location: "Sec. 3.2, Fig. 8-9", fact: "Memory window at +-10 V sweep: DP 5.0 V, RP 8.7 V, RP/DP/RP 3/4/3 9.3 V; effective trapped charge density Nt: DP 1.35e13, RP 2.11e13, 3/4/3 2.26e13 cm-2; midgap Dit for 3/4/3 about 2.5e12 eV-1cm-2, DP device has the highest Dit (Nt and Dit from C-V; Nt is an effective density under the sweep protocol)."}
+    - {label: SOURCE_REPORTED, location: "Fig. 10", fact: "Breakdown voltage about -8.4 V (DP), -16.8 V (RP), -13.1 V (3/4/3); Weibull slope beta from 15 devices per condition: 14.47 (DP), 44.02 (RP), 43.84 (3/4/3)."}
+    - {label: SOURCE_REPORTED, location: "Fig. 11a", fact: "Endurance at +-10 V, 10 ms pulses, over 10^4 P/E cycles: DP program/erase VFB shifts fall from +2.1/-1.6 V to +0.6/-0.1 V; 3/4/3 retains about +3.3/-2.1 V after 10^4 cycles."}
+    - {label: SOURCE_REPORTED, location: "Fig. 11b", fact: "Retention at 25 C measured only up to 10^4 s; the ten-year projection for 3/4/3 (+3.37 V / -2.6 V) is a linear extrapolation, which the authors state needs longer-term and elevated-temperature verification."}
+    - {label: AUTHOR_INTERPRETATION, location: "Sec. 3.1-3.2", fact: "Lower Nt and higher Dit in DP devices are attributed to ion-bombardment damage at the interface; RP interface layers are said to reduce grain-boundary leakage. These are interpretations from XRD/XPS/AFM and electrical trends, not direct trap-profiling."}
+  key_conditions: "Planar Al/Al2O3/HfO2/Al2O3/p-Si capacitor, 2 nm Al2O3 tunnel layer, room-temperature retention to 10^4 s, three devices per condition (15 for Weibull), symmetric stacks only."
+  why_fits: "Charge-trap-layer material and interface-trap work with memory window, endurance, retention and breakdown Weibull data; relevant to CTL scaling questions for vertical charge-trap stacks (T01, T10)."
+  vnand_directness: "CTF-direct materials/process paper but NOT a 3D NAND cell: planar capacitor, Al2O3 tunnel layer, no cylindrical coaxial geometry, no string. The authors motivate it by high-aspect-ratio 3D memory deposition only."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: ten-year retention values come from extrapolating a 10^4 s, 25 C measurement."
+    - "Planar-capacitor memory window and Nt must not be mapped to a cylindrical coaxial NAND cell (field and curvature differ)."
+    - "A 15-device Weibull on breakdown voltage (voltage-ramp) does not establish a TDDB lifetime or a failure mechanism."
+    - "Nt is an effective trapped charge density under the sweep protocol, not the physical trap density (authors state this)."
+  overlap_check: "No match in used_sources.md or work\\w4*; W46 rejected 10.1016/j.mssp.2026.111406 is a different (Elsevier) paper on a related topic."
+  adoption_reason: "Best CTL-direct, openly readable paper found with a verifiable date; classified archive_gap because its online date is long before the window."
+
+withdrawn_candidates:
+  - {doi_or_id: "10.1088/2053-1591/aec415", title: "Fundamental understanding of endurance degradation in hafnium-oxide ferroelectric field-effect transistors", reason: "Date conflict: Crossref published-online 2026-12-01 versus Crossref issued/print and OpenAlex 2026-11-13. Excluded per rule; also outside the W47 window by the 11-13 date."}
+  - {doi_or_id: "10.1088/1361-6641/aec0c5", title: "LK-model-based TCAD simulation of HfO-based ferroelectric memcapacitors for radiation tolerance", reason: "Date conflict: Crossref published-online 2026-11-20 versus issued/print and OpenAlex 2026-11-01. IOP page closed. Excluded."}
+  - {doi_or_id: "10.1088/1361-6641/aebef3", title: "Physics-based gate stack optimization of p-GaN/AlGaN/GaN HEMTs", reason: "Date conflict: Crossref published-online 2026-11-18 versus issued/print and OpenAlex 2026-11-01; also off topic. Excluded."}
