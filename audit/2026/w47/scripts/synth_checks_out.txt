@@ -1,0 +1,67 @@
+sympy 1.14.0
+[1] 2026-11-16 2026-11-22 ok ; item 5 days before window: 93 ; issue days after end: 33
+[2] ok x/log(x + 1) x/((x + 1)*log(x + 1)) ; x=1/2: 1.233 0.8221 ; x=1: 1.443 ; limits: 1 1
+[3] planar ok
+[3] coax potential residuals 0 0 ; printed K: ok
+[3] planar limit, inside [1, 1, 1] ok
+[3] planar limit, outside [1, 1, 1] ok
+[3] unit of P/eps0: volt/meter
+[3] E_I MV/cm: item 2 inputs 15.34 (E_F -1.53 ) ; item 3 inputs V=0 40.34 ; item 3 with E_F=0 56.47 ok
+[4] interlayer inside E_I inner [1.1, 1.19, 1.353, 1.629] ok
+[4] interlayer inside E_F inner [0.774, 0.584, 0.28, -0.135] ok
+[4] interlayer inside E_F outer [1.361, 1.619, 1.971, 2.371] ok
+[4] interlayer outside E_I inner [0.928, 0.873, 0.792, 0.691] ok
+[4] interlayer outside E_F inner [0.582, 0.19, -0.536, -1.844] ok
+[4] interlayer outside E_F outer [1.215, 1.381, 1.624, 1.926] ok
+[4b] interlayer inside, outer face r0 = 11 (stack thickness 11): E_I 1.24 ok
+[4b] interlayer outside, outer face r0 = 11 (stack thickness 11): E_I 0.756 ok
+[4c] P -> -P reverses every field, ratios unchanged: ok
+[4d] item 4 bound: rho=1 0.679 rho=2 0.357 ; above 1/2 for rho < 14/9 1.556 ok
+[5] decades to 10 y: from 5e4 s 3.80 ; from 1e4 s 4.50 ok
+[6] {'47/48': 0.979, '42.8/17.6': 2.432, '1400/450': 3.111, '5/4.5': 1.111, '6/4.5': 1.333, '10/8.1': 1.235, '10/12.8': 0.781, '10/15.5': 0.645} ok
+[7] quoted strings: 146 missing: []
+[8] page 375 pairs; p without lang: 0 ok
+[8] head 28 pairs; p without lang: 0 ok
+[8] tail 143 pairs; p without lang: 0 ok
+[8] number difference: 이번 호는 사후에 작성한 호입니다. W47 창(2026-11-16–11-22)이 끝난 뒤  | ko only ['1', '1', '1', '1', '1', '4', '4', '4'] | en only []
+[8] number difference:  종합 주제: 원문 안의 불일치. 항목 1, 2, 3, 5에서 본문의 수치와 그 논문 자신 | ko only ['0'] | en only []
+[8] number difference:  측정인가 계산인가. 항목 1의 오차와 분류 정확도는 시제품 측정이며, weight 층의  | ko only ['10', '10'] | en only []
+[8] number difference:  사후 작성과 출처 선정. W47 창은 2026-11-16(월)–11-22(일), Asia | ko only [] | en only ['2026', '2026', '2026']
+[8] number difference:  검수 상태. 독립 검수 1차 FAIL(2026-12-25), 지적 반영 후 재확인 대기입 | ko only ['1', '1', '1', '12', '12', '2'] | en only []
+[8] number difference: 200 nm AlScN diode의 128×128 배열에서 283개 cell의 ON/OFF | ko only ['8'] | en only []
+[8] number difference: 배열 수율, 26×26의 유도, 접합 안 HfO_x의 실제 두께, 저항 창의 원인이 분극인 | ko only ['10'] | en only []
+[8] number difference: 16 nm FinFET 회로 시뮬레이션 8개 case: 온도차 15 °C에서 aging 뒤 | ko only ['8'] | en only []
+[8] number difference: 온도차 0인 대조군, stress 시간, 전압, aging model의 식, 실측, 산포. | ko only ['0'] | en only []
+[8] number difference: 3/4/3이 remote plasma보다 나은지(n = 3), 10년 값, 보고된 파괴전압 | ko only ['10', '10'] | en only []
+[8] number difference: direct plasma 대비 개선 등급 B; 3/4/3 최적 D; ion 손상 원인 C; | ko only ['10'] | en only []
+[8] number difference: 요약하면 다음과 같습니다. (1) 항목 1은 이번 주 유일한 3D NAND 항목이지만 회로 | ko only ['0', '2', '2', '2', '2', '2', '2'] | en only []
+[8] number difference:  2. 원문 안의 불일치는 세 유형. (a) 본문 수치가 그 논문의 그림이나 표와 다른 경 | ko only ['10'] | en only []
+[8] number difference:  3. 비교군의 스트레스가 맞지 않음. 항목 2의 300 K 소자는 cycle마다 4 K  | ko only ['0', '2', '2'] | en only []
+[8] number difference:  5. Retention과 표본. 측정의 끝은 항목 2가 약 6.3×10^4 s(4 K,  | ko only ['10', '10', '10', '10', '10', '10', '10'] | en only []
+[8] number difference:  6. 강유전체 적층의 보상 전하: 평판의 한 값이 동축에서는 하나가 아님. 항목 2(1  | ko only ['0', '0', '0', '0'] | en only []
+[8] number difference:  기호와 가정. P = 바깥 방향의 균일한 분극 크기 [C/m^2], ε_I와 ε_F =  | ko only ['0', '0', '0', '0'] | en only []
+[8] number difference: 항목 1: 360 ns 대 550 ns(그림 주석). 항목 2: 반전 전하 약 2.4배.  | ko only ['0', '10', '10', '10'] | en only []
+[8] number difference: 10년 retention 값은 자료인가? | ko only ['10'] | en only []
+[8] number difference: 직선으로 이으면 10년 값이 나옴 | ko only ['10'] | en only []
+[8] number difference: 온도차 0의 계산이 나올 때까지 귀속 보류 | ko only ['0'] | en only []
+[8] number difference:  아날로그 사용에서는 평균 이동과 산포를 나눠 봄. 항목 1이 인용한 W45 item 1과 | ko only ['1', '1', '1', '1', '1'] | en only []
+[8] number difference:  스트레스를 맞췄는지 먼저 확인. 수명이나 endurance를 비교할 때 전압이 아니라 c | ko only ['0'] | en only []
+[8] number difference:  10년 값은 외삽선에서 다시 읽음. W45 item 3에 이어 항목 5에서도 본문과 외삽 | ko only ['10'] | en only []
+[8] number difference: HfO_2 CTL의 온도별 retention(시간 1 decade 이상 연장), 이어서 평 | ko only ['1'] | en only []
+[8] number difference: 10년 외삽을 할 수 있는가; 동축 전계 비가 실제로 나타나는가 | ko only ['10'] | en only []
+[8] number difference: 긴 t_int에서 σ가 평탄; N_a에 대한 √ 또는 1차 의존 | ko only ['1'] | en only []
+[8] number difference: 아래 표에는 실제로 확인한 내용과 그 날짜만 적었습니다. 검수 상태: 독립 검수 1차 FA | ko only ['1'] | en only []
+[8] number difference:  1차 독립 검수가 직접 확인하지 못했다고 적은 항목(작성자 값 유지, 독립 확인 아님). | ko only ['1', '1', '1', '1', '1', '1', '1'] | en only []
+[8] number difference:  항목 5. (1) 3/4/3의 10년 값이 본문 +3.37/−2.6 V, 그려진 선은 약 | ko only ['10', '10', '10', '10', '10', '10'] | en only []
+[8] number difference: [3] Kim KH, Hu Z, Chemudupati KK, Jammula T, Zhang | ko only ['3', '3'] | en only []
+[9] nesting [] [] ; duplicate ids [] ; contents 14 ok
+[9] tables with uneven rows: []
+[10] ['1', '2', '3', '4', '5', '6'] ok
+[11] head+tail {}
+[11] i1 {}
+[11] i2 {}
+[11] i3 {}
+[11] i4 {}
+[11] i5 {}
+[12] 5 ['10.3390/mi17080965', '10.48550/arXiv.2611.21381', '10.48550/arXiv.2611.23489', '10.48550/arXiv.2611.25096', '10.48550/arXiv.2611.27479'] ok
+FAILED: none

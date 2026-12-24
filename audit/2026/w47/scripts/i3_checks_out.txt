@@ -1,0 +1,112 @@
+sympy 1.14.0
+
+C1 geometry and density
+  d=200 nm: area 0.03142 um2
+  d=100 nm: area 0.00785 um2
+  d=5000 nm: area 19.63495 um2
+  area ratio (5 um/200 nm)^2 = 625
+  4F2 at F=200 nm: 6.25 Mbit/mm2
+  4F2 at F=100 nm: 25.00 Mbit/mm2
+  as-built 8 um line pitch: 15625 bit/mm2 ; projected/as-built = 400
+  283/16384 = 1.73 %
+
+C2 read margin M=(1-1/r)/(1+(N-1)/NL) as printed in the introduction
+  NL needed: M*r*(1 - N)/(M*r - r + 1)
+  N allowed: -NL + 1 + NL/M - NL/(M*r)
+  N=26: NL needed (M=0.1) r=42.8: 2.9 ; r->inf: 2.8
+  N=128: NL needed (M=0.1) r=42.8: 14.5 ; r->inf: 14.1
+  N=512: NL needed (M=0.1) r=42.8: 58.3 ; r->inf: 56.8
+  if RR=22 is used as NL: N allowed = 194
+  if RR=60.8 is used as NL: N allowed = 534
+  if RR=37.1 is used as NL: N allowed = 326
+  margin at N=26, NL=22, r=42.8: 0.46 ; at N=128: 0.14
+  alternative: floating lines, sneak limited by (N-1)^2 reverse cells: M=(1-1/r)/(1+(N-1)^2/RR)
+   RR=22: N = 15
+   RR=60.8: N = 24
+   RR needed for N=26: 71 ; for N=128: 1840 (84x of 22)
+
+C3 statistics of the 283 cells (log-normal reading)
+  ON/OFF: CV 0.78; sigma_ln 0.69 (CV) 0.61 (mean/median); harmonic mean 26.7 (CV) 29.6 (median); P(<1) 9.7e-08 / 2.0e-09 -> expected cells in 283: 0.000 / 0.000; SEM 2.0
+  RR: CV 1.22; sigma_ln 0.96 (CV) 0.99 (mean/median); harmonic mean 24.4 (CV) 22.6 (median); P(<1) 7.7e-05 / 1.4e-04 -> expected cells in 283: 0.022 / 0.039; SEM 4.4
+  share of sum(1/RR) carried by the lowest marker RR=0.78 if the harmonic mean is 22: 10 %
+  OFF histogram: n=283, log10 mean -11.66, sd 0.30 decade
+  ON histogram: n=282, log10 mean -10.10, sd 0.25 decade
+  fixed reference at equal z: z=2.84, tail per state 2.2e-03 -> 283: 0.64 cells, 16384: 37 cells (normal in log10; illustration)
+  weakest ON 1.05e-11 / strongest OFF 8.3e-12 = 1.27
+
+C4 energy
+  16 pJ/um2 x area(d=200) = 0.503 pJ
+  16 pJ/um2 x area(d=100) = 0.126 pJ
+  2Pr*Ec*t, 2Pr=200 uC/cm2, Ec=5 MV/cm, 10 nm: 10.0 J/m2 = pJ/um2
+  2Pr*Ec*t, 2Pr=200 uC/cm2, Ec=7 MV/cm, 10 nm: 14.0 J/m2 = pJ/um2
+  2Pr*Ec*t, 2Pr=270 uC/cm2, Ec=7 MV/cm, 10 nm: 18.9 J/m2 = pJ/um2
+  area r=5 um: 78.5 um2 ; VI integral 872 pJ, 1148 pJ -> 11.1, 14.6 pJ/um2
+  P-U 30 pC over 78.5 um2: 38 uC/cm2 = 0.19 / 0.14 of 2Pr 200/270
+  P-U 30 pC over 55.0 um2: 55 uC/cm2 = 0.27 / 0.20 of 2Pr 200/270
+  N-D 56 pC over 78.5 um2: 71 uC/cm2 = 0.36 / 0.26 of 2Pr 200/270
+  N-D 56 pC over 55.0 um2: 102 uC/cm2 = 0.51 / 0.38 of 2Pr 200/270
+  peak pulse voltage 5.7-5.9 V on 10 nm = 5.7-5.9 MV/cm, against Ec about 7 MV/cm at 10 kHz
+  min. write energy 2Pr*A*V for a 200 nm cell at 17.5 V, 2Pr=200: 1.10 pJ
+
+C5 permittivity from C-V (about 1.8 pF, assuming r=5 um and 10 nm AlScN only)
+  eps_r = 26
+
+C6 MFIM voltage division (planar layers, no interface charge): E_FE = (V - P t_IL/eps_IL)/(t_FE + t_IL eps_FE/eps_IL)
+  E_F = (-P*t_I + V*e_I - sigma*t_I)/(e_F*t_I + e_I*t_F)
+  residual of printed form with sigma: 0
+  illustration eps_F=eps_I=20: linear share of V on FE = 0.71
+   V=5: linear E_FE = 3.6 MV/cm
+   V=6: linear E_FE = 4.3 MV/cm
+   V=9: linear E_FE = 6.4 MV/cm
+   V=17.5: linear E_FE = 12.5 MV/cm
+  uncompensated Pr=100 uC/cm2: field step across IL P/eps_IL = 56 MV/cm -> needs compensation charge
+  depolarization field at V=0 without compensation: -16 MV/cm (Pr=100, eps 20/20)
+
+C7 field slope of the transport fits, ln ratio against sqrt(E); eps_r implied
+  d=10 nm: HRS thermionic eps_r = 126 ; LRS Poole-Frenkel eps_r = 27
+  d=14 nm: HRS thermionic eps_r = 90 ; LRS Poole-Frenkel eps_r = 19
+
+C8 write map (Fig. 3l): voltage for ON/OFF = 100, log interpolation of colour readings
+  1 kHz: 14.37 V
+  10 kHz: 16.15 V
+  50 kHz: 17.42 V
+  100 kHz: 17.92 V
+  shift 1->10 kHz 1.78 V, 10->100 kHz 1.77 V per decade
+  50 ns -> 20 MHz ; 20 MHz / 10-50 kHz = 400.0 - 2000.0
+
+C9 retention
+  decades from 5e4 s to 3.15e8 s: 3.80
+  drawn LRS line slope: -0.108 decade per decade ; at 3.15e8 s: 2.20e-10 A ; window vs HRS 1.10e-12: 200
+  LRS 1.17e-9 -> 5.9e-10 A (3 s -> 5e4 s): -0.070 per decade
+  mean level factor 100^(1/7) = 1.93 ; read (Fig. 5a): 1.44 1.37 1.43 3.19 2.53 2.23 1.98, product 101
+  window Fig. 5a 101 ; Fig. 5b start 975, end 536
+  lowest level 5a / HRS 5b = 86 ; highest 5a / LRS 5b = 8
+
+C10 current floor: 8e-13 A divided by area, mA/cm2
+  d=1000 nm: 0.1
+  d=200 nm: 2.5
+  d=100 nm: 10
+
+C11 cycling loss of P-U / N-D (Fig. 2f)
+  high +: 48 %
+  high -: 1 %
+  mid +: 74 %
+  mid -: 60 %
+  low +: 86 %
+  low -: 83 %
+
+C12 inference numbers: 92.16-91.70 = 0.46 ; seed SD 0.12, 0.14 ; SE of difference (n=5, unpaired) 0.08
+
+C13 coaxial background
+  E(rin)/(V/t) = x/log(x + 1) ; x=0.5: 1.233 ; outer 0.822
+  dV = log((r_o/r_i)**(Q/(2*pi*epsilon)))
+  white cells in supporting map 9/64 = 14 %
+
+C14 coaxial ferroelectric layer with uniform radial polarization P (background)
+  dV_FE = P*r_i/epsilon - P*r_o/epsilon - Q*log(r_i)/(2*pi*epsilon) + Q*log(r_o)/(2*pi*epsilon)
+  bound volume charge -div(P) = -P/r  (zero in planar)
+  displacement check: (1/r)d(r(eps E+P))/dr = 0
+
+C15 read bias against HRS onset (supporting Fig. 1 readings)
+  HRS slope 2.5-4.5 V: 0.27 decade/V ; 4.5-6 V: 1.04 decade/V
+  HRS at 6 V in sweep / HRS in Fig. 5b = 72 ; LRS at 6 V in sweep / LRS start in Fig. 5b = 0.85
