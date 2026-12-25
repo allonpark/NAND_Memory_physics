@@ -1,0 +1,82 @@
+sympy 1.14.0
+
+[0] Distinguishing floating-body and gate-to-channel controllability effects on retention degradation in a tapered 3D DRAM cell
+    authors: Gunryeol Cho; Sinyeong Kang; Donghyun Kim; Sanguk Lee; Yonghwan Ahn; Minchan Kim; Sunmin Yeou; Rock-Hyun Baek
+    vol/issue/article 129 23 232104 | created 2026-12-07T09:16:10Z | online [2026, 12, 7] | print [2026, 12, 7] | OpenAlex 2026-12-07 closed
+    phrase present: relative contributions
+    phrase present: previously identified floating-body effect
+    phrase present: Using TCAD simulations
+    phrase present: 3-stack bottom cell over taper angles from 0° to 4°
+    phrase present: realistic 0.7° taper angle in a 15-stack structure
+    phrase present: minimum configuration required for an area advantage over 4F2 DRAM
+    phrase present: weakens GCC, while suppressing the FBE
+    phrase present: indicates that the effect of GCC weakening outweighs the benefit of FBE suppression
+    phrase present: from 5 to 4 nm
+    phrase present: storage-node voltage fluctuations below those of the non-tapered cell
+    phrase present: retaining a higher drive current
+    phrase present: requiring a 1.8 V word line
+    phrase present: same write time at 1.11% lower WL voltage
+    phrase present: physical design guideline
+    in abstract? 'silicon' False
+    in abstract? 'calibrat' False
+    in abstract? 'experiment' False
+    in abstract? 'measured' False
+    in abstract? 'cylind' False
+    in abstract? 'gate-all-around' False
+    in abstract? 'nanosheet' False
+    in abstract? 'double-gate' False
+    in abstract? 'planar' False
+    in abstract? 'temperature' False
+    in abstract? 'GIDL' False
+    in abstract? 'band-to-band' False
+    in abstract? 'hole' False
+    in abstract? 'body contact' False
+    in abstract? 'bit line' False
+    in abstract? 'capacit' False
+    in abstract? 'width' False
+    in abstract? 'trap' False
+    in abstract? 'retention time' False
+    in abstract? 'second' False
+    in abstract? 'vertical' False
+    in abstract? 'horizontal' False
+    in abstract? 'variation' False
+
+[1] 1.11 % of 1.8 V (mV): 19.98 ; 20 mV/1.8 V (%): 1.111 ; reduced V_WL (V): 1.7800
+    range of dV for 1.105..1.115 % (mV): 19.89 20.07
+    V^2 reduction if WL low level is 0 V (%): 2.21
+    fractional linear-overdrive drive change for 20 mV, V_ov=0.3,0.5,1.0 V (%): [6.67, 4.00, 2.00]
+
+[2] tan4/tan0.7 (local slope ratio): 5.723
+    full depth  3 vs 15 | offset/pitch 0.2098 vs 0.1833 | ratio 3-stack/15-stack 1.145 | angle for equal offset (deg) 3.496
+    mid-cell  2.5 vs 14.5 | offset/pitch 0.1748 vs 0.1772 | ratio 3-stack/15-stack 0.9868 | angle for equal offset (deg) 4.053
+    top of bottom cell 2 vs 14 | offset/pitch 0.1399 vs 0.1711 | ratio 3-stack/15-stack 0.8176 | angle for equal offset (deg) 4.888
+    width change across one layer of height h: 2*tan(theta) = 0.1399 (4 deg), 0.02444 (0.7 deg) in units of h
+
+[3] net = F - G < 0  <=> G > F ; ratio G/F for the same net -0.5 (F=0.1,1,5): [6.00, 1.50, 1.10]
+    2x2 identity: [L4-L0]_off + ([on-off]_4 - [on-off]_0) = [L4-L0]_on : verified
+    (4deg,4nm)-(0deg,5nm) = thickness effect at 4deg + taper effect at 5nm : True
+    (4deg,4nm)-(0deg,4nm) needs the 0deg/4nm cell; difference between the two comparisons = L04_on - L05_on
+
+[4a] double gate: lambda^2 = T**2/8 + T*e_s*t/(2*e_o)
+     lambda(4)/lambda(5): thin-oxide limit 0.8000 ; thick-oxide limit 0.8944
+     monotonic in t (derivative sign): 16*e_o*e_s/(5*(5*e_o + 4*e_s*t)**2)
+     EOT 0.50 nm (Si/SiO2 permittivity ratio 3): ratio 0.8528
+     EOT 1.0 nm (Si/SiO2 permittivity ratio 3): ratio 0.8677
+     EOT 2.0 nm (Si/SiO2 permittivity ratio 3): ratio 0.8789
+     EOT 3.0 nm (Si/SiO2 permittivity ratio 3): ratio 0.8835
+     exp(-L/2lam) reduction factor, L/lam5 = 4, 6 at both limits: [[0.607, 0.790], [0.472, 0.702]]
+[4b] hollow cylinder, outer gate: lambda^2 = (e_s T t/eps)*(1-T/(2Ro))*(Ro/t)*ln(1+t/Ro): verified; ->planar for Ro->oo
+     dimension check e_s*A/C': meter**2
+     illustrative t/Ro=0.5, T/Ro=0.2 at the reference tier; fixed film thicknesses
+     Ro/Ro_ref 1.0 | lambda/lambda_planar 0.8543 | lambda/lambda_ref 1.000 | inner field at same voltage /ref 1.000 | C'/C'_ref 1.000
+     Ro/Ro_ref 0.90 | lambda/lambda_planar 0.8408 | lambda/lambda_ref 0.9842 | inner field at same voltage /ref 1.020 | C'/C'_ref 0.9177
+     Ro/Ro_ref 0.80 | lambda/lambda_planar 0.8244 | lambda/lambda_ref 0.9650 | inner field at same voltage /ref 1.044 | C'/C'_ref 0.8351
+     Ro/Ro_ref 0.70 | lambda/lambda_planar 0.8042 | lambda/lambda_ref 0.9414 | inner field at same voltage /ref 1.075 | C'/C'_ref 0.7523
+     sign check d fac/dRo at several points: [0.0895, 0.271, 0.178, 0.311, 0.233, 0.299]
+     multilayer coaxial sum: verified
+
+[5] infinite-well ground-state shift 5->4 nm:
+     m*/m0 0.916 | E(5), E(4), dE (meV): 16.4 25.7 9.2 | ideal leakage factor exp(dE/kT) at 300 K: 1.43
+     m*/m0 0.19 | E(5), E(4), dE (meV): 79.2 123.7 44.5 | ideal leakage factor exp(dE/kT) at 300 K: 5.6
+
+[6] dV_SN = I*t/C dimension (V): volt

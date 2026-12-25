@@ -1,0 +1,81 @@
+C1 rho_b from WF 2.45e-8*300/315 = 2.3333333333333334e-08
+   neck 0.018*32, 0.018*80 nm = 0.576 1.44
+C2 eps=0.9 r=1.0: k=287.70 W/mK, rho=2.551e-08 ohm m, rho/rho_b=1.09
+C2 eps=0.9 r=0.018: k=60.18 W/mK, rho=1.220e-07 ohm m, rho/rho_b=5.23
+C2 eps=0.45 r=1.0: k=197.85 W/mK, rho=3.710e-08 ohm m, rho/rho_b=1.59
+C2 eps=0.45 r=0.018: k=11.01 W/mK, rho=6.665e-07 ohm m, rho/rho_b=28.60
+   printed prefactor 1-eps^2, eps=.9, r=1.0: k/k_b = -0.647
+   printed prefactor 1-eps^2, eps=.9, r=0.018: k/k_b = -14.370
+   r->0 limit, S=(pi/12)/(1-e)^2: printed 2*e/(e - 1) ; with (1-e)^2: 0
+C2b which radius gives the source neck values 27.89 W/mK, 2.63e-7 ohm m, ratio 6.2?
+   r=0.006: k=24.38, rho=3.011e-07, rho(.45)/rho(.9)=6.33; source fits B1 13.9, B2 3.227e-07
+   r=0.007: k=27.88, rho=2.632e-07, rho(.45)/rho(.9)=6.24; source fits B1 16.2, B2 2.772e-07
+   r=0.008: k=31.27, rho=2.347e-07, rho(.45)/rho(.9)=6.15; source fits B1 18.5, B2 2.431e-07
+   r=0.018: k=60.18, rho=1.220e-07, rho(.45)/rho(.9)=5.46; source fits B1 41.2, B2 1.124e-07
+   0.007*32 nm = 0.224 nm; J_m of Eq 23 at r=0.018, V=0.94: 15415310867914.998
+   rho(0.018) ratio eps .45/.9 = 5.464336065711145 (source 6.2)
+C3 integral r dy - L = 0 ; at slit bottom r = 1 - d
+   R0=32: mean r^2 at d=0.982 = 1.0244 (1 if volume conserved)
+   R0=80: mean r^2 at d=0.982 = 1.0537 (1 if volume conserved)
+   Lw/R0=15.625, base radius=1.0380, slit half width=0.582 (x R0)
+C4 integral of printed E over wire / V = R0/Lw  (uniform or not: dphi/dy integrates to 1)
+   R0/Lw = 0.064 ; printed field too small by Lw/R0 = 15.625
+   Fig 5(c) red base line read 0.82e5 V/m; dV/Lw = 1600000.0000000002  ratio = 19.512195121951223 ; (Lw/R0)*(lambda/R0) = 19.53125
+C5 R_base=1.091 R_neck=5.235 mean R=1.246; J(Eq23)=1.541e+13; J=V/int(rho dy)=6.476e+13; ratio=4.20
+   with source neck value R=11.29 and mean R from Fig 5(c) base lines (0.82/0.62): mean R=1.444; J(Eq23)=7.148e+12; J=V/int(rho dy)=5.589e+13; ratio=7.82
+   R0=80 nm: ratio R_neck/meanR = 2.38
+   area ratio (base/neck) = 3326
+C6 G*B at 0.8 V = 1.928 GPa; plateau sigma(Lw) = -0.470 GPa (Fig 5d read -0.47); sigma(Lw/2) = half by symmetry
+   Tm=950: thermal -2.129; total with plateau -2.68, with neck midpoint -2.41; source -2.67
+   Tm=500: thermal -0.655; total with plateau -1.08, with neck midpoint -0.87; source -1.07
+   plateau at 0.8 V without the extra R0/Lw: -7.3 GPa
+   Fig 5(f) most compressive 1.47 vs 0.53: ratio 2.773584905660377 , increase % 177.3584905660377
+C7 B3,B4,B5 at 500 nm: 0.9514667508994515 7131025000000.0 -2.6677999999999997
+   B9 J at 32,33,58.5,77 nm: 7.14e+12 6.98e+12 4.56e+12 3.72e+12
+   model/exp: 33 nm end 1.9935190467813102  58.5 nm end 3.505845592926898  (source ranges 7.2/3.5, 4.8/1.3 = 2.0571428571428574 3.692307692307692 )
+   B7 at 1000 nm: 4876520000000.0 ; ratio 4-4.5 to 1.25-1.6: 2.5 3.6
+   1 - 0.81/1.3 = 0.3769230769230769 ; 1.3/0.81 = 1.6049382716049383
+   eps .45, T 500: source J 8.1e11 at 0.67 V -> 0.66 V gives 797910447761.194 , divided by the factor 474946695095.9488 ; source 7.82e12, ratio 9.800598578376357
+   total stress there: thermal -0.655, EM at .67 V = 1.49-.655 = 0.835 ; at .66 V expect 1.477537313432836 ; source 1.07
+   factor implied by 4.98/7.13 and 1.38/0.94: 2.1018969495001283 -> T = 624.0873380882731
+   factor 1+beta*(950-300) = 3.21 , (500 K) = 1.68
+C8 no neck, 0.8 V, 32/500 nm, Eqs as printed (peak, junction): None  None = no steady solution; Fig 5a read 460, 440
+   same without beta: (744.457963101162, 711.4727851561493)
+   at 0.4 V: (476.02181588046284, 462.8970091277741)  largest V with a steady solution: 0.6588
+   heat multiplier that would give 460 K: 0.235 (459.99999999999983, 448.07317545082736)
+   with neck, as printed R0=32 Lw=100: Vcrit=0.137 V; source 0.112
+   with neck, as printed R0=32 Lw=300: Vcrit=0.364 V; source 0.483
+   with neck, as printed R0=32 Lw=500: Vcrit=0.626 V; source 0.940
+   with neck, as printed R0=32 Lw=600: Vcrit=0.777 V; source 1.212
+   with neck, as printed R0=80 Lw=300: Vcrit=0.087 V; source 0.117
+   with neck, as printed R0=80 Lw=500: Vcrit=0.150 V; source 0.226
+   half mesh 32/500: 0.6257
+C9 Kohlrausch bound, ends at 300 K, no lateral loss: V=2 sqrt(Lz(Tm^2-Ta^2)) = 0.28217902119044924
+   healing length wire sqrt(k R0 ds/ks) nm: 2240.9089065093044
+   solver B, ends clamped, substrate loss False: 0.287 V
+   solver B, ends clamped, substrate loss True: 0.287 V
+   solver C, ends clamped, substrate loss False: 0.283 V
+   solver C, ends clamped, substrate loss True: 0.283 V
+C10 variants: Vcrit and current density J at the r=1 section (B: uniform J)
+   B R0=32 Lw=100: V=0.118 V, J=9.93e+12 A/m2
+   B R0=32 Lw=300: V=0.113 V, J=3.88e+12 A/m2
+   B R0=32 Lw=500: V=0.119 V, J=2.63e+12 A/m2
+   B R0=32 Lw=600: V=0.124 V, J=2.32e+12 A/m2
+   B R0=80 Lw=300: V=0.109 V, J=4.00e+12 A/m2
+   B R0=80 Lw=500: V=0.114 V, J=2.66e+12 A/m2
+   C R0=32 Lw=100: V=0.265 V, J=1.05e+12 A/m2, J_neck=3.24e+15
+   C R0=32 Lw=300: V=0.251 V, J=6.50e+11 A/m2, J_neck=2.01e+15
+   C R0=32 Lw=500: V=0.244 V, J=5.54e+11 A/m2, J_neck=1.71e+15
+   C R0=32 Lw=600: V=0.243 V, J=5.30e+11 A/m2, J_neck=1.63e+15
+   C R0=80 Lw=300: V=0.254 V, J=5.90e+11 A/m2, J_neck=1.82e+15
+   C R0=80 Lw=500: V=0.250 V, J=4.72e+11 A/m2, J_neck=1.46e+15
+C11 neck radius/mean free path (R0=32) = 0.0144
+   half mesh C 32/500: (0.24449414615828585, 554161266390.119)
+C12 coaxial check: Q*log(b)/(2*pi*e)
+C13 peak T allowed by the bound at 0.94 V, 0.8 V: 3017.6690558462906 2573.0550411714785
+   Eq (12) for constant R: sigma = 0
+   steady-state junction factor (c*rho)_c/(c*rho)_w kept in Eqs (19)-(20): 1.389637305699482
+   J at 500 vs 100 nm, R0=32: source B4 1.4652880418243646  B: 0.2648539778449144  C: 0.5276190476190477
+   source Fig 6(b) read 4.56e12 at 100 nm, 7.13e12 at 500 nm: ratio 1.5635964912280702
+   Q0 printed / expected = R0^3/(lambda Lw^2) = 0.0032768 = (R0/Lw)^2*(R0/lambda) = 0.0032768
+   full mesh, more digits: A 0.6257110573290003  C 0.24449485792021072
