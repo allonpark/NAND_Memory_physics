@@ -1,0 +1,62 @@
+C1 memory window and shares (Fig. 1c)
+  [ok] ERS loss 473K V: 0.8816 vs source 0.88 (tol 0.005)
+  [ok] PGM shift mV: 35.2 vs source 35 (tol 1.5)
+  [ok] MW 1 s: 7.452 vs source 7.45 (tol 0.01)
+  [ok] MW 1e5 s: 6.535 vs source 6.53 (tol 0.01)
+  [ok] loss after 1e3 s: 0.7268 vs source 0.73 (tol 0.005)
+  loss inside label range (<=1e3 s) 155 mV = 17.6% of total; MW change -12.3%
+  300 K ERS loss at 1e5 s: 2.0 mV
+  ERS loss mV at 1e3,1e4,1e5: {300: [0, 0, 2], 350: [0, 5, 52], 390: [4, 47, 293], 430: [29, 237, 691], 473: [155, 610, 882]}
+C2 combined-model errors re-derived from Fig. 5(a)
+  [ok] MAE ('ERS', 'val'): 5.76 vs source 5.8 (tol 0.5)
+  [ok] MAE ('PGM', 'val'): 4.473 vs source 4.5 (tol 0.5)
+  [ok] MAE ('ERS', 'blind'): 7.1 vs source 7.1 (tol 0.5)
+  [ok] MAE ('PGM', 'blind'): 6.725 vs source 6.8 (tol 0.5)
+   ('ERS', 'val') {('1e4', 300): -0.4, ('1e4', 350): 4.1, ('1e4', 390): 2.0, ('1e4', 430): -2.7, ('1e4', 473): -12.4, ('1e5', 300): -0.1, ('1e5', 350): 3.2, ('1e5', 390): -2.3, ('1e5', 430): -11.9, ('1e5', 473): -18.3}
+   ('ERS', 'blind') {('1e4', 410): 0.5, ('1e4', 450): -5.9, ('1e5', 410): -6.9, ('1e5', 450): -15.1}
+   ('PGM', 'val') {('1e4', 300): 0.4, ('1e4', 350): -1.6, ('1e4', 390): -7.4, ('1e4', 430): -8.5, ('1e4', 473): -3.3, ('1e5', 300): 0.3, ('1e5', 350): -3.7, ('1e5', 390): -7.7, ('1e5', 430): -8.7, ('1e5', 473): -3.1}
+   ('PGM', 'blind') {('1e4', 410): -9.4, ('1e4', 450): -4.1, ('1e5', 410): -9.5, ('1e5', 450): -3.9}
+C3 PGM: shift itself against model error; no-change baseline
+  val: (TCAD shift, model shift) mV, initial -0.717 V: {('1e4', 300): (0.2, 0.6), ('1e4', 350): (-2.5, -4.1), ('1e4', 390): (0.6, -6.8), ('1e4', 430): (13.8, 5.3), ('1e4', 473): (35.0, 31.7), ('1e5', 300): (-0.1, 0.2), ('1e5', 350): (-4.9, -8.6), ('1e5', 390): (-0.9, -8.6), ('1e5', 430): (14.2, 5.5), ('1e5', 473): (35.0, 31.9)}
+     no-change MAE 10.7 mV; model MAE 4.5 mV
+  blind: (TCAD shift, model shift) mV, initial -0.717 V: {('1e4', 410): (7.0, -2.4), ('1e4', 450): (21.4, 17.3), ('1e5', 410): (7.0, -2.5), ('1e5', 450): (21.4, 17.5)}
+     no-change MAE 14.2 mV; model MAE 6.7 mV
+   1-s PGM Vth at all T: {300: -0.7164, 350: -0.7168, 390: -0.7172, 430: -0.7172, 473: -0.7172}
+   ERS blind loss (from about 6.7335 V) mV: {('1e4', 410): 120, ('1e4', 450): 397, ('1e5', 410): 489, ('1e5', 450): 832}  error/loss %: {('1e4', 410): 0.4, ('1e4', 450): 1.5, ('1e5', 410): 1.4, ('1e5', 450): 1.8}
+C4 I-V stage alone, Fig. 4(c)
+  [ok] MAE ERS_val: 1.88 vs source 1.9 (tol 0.15)
+     mean signed 0.2 mV
+  [ok] MAE PGM_val: 4.6 vs source 4.6 (tol 0.15)
+     mean signed -4.5 mV
+  [ok] MAE ERS_blind: 1.6 vs source 1.6 (tol 0.15)
+     mean signed -0.8 mV
+  [ok] MAE PGM_blind: 6.7 vs source 6.7 (tol 0.15)
+     mean signed -6.7 mV
+C5 error budget, speed, setup cost
+   -19.6 mV; 1.83e+06 2.26e+06; numerical/PINO 3.7e+05 5.0e+05; TCAD/numerical 5.0 4.5
+   setup 11.6 h (one training run), 14.6 h (three); break-even runs vs TCAD 22, vs numerical 104
+   7 T x 2 states = 14 trajectories with one read each: TCAD 7.4 h, numerical 1.6 h
+C6 lower bound of trap density from the bounded occupancy (Fig. 3c, seed 0)
+   max of (1-fD)-fA on [0,1]^2 = 1  => qNit >= 27.7 uC/cm2
+   Nit >= 1.73e+14 cm^-2 per type = 1.73 per nm2; 1.7 uC/cm2 = 1.06e+13; 3.0 = 1.87e+13 cm^-2; 3.0/27.7 = 0.11
+C7 IFtop charge at 1e5 s (Fig. 3a): gate average and edges
+   mean uC/cm2 {300: 1.73, 350: 1.8, 390: 2.12, 430: 2.67, 473: 2.95}
+  [ok] mean 473K: 2.955 vs source 3.0 (tol 0.05)
+   473K-300K: mean 1.22; outer 2.75 nm left 1.65, right 2.19, centre 1.08; outer share 33% of added charge on 21% of gate
+   edge values 473K [18.001, 3.0552] [44.0, 3.9271]  300K [18.001, 0.1703] [44.0, 0.2297]  P bottom 473K [18.094, 3.4399] [43.907, 2.9525]
+   loss at 1e5 s vs added mean charge (ref 300 K): {300: (0.0, 2, None), 350: (0.07, 52, 732), 390: (0.39, 293, 748), 430: (0.94, 691, 735), 473: (1.22, 882, 720)} mV per uC/cm2
+C8 apparent activation energy at equal ERS loss, log-log interpolation of Fig. 1(c)
+   45 mV: log10 t {350: 4.94, 390: 3.98, 430: 3.21, 473: 2.47} Ea eV {'350-390': 0.65, '390-430': 0.64, '430-473': 0.7}
+   50 mV: log10 t {350: 4.98, 390: 4.03, 430: 3.26, 473: 2.52} Ea eV {'350-390': 0.64, '390-430': 0.64, '430-473': 0.7}
+   200 mV: log10 t {390: 4.79, 430: 3.92, 473: 3.19} Ea eV {'390-430': 0.73, '430-473': 0.69}
+   290 mV: log10 t {390: 4.99, 430: 4.19, 473: 3.46} Ea eV {'390-430': 0.67, '430-473': 0.69}
+   loss per decade 1e3-1e4, 1e4-1e5: {390: (43, 246), 430: (208, 454), 473: (455, 272)}
+C9 time range and top-layer field
+   HZOtop field 0.41 -> 0.10 MV/cm: -76%; HZObottom 0.40 -> 0.52: +30%
+   label content: ERS loss at <=1e3 s, 300 K: 0.0 mV; PGM 300 K: 0.0 mV
+   473 K, 1e5 s: error/loss 2.1 % (mean of runs)
+   1e5 s = 27.8 h; to 1 yr 2.5 decades, to 10 yr 3.5
+C10 coaxial vs planar threshold shift of a sheet charge (background)
+   ratio = log(x + 1)/x {1/4: 0.893, 1/2: 0.811, 1: 0.693}  limit x->0: 1
+   bound volume charge of constant radial P: -P/r
+FAILED: none

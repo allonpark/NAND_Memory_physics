@@ -1,0 +1,89 @@
+C1 same-data test: max |dV| (V) over points with equal cycle count
+   Fig7a vs Fig3a L (21, 39, 1134, 1.1653, 0.3031) H (26, 39, 1139, 0.1403, 0.0548) (matched, n1, n2, max, median)
+   Fig10a Bulk vs Fig7a L (35, 35, 39, 0.0002, 0.0001) H (35, 35, 39, 0.0002, 0.0) (matched, n1, n2, max, median)
+   Fig10a TW vs Fig8a 1us L (82, 83, 82, 0.0002, 0.0) H (82, 83, 82, 0.0003, 0.0001) (matched, n1, n2, max, median)
+   FigSI5a 50ns vs Fig8a 1us L (66, 81, 82, 0.0002, 0.0001) H (66, 81, 82, 0.0002, 0.0001) (matched, n1, n2, max, median)
+   FigSI3a BR vs FigSI5a 500ns L (71, 71, 73, 0.0002, 0.0001) H (71, 71, 73, 0.0002, 0.0) (matched, n1, n2, max, median)
+   Fig10a Bulk vs Fig3a L (19, 35, 1134, 1.2149, 0.2584) H (25, 35, 1139, 0.1402, 0.0529) (matched, n1, n2, max, median)
+C2 window and endurance at 50 % of the initial window
+  Fig8 1us         MW0 1.34 (median N<=10: 1.38) L0 -0.10 H0 1.24 | first/last 50% crossing ['1.9e+08', '1.9e+08'] | with median MW0 ['1.8e+08', '1.8e+08'] | last N 1e+09, MW/MW0 0.37
+  Fig8 1ms         MW0 1.46 (median N<=10: 1.38) L0 -0.08 H0 1.38 | first/last 50% crossing ['3.4e+05', '6.6e+05'] | with median MW0 ['3.7e+05', '8.6e+05'] | last N 9e+05, MW/MW0 0.50
+  Fig8 10ms        MW0 1.17 (median N<=10: 1.21) L0 0.11 H0 1.28 | first/last 50% crossing ['6.4e+04', '6.4e+04'] | with median MW0 ['6.3e+04', '6.3e+04'] | last N 4e+05, MW/MW0 -0.07
+  fig3a            MW0 1.63 (median N<=10: 1.62) L0 -0.10 H0 1.53 | first/last 50% crossing ['2.6e+04', '3.5e+04'] | with median MW0 ['2.6e+04', '3.5e+04'] | last N 3.5e+04, MW/MW0 0.24
+  fig7a            MW0 1.35 (median N<=10: 1.52) L0 0.02 H0 1.37 | first/last 50% crossing ['7.1e+03', '7.1e+03'] | with median MW0 ['6.6e+03', '6.6e+03'] | last N 3e+04, MW/MW0 -0.00
+  fig5a BR         MW0 1.54 (median N<=10: 1.53) L0 -0.05 H0 1.49 | first/last 50% crossing ['6.8e+07', '1.7e+08'] | with median MW0 ['6.8e+07', '1.7e+08'] | last N 1e+09, MW/MW0 0.18
+  fig5a UR         MW0 1.41 (median N<=10: 1.31) L0 -0.23 H0 1.18 | first/last 50% crossing ['1.6e+02', '1.6e+02'] | with median MW0 ['1.8e+02', '1.8e+02'] | last N 2.1e+05, MW/MW0 -0.02
+  fig9a 4V         MW0 1.46 (median N<=10: 1.46) L0 -0.06 H0 1.39 | first/last 50% crossing ['2.3e+04', '2.3e+04'] | with median MW0 ['2.3e+04', '2.3e+04'] | last N 7e+06, MW/MW0 -0.00
+  fig9a 3.5V       MW0 1.06 (median N<=10: 0.94) L0 0.07 H0 1.13 | first/last 50% crossing ['1.6e+03', '1.6e+03'] | with median MW0 ['1.9e+03', '1.9e+03'] | last N 5e+06, MW/MW0 -0.06
+  fig10a TW        MW0 1.34 (median N<=10: 1.38) L0 -0.10 H0 1.24 | first/last 50% crossing ['1.9e+08', '1.9e+08'] | with median MW0 ['1.8e+08', '1.8e+08'] | last N 2e+09, MW/MW0 0.19
+  fig10a Bulk      MW0 1.35 (median N<=10: 1.52) L0 0.02 H0 1.37 | first/last 50% crossing ['7.1e+03', '7.1e+03'] | with median MW0 ['6.6e+03', '6.6e+03'] | last N 8e+03, MW/MW0 0.27
+  figSI3a BR       MW0 1.06 (median N<=10: 1.05) L0 -0.02 H0 1.04 | first/last 50% crossing ['1.7e+06', '1.7e+06'] | with median MW0 ['1.7e+06', '1.7e+06'] | last N 1e+08, MW/MW0 0.01
+  figSI3a UR       MW0 1.34 (median N<=10: 1.34) L0 0.22 H0 1.57 | first/last 50% crossing ['7.1e+02', '7.1e+02'] | with median MW0 ['7.1e+02', '7.1e+02'] | last N 8.2e+04, MW/MW0 0.01
+  figSI4 PN        MW0 1.32 (median N<=10: 1.69) L0 -0.06 H0 1.26 | first/last 50% crossing ['3.6e+04', '3.6e+04'] | with median MW0 ['3.2e+04', '3.2e+04'] | last N 1e+05, MW/MW0 0.01
+  figSI4 NP        MW0 1.08 (median N<=10: 1.41) L0 -0.27 H0 0.80 | first/last 50% crossing ['2.5e+04', '2.5e+04'] | with median MW0 ['2.1e+04', '2.1e+04'] | last N 5e+04, MW/MW0 0.00
+  figSI5a 50ns     MW0 1.29 (median N<=10: 1.39) L0 -0.10 H0 1.19 | first/last 50% crossing ['2.6e+08', '2.6e+08'] | with median MW0 ['1.8e+08', '1.8e+08'] | last N 1e+09, MW/MW0 0.39
+  figSI5a 500ns    MW0 1.03 (median N<=10: 1.03) L0 -0.01 H0 1.03 | first/last 50% crossing ['1.8e+06', '1.8e+06'] | with median MW0 ['1.8e+06', '1.8e+06'] | last N 2e+08, MW/MW0 -0.13
+  ratios: Fig8 1us/10ms 3e+03, 1us/1ms 5.7e+02, 1ms/10ms 5.3; Fig5 BR/UR 4.2e+05; SI3 BR/UR 2.4e+03; Fig10 TW/Bulk 2.7e+04; Fig8 10ms(TW)/Bulk(1us) 9.1; SI5 50/500ns 1.4e+02; Fig9 4V/3.5V 14; Fig3/Fig7a 3.7
+  local exponent d lnN50/d ln tD: 1us-1ms -0.92, 1ms-10ms -0.72, 1us-10ms -0.87
+C3 elapsed cycling time at N50 = 2 N50 (tD + 0.1 us)
+   1us 422 s
+   1ms 677 s
+   10ms 1.29e+03 s
+C4 Fig. 8a LVT: cycle count needed for the same LVT; ratio to 10 ms
+   LVT 0.3 V: 1us 5.1e+03, 1ms 2.8e+02, 10ms 3.4e+03 | 1us/10ms 1.5, 1ms/10ms 0.083
+   LVT 0.4 V: 1us 3.3e+04, 1ms 1.9e+03, 10ms 7.4e+03 | 1us/10ms 4.5, 1ms/10ms 0.25
+   LVT 0.5 V: 1us 1.8e+05, 1ms 3.9e+03, 10ms 9.8e+03 | 1us/10ms 19, 1ms/10ms 0.4
+   LVT 0.6 V: 1us 1.5e+06, 1ms 6.9e+03, 10ms 1.5e+04 | 1us/10ms 1e+02, 1ms/10ms 0.47
+   LVT 0.7 V: 1us 5.6e+06, 1ms 1.1e+04, 10ms 2.2e+04 | 1us/10ms 2.6e+02, 1ms/10ms 0.52
+   LVT 0.8 V: 1us 1.5e+07, 1ms 1.8e+04, 10ms 3.1e+04 | 1us/10ms 4.9e+02, 1ms/10ms 0.58
+   LVT 0.9 V: 1us 5.8e+07, 1ms 6.3e+04, 10ms 4e+04 | 1us/10ms 1.4e+03, 1ms/10ms 1.6
+   LVT 1.0 V: 1us 1.6e+08, 1ms 1.4e+05, 10ms 6.3e+04 | 1us/10ms 2.5e+03, 1ms/10ms 2.2
+   LVT 1.1 V: 1us 5.4e+08, 1ms 3.7e+05, 10ms 6.8e+04 | 1us/10ms 8e+03, 1ms/10ms 5.4
+   LVT at N=10,100,1000,3000,1e4,1e5:  {'1us': [-0.09, 0.02, 0.24, 0.28, 0.34, 0.47], '1ms': [0.05, 0.18, 0.32, 0.41, 0.65, 0.92], '10ms': [0.14, 0.2, 0.18, 0.27, 0.5, 1.28]}
+C5 linearity in log10 N (least squares)
+   1us LVT vs log10N 1e+02-1e+09: 151 mV/decade, R2 0.980, n 63
+   1us LVT vs log10N 1e+02-1e+05: 123 mV/decade, R2 0.971, n 27
+   1us LVT vs log10N 1e+05-1e+09: 189 mV/decade, R2 0.990, n 36
+   1us LVT vs reading index: 16.7 mV/reading, R2 0.979
+   readings per decade [9, 9, 9, 9, 10, 9, 9, 9, 9]
+   10ms slope 1e2-1e4 222, 1e4-1e5 861 mV/decade
+   1ms slope 1e2-1e4 256, 1e4-1e5 204 mV/decade
+C6 swing (2e-8 to 1e-7 A) at matched LVT, Fig. 8b,d,f; colour key -> decade
+   8_10ms_L [('1e0', 0.114, 137, 1.16), ('1e1', 0.146, 176, 1.16), ('1e2', 0.201, 162, 1.16), ('1e3', 0.181, 136, 1.16), ('1e4', 0.498, 231, 1.16), ('1e5', 1.248, 679, 0.31), ('1e?', 1.874, 1150, 0.12)]
+   8_1ms_L [('1e0', -0.079, 156, 1.16), ('1e1', 0.051, 186, 1.16), ('1e2', 0.183, 174, 1.16), ('1e3', 0.321, 190, 1.16), ('1e4', 0.642, 303, 1.16), ('1e5', 0.921, 356, 0.63), ('1e6', 1.192, 508, 0.34), ('1e?', None, None, 0.02)]
+   8_1us_L [('1e0', -0.096, 116, 1.16), ('1e1', -0.092, 151, 1.16), ('1e2', 0.016, 152, 1.16), ('1e3', 0.237, 169, 1.16), ('1e4', 0.338, 197, 1.16), ('1e5', 0.471, 249, 1.16), ('1e6', 0.557, 276, 1.16), ('1e7', 0.738, 304, 1.16), ('1e8', 0.918, 362, 0.88), ('1e9', 1.157, 435, 0.57)]
+   9_4V_L [('1e0', -0.062, 99, 1.16), ('1e1', -0.048, 113, 1.16), ('1e2', -0.013, 120, 1.16), ('1e3', 0.163, 111, 1.16), ('1e4', 0.544, 157, 1.16), ('1e5', 1.101, 285, 1.16), ('1e6', 1.472, 335, 1.16), ('1e7', 1.61, 349, 1.15)]
+   9_3.5V_L [('1e0', 0.089, 182, 1.16), ('1e1', 0.163, 191, 1.16), ('1e2', 0.197, 227, 1.16), ('1e3', 0.226, 184, 1.16), ('1e4', 0.336, 198, 1.16), ('1e5', 0.427, 207, 1.16), ('1e6', 0.555, 200, 1.16), ('1e7', 0.615, 228, 1.16)]
+   5_BR_L [('1e0', -0.046, 127, 1.16), ('1e1', -0.026, 112, 1.16), ('1e2', -0.073, 148, 1.16), ('1e3', -0.015, 147, 1.16), ('1e4', 0.033, 162, 1.16), ('1e5', 0.096, 165, 1.16), ('1e?', 0.165, 154, 1.16), ('1e6', 0.22, 183, 1.16), ('1e7', 0.307, 199, 1.16), ('1e8', 0.52, 274, 1.16), ('1e9', 0.661, 352, 0.83)]
+   5_UR_L [('1e0', -0.203, 109, 1.16), ('1e?', -0.197, 109, 1.16), ('1e1', -0.128, 113, 1.16), ('1e?', -0.122, 113, 1.16), ('1e2', -0.014, 129, 1.16), ('1e?', -0.008, 129, 1.16), ('1e3', 0.101, 128, 1.16), ('1e?', 0.106, 128, 1.16), ('1e4', 0.271, 145, 1.16), ('1e?', 0.276, 145, 1.16), ('1e5', 0.443, 140, 1.16), ('1e?', 0.448, 140, 1.16)]
+   5_UR_H [('1e0', 1.216, 118, 1.16), ('1e?', 0.968, 147, 1.16), ('1e?', 0.69, 148, 1.16), ('1e?', 0.42, 137, 1.16), ('1e?', 0.365, 180, 1.16), ('1e?', 0.366, 147, 1.16)]
+   5_BR_H [('1e1', 1.503, 143, 1.16), ('1e3', 1.516, 136, 1.16), ('1e?', 1.345, 166, 1.16), ('1e4', 1.491, 172, 1.16), ('1e5', 1.384, 208, 1.16), ('1e?', 1.348, 247, 1.16), ('1e6', 1.549, 308, 1.16), ('1e7', 1.321, 222, 1.16), ('1e8', 0.794, 324, 1.16), ('1e9', 0.79, 328, 0.88)]
+   LVT 0.3 V -> swing 10ms/1ms/1us: 185 188 186
+   LVT 0.6 V -> swing 10ms/1ms/1us: 292 288 283
+   LVT 0.9 V -> swing 10ms/1ms/1us: 471 352 356
+   LVT 1.1 V -> swing 10ms/1ms/1us: 591 456 418
+C7 Fig. 9: V at N=1, 1e4, 1e5, 1e6
+   4V [(-0.06, 1.39, 1.46), (0.53, 1.46, 0.93), (1.06, 1.49, 0.42), (1.45, 1.49, 0.03)]
+   3.5V [(0.07, 1.13, 1.06), (0.27, 0.57, 0.3), (0.44, 0.49, 0.05), (0.62, 0.62, 0.0)]
+   3.5V shift to 1e4: L +0.20, H -0.56
+C8 SI-5: H at 1e4,1e5,1e6,1e7,1e8 and L
+   50ns H [1.24, 1.64, 1.73, 1.8, 1.87, 1.79] L [-0.05, 0.34, 0.47, 0.56, 0.74, 0.91]
+   500ns H [1.04, 1.48, 1.53, 1.35, 1.23, 0.97] L [-0.02, 0.4, 0.59, 0.68, 0.78, 0.95]
+C9 sweep limit: highest VT values
+   fig3a H max 2.28 L max 2.12 points within 0.05 V of 2 V or above: 140 6
+   fig7a H max 1.96 L max 1.96 points within 0.05 V of 2 V or above: 7 2
+   figSI4 PN H max 1.99 L max 1.98 points within 0.05 V of 2 V or above: 4 4
+   figSI4 NP H max 1.99 L max 1.98 points within 0.05 V of 2 V or above: 3 1
+   Fig8 1ms H max 1.91 L max 1.18 points within 0.05 V of 2 V or above: 0 0
+   Fig8 10ms H max 1.80 L max 1.84 points within 0.05 V of 2 V or above: 0 0
+C10 Fig. 4 dashed level 1.93e-07 A
+C11 ideal swing at 300 K 59.5 mV/dec; m = SS/ideal for 160,220,140,235:  [2.69, 3.7, 2.35, 3.95]
+C12 unscreened field in SiO2 from Ps=2.5 uC/cm2 (planar, eps_r 3.9): 7.24 MV/cm
+C13 coaxial: 0 ; shift for sheet charge at r_i, ratio to planar = log(u + 1)/u , u=t/r_i, limit u->0: 1
+C14 V=a+b log10 N read at N_j=10^(j/K): V_j = a + b*j/K (linear in reading index j)
+C15 effective cycles per block implied by iso-LVT mapping, LVT 0.5 -> 1.1 V
+   10 ms cycles 5.8e+04; 1 us blocks 31 (1.8e+05 to 5.4e+08); per block 1.9e+03 equivalent cycles; nominal/equivalent 9.3e+03
+C16 LVT shift from the first point, Fig. 8
+   1us L0 -0.10 {100: 0.12, 1000: 0.34, 3000: 0.38, 10000.0: 0.43, 100000.0: 0.57}
+   1ms L0 -0.08 {100: 0.26, 1000: 0.4, 3000: 0.49, 10000.0: 0.73, 100000.0: 1.0}
+   10ms L0 0.11 {100: 0.09, 1000: 0.07, 3000: 0.16, 10000.0: 0.39, 100000.0: 1.17}
