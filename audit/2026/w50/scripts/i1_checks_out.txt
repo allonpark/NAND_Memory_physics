@@ -1,0 +1,82 @@
+sympy 1.14.0 mpmath 1.3.0
+
+[0] Jayavel Pachamuthu; Yanfang Shi; Peng Zhang | Enhancing 3D flash memory reliability by stress alleviating techniques
+    vol/issue/page 65 23 23SP06 | created 2026-11-30T22:47:51Z | online [2026, 12, 11] | print [2026, 12, 15] | link versions ['am', 'vor'] | licence versions ['vor', 'tdm']
+    landing page: Received 26 October 2026
+    landing page: Revised 24 November 2026
+    landing page: Accepted 29 November 2026
+    landing page: Published 11 December 2026
+    Crossref abstract = landing-page abstract: True
+    phrase present: effects of program pulse stress techniques on 3D Flash Memory
+    phrase present: influence on fail modes manifestation
+    phrase present: extract the electrostatic potentials and electric fields in the memory cells
+    phrase present: 74% improvement in defect-parts per million can be achieved
+    phrase present: proposed program pulse stress alleviating techniques
+    phrase present: tailored based on its severity for early detection, screen and diagnosis
+    phrase present: extend memory products lifetime
+    in abstract? 'NAND' False
+    in abstract? 'cylind' False
+    in abstract? 'gate-all-around' False
+    in abstract? 'charge trap' False
+    in abstract? 'word' False
+    in abstract? 'calibrat' False
+    in abstract? 'measured' False
+    in abstract? 'silicon' False
+    in abstract? 'wafer' False
+    in abstract? 'temperature' False
+    in abstract? 'voltage' False
+    in abstract? 'Weibull' False
+    in abstract? 'breakdown' False
+    in abstract? 'leakage' False
+    in abstract? 'short' False
+    in abstract? 'cycl' False
+    in abstract? 'endurance' False
+    in abstract? 'retention' False
+    in abstract? 'disturb' False
+    in abstract? 'program time' False
+    in abstract? 'speed' False
+    in abstract? 'threshold' False
+    in abstract? 'mechanical' False
+
+[1] remaining fraction if DPPM falls by 74%: 13/50 = 0.2600  fold: 3.846 | other reading, 1/1.74 = 0.5747 -> reduction % 42.53
+    unit aggregation: expected defects per large unit 1/100 -> reduction % at large unit 73.90
+    unit aggregation: expected defects per large unit 1/10 -> reduction % at large unit 73.03
+    unit aggregation: expected defects per large unit 1 -> reduction % at large unit 63.78
+    unit aggregation: expected defects per large unit 2 -> reduction % at large unit 53.11
+
+[2] outgoing DPPM = p*(1-C); same 0.26 from coverage alone or mixed
+    C0 = 1/2 -> C' (p unchanged) = 0.8700  | C' if p halves = 0.7400
+    C0 = 9/10 -> C' (p unchanged) = 0.9740  | C' if p halves = 0.9480
+
+[3] reduction and exact 95% interval (equal exposure, independent fails)
+    19 -> 5: reduction 73.7% ; interval 27.1% to 92.3%
+    50 -> 13: reduction 74.0% ; interval 51.4% to 87.0%
+    100 -> 26: reduction 74.0% ; interval 59.6% to 83.8%
+    400 -> 104: reduction 74.0% ; interval 67.7% to 79.3%
+    units per arm for 50 baseline fails at an illustrative 100 DPPM: 500000
+
+[4] both softened: ratio = s^beta (exact in t_s, t_u): verified
+    beta 1/2 | both s=0.26: 0.5099 | screen only (t_u<<t_s) s^(beta-1): 1.961 | use only: 0.2600 | s needed for 0.26 if both: 0.06760 fold 14.79
+    beta 1 | both s=0.26: 0.2600 | screen only (t_u<<t_s) s^(beta-1): 1.000 | use only: 0.2600 | s needed for 0.26 if both: 0.2600 fold 3.846
+    beta 2 | both s=0.26: 0.06760 | screen only (t_u<<t_s) s^(beta-1): 0.2600 | use only: 0.2600 | s needed for 0.26 if both: 0.5099 fold 1.961
+    screen only, t_u = t_s, beta 1/2 : 1.479
+    screen only, t_u = t_s, beta 1 : 1.000
+    screen only, t_u = t_s, beta 2 : 0.5067
+    with s = exp(-gamma*DeltaE), both: DeltaE = (-log(13) + log(50))/(beta*gamma) -> gamma*beta*DeltaE = 1.347
+
+[5] Q'_tun = (V - q' S_out)/S ; Q'_blk = (V + q' S_in)/S = Q'_tun + q' : verified; q'=0 -> both V/S (fields scale with V)
+    with u = V - DeltaV_T and DeltaV_T = q' S_out: Q'_tun = u/S, Q'_blk = u/S + DeltaV_T/S_out: verified
+    dQ'_blk/dDeltaV_T at fixed V_G = S_in/(S_out*(S_in + S_out)) (>0: blocking peaks at pulse end, tunnel at pulse start)
+    single layer, inner/outer field = r_out/r_in; planar average understates inner field by k/ln(1+k): k=1/2 -> 1.233
+
+[6] peak overdrive u0 = V0 ln[(e^(D/V0)-1) V0/(K tp)], end overdrive ue = u0 - D: verified
+    continuous ramp R=D/tp, D->0: u0 = V0 ln(R/K); 10x slower ramp: -V0* 2.303
+    d = D/V0 = 1 | D/2, same tp (2x time) | change of tunnel peak /V0: -0.9741 | change of final V_G at same V_T target /V0: -0.4741
+    d = D/V0 = 1 | D/2 and tp/2 (same time) | change of tunnel peak /V0: -0.2809 | change of final V_G at same V_T target /V0: 0.2191
+    d = D/V0 = 1 | D same, 2 tp (2x time) | change of tunnel peak /V0: -0.6931 | change of final V_G at same V_T target /V0: -0.6931
+    d = D/V0 = 2 | D/2, same tp (2x time) | change of tunnel peak /V0: -1.313 | change of final V_G at same V_T target /V0: -0.3133
+    d = D/V0 = 2 | D/2 and tp/2 (same time) | change of tunnel peak /V0: -0.6201 | change of final V_G at same V_T target /V0: 0.3799
+    d = D/V0 = 2 | D same, 2 tp (2x time) | change of tunnel peak /V0: -0.6931 | change of final V_G at same V_T target /V0: -0.6931
+    recursion agrees with closed form
+
+[7] Q'/(eps r): volt/meter (V/m) | q' S: volt

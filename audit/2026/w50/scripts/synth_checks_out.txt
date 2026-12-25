@@ -1,0 +1,79 @@
+sympy 1.14.0
+[1] 2026-12-07 2026-12-13 ok ; item 1 Crossref record before window start (days): 7 ; item 3 journal version after window end: 2 ; search after end: 12 ok
+[2] item 1 inner/mean field = 1/g: ok ; items 2, 4 sheet shift = g: ok ; item 5 lambda^2 = (ec T t/eps)(1-T/2R) g(t/R): ok ; series 1 - u/2 + O(u**2)
+[2] g(1/2), 1/g(1/2): 0.8109 1.2332 ok
+[2] radius x0.8, films fixed: field x 1.0439 , lambda x 0.965 ok
+[2] unit of Q'/eps: volt ok
+[2] wire: J = I/(pi r^2), d(J r^2)/dy = 0
+[3] item 1 rank 1 of 2; item 2 rank 1 of 3; item 5 rank 1 of 2
+[3] item 4: ln I for an exponential curve ok ; d(slope)/d(spread) = 0 ok
+[3] item 5: G/F for net -0.5 at F = 0.1, 5: [6.0, 1.1] ok
+[3] item 3: V_m = 2 sqrt(Lz(Tm^2-Ta^2)) = 0.2822 V, no length, radius or neck in it ok
+[4] {"C' = 1-0.26*0.10": 0.974, 's^(beta-1), s 0.26, beta 1/2': 1.961, 'units for 50 fails at 100 DPPM': 500000.0, 'missed': 0.5706, '163-70': 93.0, 'i3 33 nm': 2.057, 'i3 58.5 nm': 3.692, 'i3 38 %': 0.3769, 'i3 J def': 7.819, 'i3 350 %': 2.774, '1.11 % of 1.8 V': 0.01998, 'drive .3': 0.06667, 'drive .5': 0.04, 'drive 1': 0.02, 'slope': 5.723, 'centre': 0.9868, 'i4 75C': 3.938, 'i4 125C': 3.08, 'i2 1/4.1 field': 24.51, 'i2 108/500': 0.216, 'i2 V at r=2': 58.32} ok
+[4] chi2(1) upper tail at 15.84: 6.9e-05 ok
+[4] 50 -> 13: exact 95 % interval of the reduction [0.514, 0.87] ok
+[5] quoted strings: 171 missing: []
+[5] archive references in the synthesis: ['W47 item 4 (cited by item 4)', 'W48 item 1 (cited by item 3)', 'W48 item 2 (cited by item 4)', 'W48 item 2 (cited by item 5)', 'W48 item 4 (cited by item 2)', 'W49 item 1 (cited by item 5)', 'W49 item 2 (cited by item 2)', 'W49 item 2 (cited by item 4)', 'W49 item 3 (cited by item 1)', 'W49 item 4 (cited by item 5)']
+[5b] head item 3 length trend ok
+[5b] head item 3 length trend ok
+[5b] head item 2, 58 V and linear C_1 ok
+[5b] head item 3 length trend ok
+[5b] head item 2, 58 V and linear C_1 ok
+[5b] tail item 2, 58 V and linear C_1 ok
+[5b] tail item 2, 58 V and linear C_1 ok
+[5b] tail item 3 length trend ok
+[5b] tail item 4, p value ok
+[5b] tail item 3 length trend ok
+[5b] tail item 4, p value ok
+[5b] tail item 3 length trend ok
+[5b] tail item 3 length trend ok
+[5b] tail item 3 length trend ok
+[5b] tail item 3 length trend ok
+[5b] tail item 2, 58 V and linear C_1 ok
+[5b] tail item 2, 58 V and linear C_1 ok
+[5b] i2 item 2, 58 V and linear C_1 ok
+[5b] i2 item 2, 58 V and linear C_1 ok
+[5b] i2 item 2, 58 V and linear C_1 ok
+[5b] i2 item 2, 58 V and linear C_1 ok
+[5b] i2 item 2, 58 V and linear C_1 ok
+[5b] i3 item 3 length trend ok
+[5b] i3 item 3 length trend ok
+[5b] i3 item 3 length trend ok
+[5b] i3 item 3 length trend ok
+[5b] i4 item 4, 4.0–4.5 as a result ok
+[5b] i4 item 4, 4.0–4.5 as a result ok
+[5b] i4 item 4, p value ok
+[5b] i4 item 4, p value ok
+[5b] i4 item 4, 4.0–4.5 as a result ok
+[5b] i4 item 4, 4.0–4.5 as a result ok
+[6] page 382 pairs; p without lang: 0 ok
+[6] head 28 pairs; p without lang: 0 ok
+[6] tail 161 pairs; p without lang: 0 ok
+[6] numbers: 382 pairs compared, 41 with different tokens, 12 not explained by an English number word
+[6]    (' 사후 작성과 출처 선정. W50 창은 2026-12-07(월)–12-13(일), Asia/Seoul 기준입', 'ko only', {}, 'en only', {'2026': 1})
+[6]    ('다음은 모두 미확인입니다: 74%의 기준선, DPPM을 세는 단위(cell, block, die, packa', 'ko only', {'74': 1}, 'en only', {})
+[6]    (' 통계. 초록에 개수가 없습니다. 같은 노출에서 독립적인 불량을 셌다고 하면, 74% 감소의 정확한 95% ', 'ko only', {'50': 1}, 'en only', {'500000': 1})
+[6]    ('변수: V_0 주입 전류가 e배 바뀌는 gate 전압 [V], K 주입 상수 [V/s], D ISPP ste', 'ko only', {'2': 3}, 'en only', {})
+[6]    (' AUTHOR_INTERPRETATION. 직렬 분압 때문에 작은 C_2에 전압이 몰려 분극 반전은 C_2에', 'ko only', {'2': 1}, 'en only', {})
+[6]    (' 빠진 고리 (ENGINEERING_INFERENCE). C_1도 같은 강유전막입니다. C_2가 새면 인가전', 'ko only', {'1': 1}, 'en only', {})
+[6]    ('비 5에 분극이 아닌 성분이 있다: 등급 B(400 K와 비극성 대조군). 비 5의 상온 창이 대부분 주입이', 'ko only', {'5': 1}, 'en only', {})
+[6]    (' F2 (단면적이 빠져 있음). 식 (7)–(8)은 J가 축을 따라 일정하다고 둡니다. 이는 단면적이 일정할', 'ko only', {'1': 1}, 'en only', {})
+[6]    (' F8 (응력과 5절의 숫자). (a) 본문은 임계 응력을 목 가운데에서 구한다고 하지만, 대칭 때문에 그 ', 'ko only', {'5': 1}, 'en only', {})
+[6]    (' SOURCE_REPORTED (초록 기준, 자체 요약). (i) 고단 적층 3D DRAM에서는 channe', 'ko only', {'15': 1}, 'en only', {})
+[6]    ('변수: t_ret retention 시간, θ taper 각, G GCC 약화로 인한 손실, F FBE 억제', 'ko only', {'0': 1}, 'en only', {})
+[6]    (' 7. 원통에서 옮겨지는 관계와 옮겨지지 않는 관계. 항목 1(평균 전계로 본 안쪽 면 전계의 과소평가), ', 'ko only', {'5': 1}, 'en only', {})
+[7] nesting [] [] ; duplicate ids [] ; contents 14 ok
+[7] tables with uneven rows: []
+[7] bare '<' in head+tail: 0 ok
+[8] headings ['1', '2', '3', '4', '5', '6']
+[8] references inside items {1: ['1'], 2: ['2'], 3: ['3'], 4: ['4'], 5: ['5']}
+[9] head+tail {}
+[9] i1 {}
+[9] i2 {}
+[9] i3 {}
+[9] i4 {}
+[9] i5 {}
+[9b] status KO/EN 6 6 ; PDF KO/EN 3 3 ok
+[10] 5 ['10.1002/advs.79192', '10.1063/5.0360328', '10.3390/electronics15245842', '10.35848/1347-4065/aec7e1', '10.48550/arXiv.2612.18761'] ok
+OPEN (item files, for the editor): none
+FAILED: none

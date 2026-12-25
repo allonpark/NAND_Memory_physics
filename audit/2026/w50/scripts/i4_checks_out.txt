@@ -1,0 +1,31 @@
+sympy 1.14.0
+C1 I0''/I0 = Derivative(L(x), x)**2 + Derivative(L(x), (x, 2))  -> ln ID = L + s2/2*(L''+L'^2)
+C1 d/dV of correction = s2*Derivative(L(x), x)*Derivative(L(x), (x, 2)) + s2*Derivative(L(x), (x, 3))/2
+C1 pure exponential: correction to slope = 0
+C1 ln I = V*k + k**2*s2/2 - k*mu ; swing 1/slope = 1/k
+C1 SS 200 mV/dec, sd 0.1 V: apparent shift beyond mean = -0.058 V
+C1 SS 200 mV/dec, sd 0.2 V: apparent shift beyond mean = -0.230 V
+C1 SS 200 mV/dec, sd 0.3 V: apparent shift beyond mean = -0.518 V
+C2 overdrive 13.65 V; 2 V shift: +14.7%
+C2 energy rise mean shift 1.4 V linear 10.3%, 1.8 V square 28.1%
+C2 per 0.1 V: energy +0.51..1.32%
+C2 life factor 600 V 25C 0.88..0.96
+C2 life factor 600 V 75-125C 0.75..0.93
+C2 life factor 400 V 25C 0.88..0.95
+C3 ln ratio t90/t10 = 3.084 sigma [1.76, 1.38, 2.13] Weibull shape 1/sigma [5.5, 9.5, 4.1]
+C3 life factor for the matched-condition SD of shift: 600V/5us/25C SD 0.094 V, 0.751^(0.94)= 0.76
+C4 pulses 4.01 -> short-circuit time x7/5 5.61
+C4 pulses 4.11 -> short-circuit time x7/5 5.75
+C4 pulses 4.35 -> short-circuit time x7/5 6.09
+C4 pulses 4.50 -> short-circuit time x7/5 6.30
+C4 mean power ratio 600/400: 75C 1.42 125C 1.44
+C5 75 C energy ratio 1.0122+/-0.0059 m=14.2 factor 1.19 (1.09-1.29) life ratio 2.71 -> 2.28
+C5 75 C energy ratio 1.0122+/-0.0059 m=18.0 factor 1.24 (1.12-1.38) life ratio 2.71 -> 2.18
+C5 75 C energy ratio 1.0122+/-0.0059 m=15.2 factor 1.20 (1.10-1.31) life ratio 2.71 -> 2.26
+C5 125 C energy ratio 1.0302+/-0.0067 m=20.8 factor 1.86 (1.62-2.13) life ratio 3.38 -> 1.82
+C5 125 C energy ratio 1.0302+/-0.0067 m=21.4 factor 1.89 (1.64-2.17) life ratio 3.38 -> 1.79
+C5 125 C energy ratio 1.0302+/-0.0067 m=12.2 factor 1.44 (1.33-1.56) life ratio 3.38 -> 2.35
+C6 ln10 kT/q at 298 K = 59.1 mV; Cox 50.8 nF/cm2; dDit 1.39e+12 /cm2/eV; dV 1.06 V
+C8 1185/437=2.71 962/285=3.38 ; T factors 1.23 1.53
+C9 dV = log((r_o/r_i)**(Q/(2*pi*epsilon)))
+C9 cylinder/planar = log(u + 1)/u limit 1

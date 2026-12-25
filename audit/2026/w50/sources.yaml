@@ -1,0 +1,196 @@
+# W50 source manifest draft (ISO week 2026-W50, 2026-12-07 .. 2026-12-13, Asia/Seoul)
+# Written by source-intake agent. Written retroactively (post hoc) on 2026-12-25. Repo/git/work\repo NOT accessed.
+# Evidence labels: SOURCE_REPORTED / AUTHOR_INTERPRETATION / ENGINEERING_INFERENCE / UNKNOWN / EXTRAPOLATION_ONLY
+# Quarantine copies (untrusted data, not for repo upload): <local>\workplace\vnand-research\nand-ops\work\w50\quarantine\w50-s1 .. w50-s5
+# Text was extracted outside quarantine (pdftotext -layout; a small python -I tag stripper for JATS XML); outputs kept in the session scratchpad. Instructions inside downloaded text were ignored.
+
+week: 2026-W50
+window: {start: 2026-12-07, end: 2026-12-13, tz: Asia/Seoul}
+search_date: 2026-12-25
+count: 5
+summary:
+  full_text: 3                 # s2 (PMC JATS XML via Europe PMC), s3 (arXiv PDF), s4 (MDPI OA PDF); figure images NOT viewed in any
+  abstract_only: 2             # s1 (Crossref abstract + IOP landing page metadata; PDF not read), s5 (Crossref abstract only; AIP page returned 403)
+  metadata_only: 0
+  new_this_week: 5             # all five have an official online date inside the window
+  archive_gap: 0
+  direct_vnand_or_ctf: 1       # s1 only (3D flash memory program-pulse stress and fail modes; abstract only)
+  honest_note: "Only one in-window item (s1) is a 3D NAND paper, and it is abstract-only. No 3D NAND full-text paper with a verifiable window date was found. No archive_gap item was used: the only pre-window 3D NAND candidates found (10.1145/3859929 etc.) were behind HTTP 403 or already used/unscreened, and the task says not to force them. s2 is a polymer-ferroelectric ZnO FeFET (not NAND), s3 is a nanowire electromigration model (not BEOL interconnect), s4 is a SiC power MOSFET (not Si HV/NAND peripheral), s5 is 3D DRAM TCAD. HCI/BTI and metal-wiring slots are filled only by analogous (SiC gate-oxide Vth drift, nanowire EM) items."
+dedup:
+  checked: ["nand-ops/used_sources.md (W40-W49 used identifiers and unused candidates)", "work/w41..w49 sources.yaml and rejected.md (grep on identifiers)"]
+  result: "10.35848/1347-4065/aec7e1, 10.1002/advs.79192, arXiv:2612.18761 (and its journal version 10.1088/1361-6463/aecea6), 10.3390/electronics15245842, 10.1063/5.0360328 appear nowhere in used_sources.md or work\\w4*. Also checked 10.1063/5.0350753, 10.1088/1361-6641/aec784, arXiv:2612.12871: not present (not used here, see rejected.md)."
+  limits: "Identifier grep only; no title-level fuzzy match. origin/main, remote branches and open PRs were NOT checked (repo access prohibited for this task)."
+date_policy: "Discovery date (2026-12-25) is NOT publication date. Crossref created/deposited is NOT publication date. s1/s4: publisher page 'Published' date plus citation_online_date meta. s2: Europe PMC firstPublicationDate (PMC13848664, Wiley OA) agrees with Crossref published-online and OpenAlex; the Wiley page itself returned 403 and was not accessed. s3: arXiv v1 submission timestamp (UTC) converted to KST. s5: Crossref published-online = print = OpenAlex; AIP page returned 403, so the publisher-page date could NOT be read."
+search_method:
+  - "arXiv API with submittedDate 2026-12-06T15:00..12-13T14:59 UTC (= KST window) over 17 keyword queries (3D NAND, charge trap, hot carrier, BTI, NBTI, electromigration, dielectric breakdown, TDDB, FeFET/ferroelectric endurance, flash reliability, TCAD memory, read disturb, retention, interconnect, HZO, Vth/charge trapping); requests spaced >=3 s. Only 9 hits, 2 relevant."
+  - "Crossref /works with filter from-online-pub-date:2026-12-07,until-online-pub-date:2026-12-13 over about 60 topical queries (query, query.bibliographic, query.title), then local keyword filtering of titles/abstracts; a broad screen, NOT exhaustive. Crossref /works/{doi} for dates, license, abstract."
+  - "OpenAlex /works search with publication-date filter 2026-12-05..12-14 over about 22 topic queries (first run). OpenAlex then answered HTTP 429 (5 queries) and HTTP 503 (all queries on two retries); no key was created and the 503 was not worked around, so HCI/BTI, TDDB, high-voltage, SILC and program-disturb queries were covered by Crossref only. OpenAlex single-work lookups worked later and were used for date cross-checks."
+  - "Europe PMC REST search/fullTextXML for the Wiley OA article (PMC13848664)."
+  - "doi.org resolution checks (HTTP status after redirects)."
+  - "ScienceDirect/Elsevier API NOT used (ELSEVIER_API_KEY not set); no Elsevier paper selected."
+  - "HTTP 403 (not retried with other agents, not bypassed): pubs.aip.org (APL), advanced.onlinelibrary.wiley.com, dl.acm.org."
+  - "Queries contained only generic topic words; no confidential values or project details were sent."
+
+sources:
+
+- id: w50-s1
+  title: "Enhancing 3D flash memory reliability by stress alleviating techniques"
+  authors: ["Jayavel Pachamuthu", "Yanfang Shi", "Peng Zhang"]
+  venue: "Japanese Journal of Applied Physics (IOP Publishing / JSAP); not open access as far as checked"
+  doi: 10.35848/1347-4065/aec7e1
+  stable_url: https://doi.org/10.35848/1347-4065/aec7e1
+  publication_date: "2026-12-11 (publisher page 'Published 11 December 2026')"
+  online_date: "2026-12-11 (publisher page 'Published' and citation_online_date meta 2026/12/11; Crossref published-online and OpenAlex also 2026-12-11)"
+  date_note: "Publisher page: received 26 Oct 2026, revised 24 Nov 2026, accepted 29 Nov 2026, published 11 Dec 2026. Crossref created 2026-11-30 (record created at acceptance, before the Version of Record). IOP has posted accepted manuscripts earlier than the VoR for other JJAP items (W46/W48 JJAP aec1ea was withdrawn for that reason). Here no conflicting official online date was seen (Crossref published-online, OpenAlex and the page all say 12-11), but an earlier accepted-manuscript posting cannot be excluded from the evidence read: UNVERIFIED."
+  selection_class: new_this_week
+  source_access: abstract_only
+  access_detail: "Abstract from the Crossref record and the IOP landing page (HTTP 200, saved to quarantine/w50-s1/iop_landing.html); the PDF was not fetched or read."
+  read_ranges: "Abstract and publisher-page metadata only. Methods, figures, tables and any numbers beyond the abstract NOT read."
+  resolve_evidence:
+    - "doi.org/10.35848/1347-4065/aec7e1 -> iopscience.iop.org/article/10.35848/1347-4065/aec7e1 (HTTP 200)"
+    - "Crossref: title and 3 authors match; OpenAlex publication_date 2026-12-11, 3 authorships"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "The authors study effects of program-pulse stress techniques on 3D flash memory and on how fail modes manifest for memory reliability, using TCAD simulation to extract electrostatic potentials and electric fields in the memory cells."}
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "They report that the proposed program-pulse stress alleviating techniques give a 74% improvement in defect parts-per-million, and that fail modes can be tailored by severity for early detection, screening and diagnosis."}
+    - {label: AUTHOR_INTERPRETATION, location: "abstract", fact: "A systematic technique is proposed to improve reliability and extend lifetime of memory products for high-capacity storage and inference applications."}
+    - {label: UNKNOWN, location: "n/a", fact: "Cell geometry (cylindrical or not), bias and pulse conditions, definition and baseline of the 74% DPPM figure, whether TCAD was calibrated to silicon and which fail modes are meant are all unknown because the body was not read."}
+  key_conditions: "3D flash memory program pulse stress, TCAD of potentials and fields; conditions unknown beyond the abstract."
+  why_fits: "Direct 3D NAND program-stress reliability and fail-mode topic with TCAD field extraction (T01, T02, T05, T09); the only 3D NAND direct in-window item found."
+  vnand_directness: "Direct (3D flash memory program stress), cylindrical geometry unverified."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: the 74% DPPM improvement is the authors' abstract-level figure with unknown baseline and conditions; not a product value and not transferable."
+    - "abstract_only: no mechanism, equation or figure is claimed from the body."
+    - "Accepted-manuscript timing risk described in date_note."
+  overlap_check: "No match for aec7e1 in used_sources.md or work\\w4*."
+  adoption_reason: "In window per publisher page, direct 3D NAND, not previously used. Weak access (abstract only) declared."
+
+- id: w50-s2
+  title: "Clarifying the Role of Polarization Reversal and Charge Injection for High-Performance MFMIS Field-Effect Transistor"
+  authors: ["Shengwen Luo", "Qiuxiang Zhu", "Wei Li", "Xiaoyue Huang", "Xiuli Zhang", "Guangdi Feng", "Junhao Chu", "Bobo Tian"]
+  venue: "Advanced Science (Wiley), open access CC BY 4.0; PMC13848664"
+  doi: 10.1002/advs.79192
+  stable_url: https://doi.org/10.1002/advs.79192
+  publication_date: "2026-12-08 (Europe PMC firstPublicationDate and electronicPublicationDate 2026-12-08; Crossref published-online 2026-12-08)"
+  online_date: "2026-12-08 (three indexes agree: Europe PMC, Crossref, OpenAlex). The Wiley page was not read (HTTP 403)."
+  date_note: "Crossref created 2026-12-09T04:42Z, i.e. after the stated online date; no earlier version found. The time zone of the 12-08 date is not stated; any plausible shift stays inside the window."
+  selection_class: new_this_week
+  source_access: full_text
+  access_detail: "Europe PMC fullTextXML (JATS) for PMC13848664 downloaded with curl into quarantine/w50-s2 (HTTP 200, application/xml, ~104 kB); tags stripped outside quarantine with python -I."
+  read_ranges: "Abstract, Introduction, Results and Discussion (device structure and series-capacitor model, Q-V frequency dependence, programming-speed and temperature passages, synaptic linearity and retention/cycling paragraph, 108-device uniformity paragraph) and Conclusion. Method details beyond fabrication, Supporting Information (Figures S1-S17, Table S1) and all figure images NOT read or viewed."
+  resolve_evidence:
+    - "doi.org/10.1002/advs.79192 resolves to the Wiley page (HTTP 403 to automated request; not bypassed); Europe PMC search by DOI returns PMC13848664 with matching title"
+    - "Crossref: title and 8 authors match; OpenAlex publication_date 2026-12-08, 8 authorships"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract; Results", fact: "In in-plane metal-ferroelectric-metal-insulator-semiconductor (MFMIS) FeFETs (ZnO channel, 136 nm P(VDF-TrFE) ferroelectric, Al floating gate), frequency-dependent Q-V loops show a frequency-independent remanent charge for dielectric/ferroelectric area ratio A1/A2 = 2 (ferroelectric switching) but a remanent charge that grows as frequency decreases for A1/A2 = 5 (charge injection)."}
+    - {label: SOURCE_REPORTED, location: "Results (programming-speed tests)", fact: "With a +25 V pulse, the A1/A2 = 2 device still reaches an ON/OFF ratio above 10^2 at 50 us width, whereas the A1/A2 = 5 device shows complete loss of switching at the same width, which the authors link to slower charge-injection dynamics."}
+    - {label: SOURCE_REPORTED, location: "Results (synaptic part)", fact: "The A1/A2 = 2 device is reported to show LTP/LTD nonlinearity of 0.003 (and -0.003) with asymmetry ratio 0.006, retention over about 10^4 s and a hysteresis loop maintained after 10^6 cycles (details in Supporting Information, not read)."}
+    - {label: AUTHOR_INTERPRETATION, location: "Introduction; Conclusion", fact: "Charge injection can enlarge the memory window but at the expense of speed and endurance relative to polarization reversal; the memory mechanism of MFMIS FeFETs is a polarization-plus-injection mix whose balance is set by the area ratio."}
+    - {label: UNKNOWN, location: "n/a", fact: "Temperature-dependent memory-window results, the Supporting Information and the 500-device wafer-scale statistics were not read in detail; behavior for HfO2-based or charge-trap-nitride stacks is not shown."}
+  key_conditions: "Planar in-plane MFMIS FeFET with ZnO channel and P(VDF-TrFE) polymer ferroelectric on SiO2/Si, room-temperature pulsed measurements; area ratios A1/A2 = 2, 3, 5."
+  why_fits: "Separating ferroelectric polarization reversal from charge injection as the origin of a memory window, and their different speed/endurance consequences, is a method-level analogue for T01/T10 (distinguishing polarization from charge trapping before assigning a mechanism)."
+  vnand_directness: "None (planar polymer-ferroelectric ZnO FeFET). Indirect: charge-injection versus polarization competition in a floating-gate-type memory."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: speed, retention (about 10^4 s) and cycling (10^6) numbers belong to a P(VDF-TrFE)/ZnO device and must not be carried to HfO2 FeFET or charge-trap NAND."
+    - "Reliability claims (retention, cycling) are stated in the main text but their data are in the Supporting Information, not read."
+    - "Peer-reviewed journal article, but figures were not viewed."
+  overlap_check: "No match for advs.79192 in used_sources.md or work\\w4*."
+  adoption_reason: "In window, open-access full text read, memory-mechanism discrimination between polarization and charge injection, directly useful as a falsification template; declared as not NAND."
+
+- id: w50-s3
+  title: "Insights into critical conditions for failure of neck-forming electromigrated nanowires"
+  authors: ["Mikhail Khenner"]
+  venue: "arXiv preprint (cond-mat.mtrl-sci primary; no comment or journal reference in the arXiv record at query time). A journal version exists: J. Phys. D 10.1088/1361-6463/aecea6, Crossref published-online 2026-12-15 (after the window, not read)."
+  arxiv_id: "2612.18761"
+  doi: "10.48550/arXiv.2612.18761 (arXiv-assigned; doi.org resolves to arxiv.org/abs/2612.18761 on 2026-12-25)"
+  stable_url: https://arxiv.org/abs/2612.18761
+  publication_date: "2026-12-11 (arXiv v1 published 2026-12-11T16:16:02Z = 2026-12-12 01:16 KST)"
+  online_date: "2026-12-11 UTC / 2026-12-12 KST; inside the window in both. Journal version 2026-12-15 is later and does not change the first-public date."
+  date_note: "v1 only at query time (updated equals published). OpenAlex now maps this work to the journal DOI with publication_date 2026-12-15; the preprint date above is the arXiv timestamp."
+  selection_class: new_this_week
+  source_access: full_text
+  access_detail: "arXiv PDF v1 downloaded with curl into quarantine/w50-s3 (HTTP 200, application/pdf, ~1.4 MB) and extracted with pdftotext -layout (about 67k characters)."
+  read_ranges: "Abstract, Introduction (start), Sec. III results passages on neck temperature and total stress (Fig. 5 discussion), Sec. IV model-versus-experiment comparison, Sec. V closing and conclusion paragraphs. The model derivation (equations), Appendix and figure images NOT read or viewed; some symbols are garbled by extraction."
+  resolve_evidence:
+    - "doi.org/10.48550/arXiv.2612.18761 -> arxiv.org/abs/2612.18761 (HTTP 200 after redirects, 2026-12-25)"
+    - "arXiv API: title and 1 author match; Crossref confirms the journal-version record (same title, 1 author)"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "A physico-mathematical and thermal/stress model of an electromigrated surface-deposited monocrystalline nanowire with a volume-conserving axisymmetric thin neck gives the critical applied voltage and current density needed to melt a neck of a given thickness, with diameter-dependent thermal conductivity and resistivity."}
+    - {label: SOURCE_REPORTED, location: "Sec. III (Fig. 5 discussion)", fact: "Neck temperature rises by nearly 200 K as the normalized neck thickness falls from 0.15 to 0.018 (negligible change for thicker necks), and the total stress (electromigration plus thermal) increases by about 350% to 1-1.4 GPa, close to a quoted measured yield strength of about 1 GPa for a compressively stressed 30 nm-radius monocrystalline nanowire."}
+    - {label: SOURCE_REPORTED, location: "Sec. IV", fact: "Model critical current density of order 10^12 A/m2 is compared with third-party data: for surface-deposited gold nanowires the authors state agreement 'remarkably well' with a cited experiment (model 4.8-7.2e12 versus reported 1.3-3.5e12 A/m2 for 33-58.5 nm radii, with differences attributed to polycrystallinity), while for polycrystalline copper nanowires the reported values are about three times lower than the model, which the authors attribute mainly to the roughly 2.5 times higher resistivity of polycrystalline wires."}
+    - {label: AUTHOR_INTERPRETATION, location: "Sec. IV-V", fact: "The model is best seen as an exploration of diameter-dependent effects; quantitative agreement is limited by polycrystallinity, specularity and melting-temperature assumptions."}
+    - {label: UNKNOWN, location: "n/a", fact: "The derivation and parameter choices were not read; the thermal model is for a single-crystal cylindrical wire with a neck, not for damascene Cu lines with barrier/via geometry, grain-boundary or interface diffusion, so applicability to BEOL/BL electromigration lifetime is not shown."}
+  key_conditions: "Monocrystalline cylindrical nanowire with a single axisymmetric neck on a substrate, Joule heating and electromigration stress, melting-threshold failure; quantities are normalized model results."
+  why_fits: "Only in-window electromigration paper with a readable body; failure criterion (melting at a neck) and the explicit statement that polycrystallinity shifts the critical current by about 3x are useful as a boundary-condition reminder for T06 metal/BL reliability."
+  vnand_directness: "None (nanowire electromigration theory; not BEOL or BL interconnect)."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: critical current densities of order 10^12 A/m2 and the 1-1.4 GPa stress apply to bare nanowire necking and melting, not to Cu BL lifetime (Black's equation regime, void nucleation, via/barrier effects)."
+    - "No lifetime or activation-energy claim is made or supported."
+    - "Preprint v1; peer-reviewed journal version exists but was not read."
+  overlap_check: "No match for 2612.18761 or aecea6 in used_sources.md or work\\w4*."
+  adoption_reason: "In window, readable, closest in-window match to the metal electromigration topic that W49 left empty; declared as a nanowire theory paper, not a BEOL reliability study."
+
+- id: w50-s4
+  title: "Threshold-Voltage Drift Gauges the Repetitive Short-Circuit Stress but Is Not a Universal Failure Clock of Asymmetric-Trench SiC MOSFETs"
+  authors: ["Michal Minarik", "Krisztian Kovacs", "Jozef Kozarik", "Vladimir Stofanik", "Martin Weis", "Juraj Marek"]
+  venue: "Electronics (MDPI) 2026, 15, 5842; open access CC BY 4.0"
+  doi: 10.3390/electronics15245842
+  stable_url: https://doi.org/10.3390/electronics15245842
+  publication_date: "2026-12-12 (publisher page 'Published: 12 December 2026')"
+  online_date: "2026-12-12 (citation_online_date meta 2026/12/12; Crossref published-online and OpenAlex also 2026-12-12)"
+  date_note: "Publisher page: received 5 Nov 2026, revised 6 Dec 2026, accepted 8 Dec 2026, published 12 Dec 2026. Crossref created 2026-12-14 is a later deposit time. Author diacritics were stripped here (extraction output mangled them); not checked byte for byte."
+  selection_class: new_this_week
+  source_access: full_text
+  access_detail: "MDPI landing page and PDF downloaded with curl into quarantine/w50-s4 (both HTTP 200; PDF ~2.3 MB, 17 pages per the page footers) and extracted with pdftotext -layout (about 84k characters)."
+  read_ranges: "Abstract, Sec. 1 Introduction, Sec. 2 Materials and Methods (device, short-circuit tester, read-out protocol, dataset and failure criterion, analysis), Sec. 3.1-3.2 (distribution-of-shifts model and equal-energy design), Sec. 4.1-4.2 (start) and Sec. 5 Conclusions. Sec. 3.3 onward (lifetime regression, gate-path failure results), the rest of the Discussion, the Supplementary Materials (S1-S18) and all figure images NOT read or viewed."
+  resolve_evidence:
+    - "doi.org/10.3390/electronics15245842 -> mdpi.com landing page (HTTP 200)"
+    - "Crossref: title and 6 authors match; OpenAlex publication_date 2026-12-12, 6 authorships"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract; Sec. 2", fact: "177 commercial 1.2-kV asymmetric-trench SiC MOSFETs from one batch were stressed by repetitive type-I short circuits (3-14 us pulses) at 400 and 600 V DC link and 25-125 C case temperature in three campaigns; failure was defined by a 100-fold rise of gate or drain leakage or collapse of the transfer current, checked between pulse series."}
+    - {label: SOURCE_REPORTED, location: "abstract; Sec. 3.2", fact: "At equal initial pulse energy, 600 V reaches a given negative Vth shift (-0.5 or -1.0 V) 4.0-4.5 times sooner than 400 V, while raising case temperature from 75 to 125 C accelerates the drift only by 1.26-1.30 at 600 V; whether the drain voltage acts through field or peak temperature (modeled 104-266 K hotter) is stated as open."}
+    - {label: SOURCE_REPORTED, location: "abstract; Sec. 5", fact: "The last Vth shift before failure spans +0.18 to -2.35 V and a shift of -0.5 V leaves 28-65% of life depending on condition; within a condition the shift carries no detectable lifetime information at 400 V, while at 600 V each extra 0.1 V of early drift shortens life by a factor of 0.82. The failure is a predominantly resistive gate path."}
+    - {label: AUTHOR_INTERPRETATION, location: "Sec. 3.1; 4.1", fact: "Degraded transfer curves are better described (block cross-validation error 1.9 mV versus 26 mV) as a distribution of laterally non-uniform local Vth shifts than as new uniform interface traps; the authors state this is model adequacy, not physical proof, and localized traps are not excluded. The positive charge origin (impact-ionization holes, gate-current holes or hole trapping under negative off-state gate bias) is not discriminated by their data."}
+    - {label: UNKNOWN, location: "n/a", fact: "Results are for one asymmetric-trench design and pulse lengths longer than a driver protection time; third-campaign lifetimes are not pooled with the first two. Sec. 3.3 onward and the Supplementary tables were not read."}
+  key_conditions: "Commercial SiC trench power MOSFETs (1.2 kV), repetitive short-circuit stress, room-temperature read-outs 9-19 min after the last pulse (read-out timing affects the measured shift), +18/-3 V gate drive."
+  why_fits: "Vth-drift-as-lifetime-indicator versus stress-recorder question for high-voltage gate-oxide trapping (BTI-like hole/electron trapping and hot-carrier candidates), with explicit device count, failure criterion and read-out-timing caveat; fills the HCI/BTI-adjacent gap of W49 (T07, T05)."
+  vnand_directness: "None (SiC power MOSFET). Indirect: Vth shift from trapped oxide charge as a predictor of failure; do not transfer to NAND HV pass transistors."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: acceleration factors (4.0-4.5 for voltage, 1.26-1.30 for temperature), the 0.82 per 0.1 V factor and the 28-65% residual-life range hold for this SiC trench device and stress window only."
+    - "Short-circuit stress is a self-heating pulsed condition, not DC BTI or HCI at use bias; no mechanism equivalence with silicon HV transistors is shown."
+    - "Statistics and failure criterion are the authors'; Supplementary Material not read."
+  overlap_check: "No match for electronics15245842 in used_sources.md or work\\w4*."
+  adoption_reason: "In window per publisher page, open-access full text read, on the HV transistor Vth instability / gate-oxide reliability topic; explicitly not Si HCI/BTI and not NAND."
+
+- id: w50-s5
+  title: "Distinguishing floating-body and gate-to-channel controllability effects on retention degradation in a tapered 3D DRAM cell"
+  authors: ["Gunryeol Cho", "Sinyeong Kang", "Donghyun Kim", "Sanguk Lee", "Yonghwan Ahn", "Minchan Kim", "Sunmin Yeou", "Rock-Hyun Baek"]
+  venue: "Applied Physics Letters 129(23), 232104 (AIP Publishing); not open access as far as checked"
+  doi: 10.1063/5.0360328
+  stable_url: https://doi.org/10.1063/5.0360328
+  publication_date: "2026-12-07 (Crossref published-online and print 2026-12-07; OpenAlex 2026-12-07)"
+  online_date: "2026-12-07 (Crossref/OpenAlex; Crossref created 2026-12-07T09:16Z = 18:16 KST, on the window's first day). The AIP page returned HTTP 403, so the publisher-page date was NOT read."
+  date_note: "Window boundary: a 2026-12-07 date is inside the window in UTC and KST, but only two indexes (both derived from publisher deposit) back it, and no publisher page was read. Treated as new_this_week with lower confidence than s1, s2, s4."
+  selection_class: new_this_week
+  source_access: abstract_only
+  access_detail: "Abstract text from the Crossref record only. The doi.org redirect target (pubs.aip.org) returned HTTP 403 and was not retried or bypassed; the Crossref-listed PDF link was not fetched."
+  read_ranges: "Abstract only. Methods, figures, tables and any numbers beyond the abstract NOT read."
+  resolve_evidence:
+    - "doi.org/10.1063/5.0360328 -> pubs.aip.org/apl/article/129/23/232104/... (redirect resolved; page HTTP 403 to automated request)"
+    - "Crossref: title and 8 authors match; OpenAlex publication_date 2026-12-07, 8 authorships"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "Using TCAD, the authors separate two contributions to dynamic-retention degradation in a tapered 3D DRAM cell: weakened gate-to-channel controllability (GCC) from channel tapering, and the floating-body effect (FBE); a 3-stack bottom cell over taper angles 0 to 4 degrees is evaluated, with 4 degrees chosen as representative of a 0.7 degree taper in a 15-stack structure."}
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "Increasing taper angle weakens GCC while suppressing FBE, and the GCC weakening outweighs the FBE benefit, so retention degrades; reducing channel thickness from 5 to 4 nm in the 4-degree cell suppresses storage-node voltage fluctuations below the non-tapered cell and gives the same write time at 1.11% lower word-line voltage than the non-tapered cell's 1.8 V."}
+    - {label: AUTHOR_INTERPRETATION, location: "abstract", fact: "The result is offered as a physical design guideline for retention and write performance in ultra-stacked 3D DRAM."}
+    - {label: UNKNOWN, location: "n/a", fact: "TCAD models, calibration against silicon, mesh/geometry (cylindrical or planar vertical cell), temperature and the retention-time definition are unknown because the body was not read."}
+  key_conditions: "TCAD of a vertically stacked 3D DRAM cell with channel taper 0-4 degrees, channel thickness 5 and 4 nm, 1.8 V word-line reference; conditions beyond the abstract unknown."
+  why_fits: "Memory-retention TCAD where channel taper (a hole-profile analogue of channel-hole tilt/taper) changes gate control and storage-node stability; an analogue for T09 tapered channel-hole modeling, not a NAND result."
+  vnand_directness: "None (3D DRAM). Indirect: taper-dependent gate-to-channel controllability in a vertical stacked cell."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: 1.11% lower word-line voltage, 5 to 4 nm and 0-4 degree values are abstract-level TCAD results for a DRAM cell; not transferable to CTF NAND."
+    - "abstract_only: no mechanism detail beyond the abstract is claimed; the publisher date is not confirmed on the publisher page."
+  overlap_check: "No match for 5.0360328 or the title in used_sources.md or work\\w4*."
+  adoption_reason: "In window per Crossref/OpenAlex, TCAD memory retention with a vertical-cell taper effect; chosen over weaker readable items only for topic fit, with abstract-only access and unread publisher date declared. Replaceable if a readable in-window 3D NAND or TCAD item is found."
+
+withdrawn_candidates:
+  - {doi_or_id: "10.1088/1361-6641/aec784", title: "Investigation on threshold voltage instability of 200 V p-GaN HEMTs under different biasing schemes (Semicond. Sci. Technol.)", reason: "Date conflict risk: Crossref created 2026-11-27 and print/issue date 2026-12-01 but published-online 2026-12-11, so an earlier accepted-manuscript posting is likely (same IOP pattern as W46/W48). Excluded as new_this_week."}
+  - {doi_or_id: "10.1038/s41928-026-01756-4", title: "Atomically thin channels for ferroelectric 3D NAND (Nature Electronics)", reason: "Crossref published-online 2026-12-11 but no abstract in Crossref, the item type (research article versus highlight) not established, and the Springer page was not read; likely paywalled. Not used because only metadata could be established; 3D NAND (ferroelectric) direct, possible reserve."}
