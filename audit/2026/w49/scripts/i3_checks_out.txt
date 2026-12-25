@@ -1,0 +1,64 @@
+sympy 1.14.0
+
+C1 single-site sum and polarizon number
+  T dlogZ/dE - omega = 0 | numeric [-8.3267e-17, -4.7937e-14]
+  T domega/dE - varphi = 0
+  T>>1: omega/T -> -2*E/(E**2 - 1)
+  0<=E<1 needed for the geometric series; omega->oo as E->1: oo
+
+C2 BaTiO3 parameter set (SI-Figs. 2, 3)
+  pb* = 4e-7 uC/mm2 = 4.0e-07 C/m2 ; dipole pb*vc = 4.00e-34 C m = 2.50e-05 e*Angstrom
+  T_hat(300K)=3.046e+05 ; at -50,+50 C: 2.27e+05 3.28e+05
+  E/EBr=0.50 (17 kV/mm): p_nb=0.0151 p_b=0.1624 total=0.1775 C/m2 (=uC/mm2)
+  p=0.19 reached at E/EBr=0.5211 -> 17.72 kV/mm
+  local-interaction case (12 m/uF): E/EBr=0.5790 -> 19.69 kV/mm ; phi=2.07 kV/mm
+  pb* changed x100 and /100 at fixed E/EBr=0.5: p_b = [0.16243, 0.16243, 0.16243] C/m2 ; limit 2kT/(vc EBr) *e/(1-e^2) = 0.16243
+  eps_eff at E=0: 703 (-50C) 910 (300K) 973 (50C); E/EBr=0.5, 300K: 1900
+
+C3 local log-slope of E = Einf + A lam^(-2s)
+  slope = -2*A*s/(A + E_inf*exp(2*L*s))  ; L->-oo (thin): -1/2  (=-2s for s=1/4) ; L->oo: 0
+  curvature d2logE/dlog2 = 4*A*E_inf*s**2*exp(2*L*s)/(A + E_inf*exp(2*L*s))**2 >0 (convex)
+  fitted slope m gives 2s = |m|/(1-Einf/E): for |m|=0.45 and Einf/E=0, .25, .5 -> [0.45, 0.6, 0.9]
+
+C4 volume average of the nonlocal part: sum_ij J_ij (r_j - r_i), J symmetric, 5 sites
+  = 0
+  trace of J with zero diagonal = 0 -> eigenvalues of 2x2 example [[0,1],[1,0]]: [-1, 1]
+
+C5 Table I (source SI)
+  entries 32 ; s range (alpha>=3): 0.003-0.666
+  three largest [3.71, 3.775, 4.332] ; below 3: ['TiO2 L', 'PMMA N']
+  ceramics n=15 median 3.329
+  hard polymers n=6 median 3.277
+  soft polymers n=8 median 3.564
+  ceramics below 1 um: [('BaTiO3 S', 3.041), ('TiO2 L', 2.975), ('Al2O3 K', 3.071), ('Al2O3 Li', 3.006), ('Al2O3 DW', 3.032), ('SrTiO3', 3.008)] 
+  ceramics above 1 um: n=9 range 3.321-3.604 median 3.442
+  soft without PTFE: median 3.423
+  Weibull thickness exponent equivalent 1/(2s): alpha 3.450 -> 2.22 ; 3.071 -> 14.1 ; 3.006 -> 167 ; 4.332 -> 0.75
+
+C6 log-log fits of digitised Fig. 3 markers (x: 1e-4 mm at 804.6 px, 1 mm at 1619.3 px; y: 1e3 at 78, 10 at 1137.6 kV/mm)
+  TiO2 Lee        n=4 t 1e-05-3e-05 mm slope +0.023 (Table +0.025) SE 0.006 95% CI [-0.003, 0.049] -> alpha [2.95, 3.00]
+  SrTiO3 Baumert  n=3 t 5.9e-05-0.00012 mm slope -0.007 (Table -0.008) SE 0.272 95% CI [-3.469, 3.455] -> alpha [-0.45, 6.47]
+  Al2O3 Li        n=4 t 9.8e-06-4e-05 mm slope -0.009 (Table -0.006) SE 0.008 95% CI [-0.042, 0.024] -> alpha [2.98, 3.04]
+  Al2O3 Kolodzey  n=3 t 0.0001-0.00042 mm slope -0.076 (Table -0.071) SE 0.046 95% CI [-0.665, 0.512] -> alpha [2.49, 3.66]
+  PMMA Neusel     n=4 t 0.00019-0.0017 mm slope +0.143 (Table +0.143) SE 0.120 95% CI [-0.374, 0.660] -> alpha [2.34, 3.37]
+  PS Neusel       n=3 t 0.0002-0.0024 mm slope -0.073 (Table -0.071) SE 0.035 95% CI [-0.516, 0.370] -> alpha [2.63, 3.52]
+  BaTiO3 Neusel   n=3 t 0.36-1.7 mm slope -0.609 (Table -0.604) SE 0.087 95% CI [-1.719, 0.501] -> alpha [2.50, 4.72]
+  PTFE Kim        n=6 t 9.4e-05-0.0012 mm slope -1.328 (Table -1.332) SE 0.056 95% CI [-1.485, -1.171] -> alpha [4.17, 4.48]
+      quadratic term +0.381 SE 0.111 (t=3.4, df=3, crit 3.18); local slope thin end -1.75, thick end -0.92
+      V=E t: ['9.5', '7.8', '6.2', '4.1', '4.4', '4.3'] V
+  PE Oakes        n=9 t 0.016-0.37 mm slope -0.375 (Table -0.375) SE 0.064 95% CI [-0.526, -0.225] -> alpha [3.22, 3.53]
+      quadratic term -0.391 SE 0.070 (t=-5.6, df=6, crit 2.45); local slope thin end +0.18, thick end -0.89
+      V=E t: ['7', '16', '24', '31', '46', '46', '50', '54', '54'] kV
+  Diamond poly    n=9 t 0.00015-0.0064 mm slope -0.344 (Table -0.343) SE 0.062 95% CI [-0.490, -0.198] -> alpha [3.20, 3.49]
+      quadratic term -0.089 SE 0.124 (t=-0.7, df=6, crit 2.45); local slope thin end -0.20, thick end -0.49
+  V = E t ~ t^(1-2s): increasing only for 2s<1, i.e. alpha<4
+
+C7 surface-cooled Joule heating, conductivity sigma, transfer h, limit dT
+  E = sqrt(2)*sqrt(dT)*sqrt(h)/(sqrt(sigma)*sqrt(t))  log-slope -1/2  -> would read as alpha = 7/2
+
+C8 coaxial background
+  dV = log((r_out/r_in)**(Q/(2*pi*epsilon)))  div: 0
+  E(r_in)/(V/t) with u=t/r_in: u/log(u + 1)  at u=0.5,1: [1.233, 1.443]
+
+C9 constant critical field at r_in, single coaxial layer: V_BD/t ~ ln(1+u)/u, apparent log-slope vs t = (u - (u + 1)*log(u + 1))/((u + 1)*log(u + 1))  at u=0.1,0.5,1: [-0.046, -0.178, -0.279]
+  planar limit u->0: 0

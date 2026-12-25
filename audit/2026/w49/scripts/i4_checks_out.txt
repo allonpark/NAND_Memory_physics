@@ -1,0 +1,88 @@
+SymPy 1.14.0
+
+[C1] coaxial relation: Gauss law + integration
+ div E (cyl) = 0  dV = 0 (residual)
+
+[C2] radii from printed means (nm)
+ outer radius of Rf,Tsi,To1,Tn1,To2,Tn2,To3: [25, 33, 34.67, 36.36, 38.03, 43.03, 51.03]
+ Si + dielectric stack 26.03 nm; 25 nm - stack = -1.03 nm (Rf cannot be the etched-hole radius)
+
+[C3] fields at given Q'; EOT_cyl = eps_ox r_ch sum ln(ro/ri)/eps_i ; k_ox 3.9, k_SiN 7.5 are background values
+ Tn1 nitride: EOT_cyl 11.67, planar sum 14.82 nm, channel-field ratio cyl/planar at same V 1.269
+ Tn1 oxide: EOT_cyl 12.43, planar sum 15.63 nm, channel-field ratio cyl/planar at same V 1.258
+ same Q': E(To1 inner)/E(To3 outer) = 1.546 ; E(To1 inner)/E(To3 inner) = 1.304
+ voltage shares To1,Tn1,To2,Tn2,To3 cyl: ['0.140', '0.070', '0.127', '0.182', '0.482']
+                        planar: ['0.113', '0.059', '0.113', '0.175', '0.540']
+
+[C4] steady-state ISPP: VT = VPGM - const - E_ch*EOT_cyl ; dEOT_cyl for +1 sigma of each input (symbolic derivative)
+  Rf   dEOT/dx 0.0701 ; x 1 sigma = 0.140 nm (= V per 1 V/nm) ; finite diff 0.140 ; planar 0.000
+  Tsi  dEOT/dx 0.0701 ; x 1 sigma = 0.070 nm (= V per 1 V/nm) ; finite diff 0.070 ; planar 0.000
+  To1  dEOT/dx 0.7163 ; x 1 sigma = 0.573 nm (= V per 1 V/nm) ; finite diff 0.573 ; planar 0.800
+  Tn1  dEOT/dx 0.2594 ; x 1 sigma = 0.208 nm (= V per 1 V/nm) ; finite diff 0.208 ; planar 0.416
+  To2  dEOT/dx 0.6951 ; x 1 sigma = 0.556 nm (= V per 1 V/nm) ; finite diff 0.556 ; planar 0.800
+  Tn2  dEOT/dx 0.2786 ; x 1 sigma = 0.223 nm (= V per 1 V/nm) ; finite diff 0.223 ; planar 0.416
+  To3  dEOT/dx 0.6467 ; x 1 sigma = 0.517 nm (= V per 1 V/nm) ; finite diff 0.517 ; planar 0.800
+  limit Rf->oo of EOT_cyl = 14.8188 (planar sum)
+  Rf at 21, 25, 29 nm: EOT_cyl ['11.366', '11.674', '11.932']
+
+[C5] Gaussian thickness: P(T<=0)
+  To1 mean/sd 2.09 P 1.842e-02
+  Tn1 mean/sd 2.11 P 1.732e-02
+  To2 mean/sd 2.09 P 1.842e-02
+  Tn2 mean/sd 6.25 P 2.052e-10
+  To3 mean/sd 10.00 P 0.000e+00
+  any layer <=0: 5.32% ; x131072 = 6972 ; x8192 = 436 (if samples were independent and untruncated)
+
+[C6] unit of RMSE: sigma_target = RMSE/sqrt(1-R2), with rounding interval of R2
+  DNN 3.235 [3.23, 3.24]
+  RF 3.235 [2.64, 4.57]
+  XGB 3.210 [2.62, 4.54]
+  reductions vs DNN, RF: 22.8%, 68.6%
+  z-scored target has sigma 1; min-max target has sigma <= 0.5; range >= 2 sigma (Popoviciu) = 6.5
+  erased-state sigma from Fig.5(a) width at 10% of peak: 0.128 V ; (RMSE/sigma)^2 = 0.63
+
+[C7] read noise: 32 waveforms
+  SE of mean = 18.7 mV ; relative SE of sigma = 12.7%
+  chi2 95% interval of sigma: 85 - 141 mV
+  expected max of 32 normals: 2.07 sigma = 219 mV
+  expected max of 131072 normals: 4.44 sigma = 471 mV
+  reported extremes -230/+250 mV = 2.17 / 2.36 sigma
+  waveforms for 5% relative SE of sigma: 201
+
+[C8] averaging of 50 mV / 10 ns piecewise-linear white noise x 2.4 V/V
+  at a sample node 120 mV ; random instant (sqrt(2/3)) 98 mV ; 0.1 us average 37 mV ; 1.0 us average 12 mV ; reported 106 mV
+
+[C9] false verify-pass: same noise, different approach to the verify level (this report's Monte Carlo; V relative to verify level)
+  vehicle-like start (centre +0.37 V, sd 0.2 V): ideal sd 192 mV, 0.1-99.9% width 1.00 V
+     noise frozen: below verify 1.2%, 0.1st pct shift -100 mV
+     noise redraw: below verify 1.4%, 0.1st pct shift -104 mV
+  centre +0.30 V: ideal sd 183 mV, 0.1-99.9% width 0.91 V
+     noise frozen: below verify 2.4%, 0.1st pct shift -133 mV
+     noise redraw: below verify 2.7%, 0.1st pct shift -137 mV
+  centre +0.20 V: ideal sd 165 mV, 0.1-99.9% width 0.81 V
+     noise frozen: below verify 5.7%, 0.1st pct shift -164 mV
+     noise redraw: below verify 6.5%, 0.1st pct shift -173 mV
+  all cells climb from far below (centre -3.8 V): ideal sd 25 mV, 0.1-99.9% width 0.10 V
+     noise frozen: below verify 34.8%, 0.1st pct shift -297 mV
+     noise redraw: below verify 44.6%, 0.1st pct shift -296 mV
+
+[C10] Table I arithmetic, gaps, conclusion
+  PV1 midpoint -1.055/-1.210 width 0.89/1.20 dW 0.30 (printed 0.307) left -0.31 right +0.00 gap to next: 0.11 -> -0.19
+  PV2 midpoint -0.080/-0.230 width 0.84/1.14 dW 0.31 (printed 0.315) left -0.30 right +0.00 gap to next: 0.16 -> -0.16
+  PV3 midpoint 0.895/0.730 width 0.79/1.10 dW 0.31 (printed 0.313) left -0.32 right -0.01 gap to next: 0.21 -> -0.08
+  PV4 midpoint 1.715/1.640 width 0.43/0.88 dW 0.44 (printed 0.443) left -0.30 right +0.15 gap to next: 0.57 -> 0.11
+  PV5 midpoint 2.630/2.595 width 0.26/0.81 dW 0.60 (printed 0.556) left -0.31 right +0.24 gap to next: 0.74 -> 0.19
+  PV6 midpoint 3.610/3.600 width 0.22/0.82 dW 0.59 (printed 0.596) left -0.31 right +0.29 gap to next: 0.78 -> 0.16
+  PV7 midpoint 4.600/4.575 width 0.20/0.81 dW 0.60 (printed 0.609) left -0.33 right +0.28 gap to next: nan -> nan
+  Table dWidth range 0.307-0.609 V vs conclusion 0.12-0.19 V: smallest table value / largest conclusion value = 1.62
+
+[C11] ISPP slope of the lookup table: 0.61 - 1.04 V/V
+  sigma in quadrature: E sqrt(201^2+106^2)=227 (reported up to 223), min sqrt(176^2+106^2)=205 (reported 211)
+
+[C12] build order: source samples from the inside out; a real hole is filled from the outside in
+  hole radius sd implied by independent inside-out sampling: 2.86 nm (mean 51.03)
+  dEOT per 1 sigma at fixed hole radius: {'Tsi': 0.0, 'To1': 0.517, 'Tn1': 0.151, 'To2': 0.5, 'Tn2': 0.167, 'To3': 0.461}  per 1 nm of hole radius: 0.0701
+
+[C13] share of P4 vehicle cells within 0.26 V above verify (centre +0.37, sd 0.2): 26% ; below verify before extra pulses: 3.2%
+  SHAP span ratios to To1 (Fig.3f reading): To3 0.89 Tsi 0.87 Tn2 0.70 Tn1 0.55 To2 0.36
+  EOT 1-sigma ratios to To1: To3 0.90 Tsi 0.12 Tn2 0.39 Tn1 0.36 To2 0.97 Rf 0.24
