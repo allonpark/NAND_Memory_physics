@@ -1,0 +1,86 @@
+sympy 1.14.0
+[0] Split word-line 3D NAND flash array for reconfigurable in-memory logic with steep switching characteristics | 65 24 24SP04 | created 2026-12-07T22:49:06Z | online [[2026, 12, 18]] | print [[2026, 12, 31]] | OpenAlex 2026-12-18 | refs 33
+    licence/link versions: ['am', 'tdm', 'vor']
+    Crossref abstract also on publisher page: True
+    phrase present: positive-feedback (PF)-based split word-line 3D cylindrical NAND flash structure
+    phrase present: N-type region and an independent control gate in the string select line region to control PF triggering
+    phrase present: Programmed states of the parallel split word lines modulate carrier injection
+    phrase present: multiple logic operations within the same array
+    phrase present: Technology computer-aided design simulations
+    phrase present: potential well and carrier injection
+    phrase present: steep switching induced by positive feedback
+    phrase present: reconfigurable AND and OR operations through CG bias modulation
+    phrase present: XOR operation was also implemented using complementary input combinations
+    phrase present: feasibility
+    phrase present: within a single 3D NAND flash array
+    digits in abstract (outside '3D'): []
+    in abstract? 'experiment' False
+    in abstract? 'measured' False
+    in abstract? 'fabricat' False
+    in abstract? 'calibrat' False
+    in abstract? 'mV' False
+    in abstract? 'swing' False
+    in abstract? 'hysteresis' False
+    in abstract? 'latch' False
+    in abstract? 'transient' False
+    in abstract? 'temperature' False
+    in abstract? 'grain' False
+    in abstract? 'poly' False
+    in abstract? 'variation' False
+    in abstract? 'retention' False
+    in abstract? 'endurance' False
+    in abstract? 'disturb' False
+    in abstract? 'reliab' False
+    in abstract? 'P-type' False
+    in abstract? 'hole' False
+    in abstract? 'semicircular' False
+    in abstract? 'energy' False
+    in abstract? 'margin' False
+    in abstract? 'NAND logic' False
+    in abstract? 'thickness' False
+
+[1] SS = ln10 (vT/eta)(1 - I/I*), I* = vT/k, V* = (vT/eta)[ln(vT/(k I0)) - 1] : verified (V(I) concave: maximum at I*)
+    multiplying I0 or k by s shifts V* by -(vT/eta) ln s : verified
+    k*I unit (V): volt
+    T=300 K: vT=25.85 mV, ln10*vT=59.5 mV/dec, ln2*vT=17.9 mV
+    T=358 K: vT=30.85 mV, ln10*vT=71.0 mV/dec, ln2*vT=21.4 mV
+    SS/SS0 at I/I* = 0.01,0.1,0.5,0.9: [0.990, 0.900, 0.500, 0.100]
+
+[2] window AND (vT/eta units) = log(2/(r + 1)) ; limit r->0 = log(2) ; window OR = log((r + 1)/(2*r))
+    r = 1e-1 | AND window (mV/eta, 300 K) 15.46 | OR window 44.07
+    r = 1e-2 | AND window (mV/eta, 300 K) 17.66 | OR window 101.4
+    r = 1e-4 | AND window (mV/eta, 300 K) 17.92 | OR window 220.2
+    r = 1e-6 | AND window (mV/eta, 300 K) 17.92 | OR window 339.2
+    half AND window, r->0 (mV/eta): 8.960 ; sigma for 3-sigma each side: 2.987
+     low threshold (1/2) [(0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 1, 1)]
+     high threshold (3/2) [(0, 0, 0), (0, 1, 0), (1, 0, 0), (1, 1, 1)]
+     polarity reversed (logic 1 = blocked): low thr -> [(0, 0, 1), (0, 1, 1), (1, 0, 1), (1, 1, 0)] = NAND ; high thr -> [(0, 0, 1), (0, 1, 0), (1, 0, 0), (1, 1, 0)] = NOR
+     XOR on one additive threshold: grid solutions found: 0 (analytic: w1+w2 > 2t >= t, contradiction)
+     two-term form a(1-b)+(1-a)b, high threshold on each term: [(0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 1, 0)]
+
+[3] static threshold A = max(u e^-u) = 1/e at u=1 (same point as I*=vT/k); A e = exp[eta (V-V*)/vT]
+     A e = 1.001 | overdrive (mV/eta, 300 K) 0.02584 | delay/tau 137.4 | pi sqrt(2/eps) 140.5
+     A e = 1.01 | overdrive (mV/eta, 300 K) 0.2572 | delay/tau 41.36 | pi sqrt(2/eps) 44.43
+     A e = 1.1 | overdrive (mV/eta, 300 K) 2.464 | delay/tau 11.13 | pi sqrt(2/eps) 14.05
+     A e = 1.4142 | overdrive (mV/eta, 300 K) 8.96 | delay/tau 4.279 | pi sqrt(2/eps) 6.903
+     A e = 2 | overdrive (mV/eta, 300 K) 17.92 | delay/tau 2.153 | pi sqrt(2/eps) 4.443
+     A e = 10 | overdrive (mV/eta, 300 K) 59.53 | delay/tau 0.2919 | pi sqrt(2/eps) 1.481
+     read time/tau = 0.1 | extra trigger voltage over V* (mV/eta, 300 K) 86.02
+     read time/tau = 1 | extra trigger voltage over V* (mV/eta, 300 K) 31.84
+     read time/tau = 3 | extra trigger voltage over V* (mV/eta, 300 K) 13.13
+     read time/tau = 10 | extra trigger voltage over V* (mV/eta, 300 K) 2.899
+     the extra voltage depends only on read time/tau, so the window between N=1 and N=2 stays ln2*vT/eta at a common read time
+     one-on at mid window: stable u = 0.3806 , unstable u = 2.078 -> residual body potential for false latch (mV, 300 K): 53.72
+
+[4] |dV*| (mV/eta, 300 K) for factor s: {'5/4': 5.77, '2': 17.9, '10': 59.5}
+    eta dV*/dT = (eta V* - phi)/T + k_B/q (k, I00, phi constant): verified
+    eta V*-phi = -0.2 V: slope (mV/K) -0.58 | K to cross one AND window at 300 K: 30.9
+    eta V*-phi = -0.3 V: slope (mV/K) -0.914 | K to cross one AND window at 300 K: 19.6
+    eta V*-phi = -0.4 V: slope (mV/K) -1.247 | K to cross one AND window at 300 K: 14.4
+
+[5] sector: E=Q'_s/(Theta eps r), dV=Q'_s ln(ro/ri)/(Theta eps); Theta=2pi gives the full ring; div(eps E)=0: verified
+    at fixed voltage: Q'_s(pi)/Q'_s(2pi) = 1/2 ; field ratio = 1
+    C'/C'ref and V* shift through C only (tau, f, I0 fixed), t/R_ref=0.5:
+     R/Rref 0.90 | C'/C'ref 0.9177 | dV* (mV/eta, 300 K) -2.22 | share of AND window 0.124
+     R/Rref 0.80 | C'/C'ref 0.8351 | dV* (mV/eta, 300 K) -4.66 | share of AND window 0.260
+     R/Rref 0.70 | C'/C'ref 0.7523 | dV* (mV/eta, 300 K) -7.36 | share of AND window 0.411

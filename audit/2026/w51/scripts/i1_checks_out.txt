@@ -1,0 +1,65 @@
+sympy 1.14.0
+
+[0] Simulation Study on Total Ionizing Dose Effects in Charge-Trap 3D NAND Flash Cells | 8 authors | vol 76 issue 2
+    created 2026-12-16T14:55:02Z | published-online present: False | print [[2027]] | OpenAlex 2026-12-16 | refs 33
+    phrases matched: 16
+    in abstract? 校准 False
+    in abstract? 标定 False
+    in abstract? 实验 False
+    in abstract? 实测 False
+    in abstract? 测量 False
+    in abstract? 圆柱 False
+    in abstract? 环栅 False
+    in abstract? 垂直 False
+    in abstract? 多晶硅 False
+    in abstract? 温度 False
+    in abstract? 剂量率 True
+    in abstract? 偏置 False
+    in abstract? 界面态 False
+    in abstract? 电子损失 False
+    in abstract? 空穴 False
+    in abstract? 分布 True
+    in abstract? 退火 False
+    in abstract? 60Co False
+    in abstract? nm False
+    in abstract?  V False
+
+[1] Ds/Df = 1/10 ; implied enhancement Ds/Dx = 2.500
+    if 'about' means +/-5 % on both: enhancement 2.26 to 2.76
+    ordinary 10 % dose margin 0.9*Df (krad): 1800.
+    same factor applied to the failure dose (krad): 800
+
+[2] exponent m for 10 % use at 200 krad and 100 % at 2 Mrad: [1]
+    m = 1/2 : D(10 %) = 20.00 krad
+    m = 2/3 : D(10 %) = 63.25 krad
+    m = 1 : D(10 %) = 200.0 krad
+    m = 3/2 : D(10 %) = 430.9 krad
+
+[3] I = 0.9 I_c is reached at D/Df = 1 - log10(1/0.9) SS/M ; log10(1/0.9) = 0.04576
+    M/SS = 3 : D = 1970. krad ; I/I_c at 200 krad = 0.00200
+    M/SS = 5 : D = 1982. krad ; I/I_c at 200 krad = 3.16e-5
+    M/SS = 10 : D = 1991. krad ; I/I_c at 200 krad = 1.00e-9
+
+[4] |dVth| = (rho/eps)[(b^2-a^2)/4 - (a^2/2) ln(b/a)] for uniform rho in a<r<b, gate at b : verified
+    planar limit t/a -> 0 : t**2/2 - t**3/(6*a) (times rho/eps)
+    pair density in SiO2: 8.077e+12 cm^-3 rad^-1 ; relative u from 17+/-1 eV: 5.9 %
+    channel radius 33.00 nm, gate radius 51.03 nm (dimensions of another paper)
+    ceiling of |dVth| from holes made in the three oxide layers (yield 1, trapping 1):
+     D=     80 krad: in place 0.1942 V (To1 0.0557, To2 0.0478, To3 0.0907) | Gauss route 0.1942 V | all at channel surface 0.5249 V | planar in place 0.2232 V
+     D=    200 krad: in place 0.4856 V (To1 0.1392, To2 0.1196, To3 0.2268) | Gauss route 0.4856 V | all at channel surface 1.3122 V | planar in place 0.5580 V
+     D=   2000 krad: in place 4.8558 V (To1 1.3920, To2 1.1959, To3 2.2679) | Gauss route 4.8558 V | all at channel surface 13.1218 V | planar in place 5.5802 V
+    planar/coaxial (in place) = 1.149
+    hole density at 2 Mrad: 1.615e+19 cm^-3
+     yield x trapping = 0.5 : in place at 2 Mrad 2.428 V, at 200 krad 0.2428 V
+     yield x trapping = 0.2 : in place at 2 Mrad 0.971 V, at 200 krad 0.0971 V
+     yield x trapping = 0.1 : in place at 2 Mrad 0.486 V, at 200 krad 0.0486 V
+
+[5] blocking oxide: outer half holds 0.521 of the volume but 0.257 of the Vth weight (planar 0.5, 0.25)
+    mean enhancement 2.5 made only in the outer half (local factor 3.88): Vth factor 1.74 ; uniform: 2.50
+
+[6] Delta_P - Delta_E = (h_P - h_E) + k W ; zero if h_P = h_E and k = 0 (Poisson equation linear at flat band)
+    W = 3 V: loss fraction k that gives 0.5 V : 0.167 ; ceiling at 2 Mrad as k: 1.62
+    W = 5 V: loss fraction k that gives 0.5 V : 0.100 ; ceiling at 2 Mrad as k: 0.97
+
+[7] first failing dose of a cell delta below nominal, D = Df (1 - delta/M): {'1/5': 1600, '3/10': 1400, '1/2': 1000} krad
+    delta/M at which the tail fails at 200 krad: 9/10
