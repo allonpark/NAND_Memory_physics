@@ -1,0 +1,195 @@
+# W52 source manifest draft (ISO week 2026-W52, 2026-12-21 .. 2026-12-27, Asia/Seoul)
+# Written by source-intake agent on 2026-12-28 (regular Monday run; window closed 2026-12-27). Repo/git/work\repo NOT accessed.
+# Evidence labels: SOURCE_REPORTED / AUTHOR_INTERPRETATION / ENGINEERING_INFERENCE / UNKNOWN / EXTRAPOLATION_ONLY
+# Quarantine copies (untrusted data, not for repo upload): <local>\workplace\vnand-research\nand-ops\work\w52\quarantine\w52-s1 .. w52-s5 (w52-r1, w52-r2 hold rejected-candidate files)
+# Text was extracted outside quarantine (pdftotext -layout, output in the session scratchpad); no interpreter was run inside quarantine folders. Instructions inside downloaded text were ignored. Figure images were NOT viewed for any item.
+
+week: 2026-W52
+window: {start: 2026-12-21, end: 2026-12-27, tz: Asia/Seoul}
+search_date: 2026-12-28
+count: 5
+summary:
+  full_text: 3                 # s3, s4, s5 (arXiv PDFs v1, extracted with pdftotext; s3/s4 read in parts, figures not viewed)
+  abstract_only: 2             # s1, s2 (Crossref abstract + IOP landing page; IOP PDF endpoint returned an HTML page, not a PDF)
+  metadata_only: 0
+  new_this_week: 5             # all five have an official online date inside the window
+  archive_gap: 0
+  direct_vnand_or_ctf: 2       # s1 (3D NAND TCAD retention), s2 (dual-gate charge-trap flash, 3D NAND framing); both abstract only
+  honest_note: "Only s1 and s2 are NAND/CTF papers, both abstract-only. The arXiv window was thin for this topic (about 4 hits from phrase queries; category listings and 25 keyword queries added only tangential items). No in-window silicon HCI/BTI, TDDB, or Cu electromigration/BL paper with a readable body was found: the HCI/BTI slot has only a reserve (10.35848/1347-4065/aed164, oxide-semiconductor PBTS, abstract only) and the EM slot is empty. s3 is a 3 nm SRAM single-event TCAD study (memory TCAD, not NAND), s4 is a ferroelectric P(E)-loop measurement tutorial (measurement hygiene for FeFET/FE-memory claims, not a device-reliability result), s5 is a process-TCAD oxidation model (not reliability). No archive_gap item was used."
+dedup:
+  checked: ["nand-ops/used_sources.md (W40-W50 used identifiers, reserves and unused candidates)", "work/w41..w49 sources.yaml and rejected.md", "work/w50/sources.yaml and rejected.md", "work/w51/sources.yaml and rejected.md"]
+  result: "10.35848/1347-4065/aed232, 10.35848/1347-4065/aecc54, arXiv:2612.37929, arXiv:2612.37576, arXiv:2612.40772 appear nowhere in the checked files. None of the W51 items (10.7498/aps.76.20260931, 10.35848/1347-4065/aecadf, arXiv:2612.27518, arXiv:2612.26161, 10.3390/electronics15245969) is reused. Title-level keyword grep (lateral migration, dual-gate, radiation hardness, P(E) loop, MOS capacitor) found only the W44 s1 paper (a different V-NAND HCI/LM paper, 10.1088/1361-6641/aeb1e8) and a W46 rejected HfO2/SiC TID item, not these works."
+  limits: "Identifier grep plus a few title keywords; no full title-level fuzzy match. origin/main, remote branches and open PRs were NOT checked (repo access prohibited for this task)."
+date_policy: "Discovery date (2026-12-28) is NOT publication date. Crossref created/deposited is NOT publication date. s1/s2: IOP landing page ('Accepted Manuscript online 22 December 2026' / 'Published 21 December 2026') plus citation_online_date meta, agreeing with Crossref published-online and OpenAlex. s3/s4/s5: arXiv v1 submission timestamp (UTC) converted to KST; OpenAlex publication_date matches the arXiv date for s3, s4, s5 (no journal or proceedings version found for them)."
+search_method:
+  - "arXiv API with submittedDate 2026-12-20T15:00..12-27T14:59 UTC (= KST window): 18 phrase queries (3D NAND, charge trap, hot carrier, BTI, electromigration, TDDB, FeFET, flash reliability, TCAD, read disturb, retention, etc.), then 25 single-keyword abstract queries (ferroelectric, hafnia, NAND, reliability, breakdown, MOSFET, trap, endurance, SiC, GaN ... ; hafnia/TCAD/dielectric/oxide queries errored in that run and were covered by the phrase run and category listings) and category listings (physics.app-ph, cond-mat.mtrl-sci, cond-mat.mes-hall, cs.AR, cs.ET; capped at 100 each) with local keyword filtering; requests spaced >=3 s."
+  - "Crossref /works with filter from-online-pub-date:2026-12-21,until-online-pub-date:2026-12-27 over about 27 topical queries (query=), local keyword filtering (noisy; broad screen, NOT exhaustive). Crossref /works/{doi} for dates, license, abstract, authors."
+  - "OpenAlex /works search with publication-date filter 2026-12-19..12-28 (16 topics) and again 12-21..12-27 with is_oa:true (16 topics); no 429/503 this time. OpenAlex single-work lookups for date and author-count cross-checks."
+  - "Europe PMC REST search (FIRST_PDATE 2026-12-21..12-27, 12 topic queries): two queries errored (HTTP 500 on retry), the rest returned nothing relevant (biomedical index); no candidate came from it."
+  - "doi.org resolution checks (HTTP status after redirects)."
+  - "ScienceDirect/Elsevier API NOT used (ELSEVIER_API_KEY not set in the environment); Elsevier items (e.g. 10.1016/j.mssp.2026.111573) seen only as Crossref/OpenAlex metadata and not selected."
+  - "HTTP blocks (not bypassed, not retried with other agents): www.mdpi.com landing page returned 403 (10.3390/mi0004709781)."
+  - "IOP PDF endpoint returned HTTP 200 with an HTML page (not a PDF) for both IOP items; treated as no full text."
+  - "Queries contained only generic topic words; no confidential values or project details were sent."
+
+sources:
+
+- id: w52-s1
+  title: "Enhanced retention characteristics in 3D NAND flash memory by suppressing lateral migration using a convex structure"
+  authors: ["Beomgeun Lee", "Giuk Kim", "Myounggon Kang"]
+  venue: "Japanese Journal of Applied Physics (IOP Publishing / JSAP); open-access status not established"
+  doi: 10.35848/1347-4065/aed232
+  stable_url: https://doi.org/10.35848/1347-4065/aed232
+  publication_date: "2026-12-22 (IOP page: 'Accepted Manuscript online 22 December 2026')"
+  online_date: "2026-12-22 (publisher page; citation_online_date meta 2026/12/22; Crossref published-online and OpenAlex also 2026-12-22)"
+  date_note: "Publisher page: received 27 Oct 2026, accepted 21 Dec 2026, Accepted Manuscript online 22 Dec 2026. This is the accepted manuscript, not the Version of Record; no earlier official posting seen (Crossref created 2026-12-22T22:49Z, same day). The VoR may later carry a different date."
+  selection_class: new_this_week
+  source_access: abstract_only
+  access_detail: "Abstract from the Crossref record and the IOP landing page (HTTP 200, saved to quarantine/w52-s1/iop_landing.html). The /pdf URL returned an HTML page (saved as aed232.pdf but it is HTML, not a PDF); full text NOT read."
+  read_ranges: "Abstract and publisher-page metadata only. Methods, figures, tables and any numbers beyond the abstract NOT read."
+  resolve_evidence:
+    - "doi.org/10.35848/1347-4065/aed232 -> iopscience.iop.org/article/10.35848/1347-4065/aed232 (HTTP 200)"
+    - "Crossref: title and 3 authors match; OpenAlex publication_date 2026-12-22, 3 authorships; IOP meta authors match"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "The authors propose a single-erase scheme that suppresses lateral migration (LM) of trapped charge in 3D NAND flash by using E-field concentration of a convex channel-hole profile: during erase the field concentrates under the word line rather than in the spacer region, so after an all-WL program a single block erase removes electrons from the WL region while electrons remain trapped in the spacer region."}
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "In TCAD simulations 'calibrated to measured data', the spacer charge lowers the lateral E-field and reduces the Vth shift at 85 C for 100 s by 21.1% relative to the conventional structure, which the authors predict means better retention; cell-to-cell interference is stated as not degraded. The paper extends an SSDM2026 report with E-field and trapped-electron-density profiles, interference analysis, profile parameters and operational overhead."}
+    - {label: AUTHOR_INTERPRETATION, location: "abstract", fact: "Retention is 'predicted' to improve from the Vth-shift reduction; no retention measurement on the proposed structure is claimed in the abstract."}
+    - {label: UNKNOWN, location: "n/a", fact: "Geometry parameters (convex profile), bias and pulse values, calibration data and its coverage, the model for lateral migration, and the cost of the extra erase step are unknown because the body was not read."}
+  key_conditions: "3D NAND charge-trap cell with convex channel-hole profile, TCAD (calibrated to measurements per abstract), 85 C / 100 s retention stress; other conditions unknown."
+  why_fits: "Direct 3D NAND charge-trap retention topic: lateral migration in the continuous trap layer, erase-field engineering and Vth shift (T01, T02, T09); channel-hole profile (non-ideal cylinder) is a modeling-relevant variable."
+  vnand_directness: "Direct (3D NAND CTF, channel-hole profile); cylindrical coaxial geometry is implied by 'channel hole' but unverified from the body."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: the 21.1% Vth-shift reduction is a TCAD result for the authors' structure at 85 C / 100 s; not a product value and not transferable."
+    - "abstract_only: no mechanism, equation or figure is claimed from the body."
+    - "Accepted-manuscript date; VoR date may differ."
+  overlap_check: "No match for aed232 in used_sources.md or work\\w4*, w50, w51. W44 s1 (aeb1e8) also discusses lateral migration but is a different paper."
+  adoption_reason: "In window per publisher page, direct 3D NAND retention, not previously used. Weak access (abstract only) declared."
+
+- id: w52-s2
+  title: "Asymmetric dual-gate biasing for optimal balancing of read speed and program efficiency in NAND flash memory"
+  authors: ["Kwanyong Kim", "Devin Verreck", "Kruti Trivedi", "Laurent Breuil", "Tathagata Paul", "Christophe Lorant", "Geert Van den Bosch", "Jo De Boeck", "Maarten Rosmeulen"]
+  venue: "Japanese Journal of Applied Physics (IOP Publishing / JSAP); open-access status not established"
+  doi: 10.35848/1347-4065/aecc54
+  stable_url: https://doi.org/10.35848/1347-4065/aecc54
+  publication_date: "2026-12-21 (IOP page: 'Published 21 December 2026')"
+  online_date: "2026-12-21 (publisher page and citation_online_date meta 2026/12/21; Crossref published-online and OpenAlex also 2026-12-21)"
+  date_note: "Publisher page: received 26 Oct 2026, accepted 8 Dec 2026, published 21 Dec 2026 (Crossref license content-version 'vor'). Crossref print date 2026-12-31 is the issue date, not the online date. Crossref created 2026-12-21T06:15Z (UTC), i.e. 15:15 KST on the first day of the window; the window start is inside both UTC and KST."
+  selection_class: new_this_week
+  source_access: abstract_only
+  access_detail: "Abstract from the Crossref record and the IOP landing page (HTTP 200, saved to quarantine/w52-s2/iop_landing.html). The /pdf URL returned an HTML page, not a PDF; full text NOT read."
+  read_ranges: "Abstract and publisher-page metadata only. Methods, figures, tables and numbers beyond the abstract NOT read."
+  resolve_evidence:
+    - "doi.org/10.35848/1347-4065/aecc54 -> iopscience.iop.org/article/10.35848/1347-4065/aecc54 (HTTP 200)"
+    - "Crossref: title and 9 authors match; OpenAlex publication_date 2026-12-21, 9 authorships; IOP meta authors match"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "The paper studies symmetric (SDGB) and asymmetric (ADGB) dual-gate biasing read schemes for dual-gate charge-trap flash (CTF) memory. Poly-Si channel simulations show SDGB raises the maximum transconductance by over 100% versus conventional single-gate and fixed-back-gate references, and this was validated experimentally on fabricated IGZO-channel dual-gate CTF devices."}
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "Conduction near the back-gate interface reduces the sensitivity of the extracted Vth to stored charge, which raises the program voltage needed for a target Vth shift; the proposed ADGB scheme trades this off, with a scaling factor (alpha) mainly setting the trade-off and an offset (beta) fine-tuning it through carrier redistribution across the channel (simulation)."}
+    - {label: AUTHOR_INTERPRETATION, location: "abstract", fact: "ADGB is presented as a flexible design framework for application-specific optimization of 3D-NAND flash performance."}
+    - {label: UNKNOWN, location: "n/a", fact: "Device dimensions, the planar-versus-cylindrical nature of the dual-gate structure, bias values, the size of the program-voltage penalty, and any retention or disturb impact are unknown because the body was not read. The abstract is about read/program performance, not reliability."}
+  key_conditions: "Dual-gate CTF, poly-Si channel simulation plus fabricated IGZO-channel devices; conditions beyond the abstract unknown."
+  why_fits: "Charge-trap flash read-sensitivity versus program-voltage trade-off through channel/back-gate conduction, with simulation plus device validation (T01, T09); relevant to Vth extraction sensitivity to stored charge."
+  vnand_directness: "CTF / 3D-NAND-framed (IGZO-channel dual-gate CTF); not shown to be a cylindrical coaxial vertical string; reliability content not established."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: the over-100% transconductance gain is a poly-Si simulation result and does not carry to other channels or to products."
+    - "Not a reliability paper per the abstract (read/program performance); do not present as retention or endurance evidence."
+    - "abstract_only: no mechanism detail beyond the abstract is claimed."
+  overlap_check: "No match for aecc54 in used_sources.md or work\\w4*, w50, w51."
+  adoption_reason: "In window per publisher page, CTF/3D NAND device physics with experiment plus simulation, not previously used. Weak access (abstract only) and weak reliability relevance declared."
+
+- id: w52-s3
+  title: "Radiation Hardness Study of 3 nm FinFET and Gate-All-Around FET (GAA-FET) SRAMs"
+  authors: ["Albert Lu", "Reza Arghavani", "Hiu Yung Wong"]
+  venue: "arXiv preprint (cs.ET primary; no journal reference or comment in the arXiv record at query time)"
+  arxiv_id: "2612.37929"
+  doi: "10.48550/arXiv.2612.37929 (arXiv-assigned; doi.org resolves to arxiv.org/abs/2612.37929 on 2026-12-28)"
+  stable_url: https://arxiv.org/abs/2612.37929
+  publication_date: "2026-12-22 (arXiv v1 published 2026-12-22T21:06:14Z = 2026-12-23 06:06 KST)"
+  online_date: "2026-12-22 UTC / 2026-12-23 KST; inside the window in both. OpenAlex publication_date 2026-12-22."
+  date_note: "v1 only at query time (updated equals published). The manuscript states 'Manuscript received December 22, 2026'."
+  selection_class: new_this_week
+  source_access: full_text
+  access_detail: "arXiv PDF v1 downloaded with curl into quarantine/w52-s3 (HTTP 200, application/pdf, ~5.0 MB) and extracted with pdftotext -layout (about 43k characters)."
+  read_ranges: "Abstract, Introduction, Sec. II structure dimensions (Table I), start of the calibration and strike-method sections, Sec. V results passages (LET values per strike location, Tables II-III) and Sec. VI conclusion. Figure images NOT viewed; process and TCAD model parameters beyond Table I not read in detail."
+  resolve_evidence:
+    - "doi.org/10.48550/arXiv.2612.37929 -> arxiv.org/abs/2612.37929 (HTTP 200 after redirects, 2026-12-28)"
+    - "arXiv API: title and 3 authors match; OpenAlex 3 authorships, publication_date 2026-12-22"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract; Sec. V-VI", fact: "Using full-cell 3D TCAD with calibrated I-V and static noise margins (SNM) matched across devices, the authors compare single-event-upset radiation hardness of two 3 nm GAA-FET SRAMs (anti-punchthrough isolation 'GAA', bottom dielectric isolation 'GAA-BDI') and a 3 nm FinFET SRAM; the cell is initialized to a worst-case state, strikes are applied at vulnerable locations, and the LET at which the bit flips is found for each."}
+    - {label: SOURCE_REPORTED, location: "Sec. V (Fig. 9-10)", fact: "For one strike location GAA flips at about 0.018 pC/um versus 0.022 for FinFET while GAA-BDI does not flip even at 0.1 pC/um; for substrate strikes the FinFET becomes about 3x more resilient than GAA (Table III percentage differences depend on strike location)."}
+    - {label: AUTHOR_INTERPRETATION, location: "abstract; Sec. VI", fact: "GAA-BDI is most radiation-hard in most strikes (except a diagonal strike); the GAA being worse than FinFET for substrate strikes is explained by a larger substrate-to-channel resistance difference, and thinning the substrate between STI is proposed as a hardening route. The study is in TCAD only."}
+    - {label: UNKNOWN, location: "n/a", fact: "No silicon calibration of the SEU response is claimed beyond matching I-V/SNM; dimensions are IRDS-guided (Table I), not foundry data. Sensitivity to strike-model assumptions (Gaussian track, 50 ps start) not assessed here."}
+  key_conditions: "3D full-cell TCAD of 6T SRAM, 3 nm-node dimensions guided by IRDS 2024, heavy-ion-like strike with LET sweep; simulation only."
+  why_fits: "Memory-cell reliability TCAD with explicit calibration-for-fair-comparison (I-V and SNM match) and strike-location dependence; method analogue for T09 (full-domain TCAD) and for isolation-structure effects (BDI)."
+  vnand_directness: "None (3 nm logic SRAM, single-event upset). Indirect: TCAD method and substrate/isolation effects on charge collection."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: LET thresholds (pC/um) and percentage differences apply to these TCAD SRAM cells and strike assumptions; not to NAND and not to silicon without calibration."
+    - "Preprint, not peer-reviewed as far as the record shows; figures not viewed."
+  overlap_check: "No match for 2612.37929 in used_sources.md or work\\w4*, w50, w51."
+  adoption_reason: "In window, readable full text, memory-device TCAD reliability (soft-error) with a transparent calibration protocol; declared as not NAND."
+
+- id: w52-s4
+  title: "Ferroelectric hysteresis measurements: the good, the bad, the ugly"
+  authors: ["Donald M. Evans", "Julian B. Walker", "Philipp Fahler-Munzer", "Raymond G. P. McQuaid", "J. Marty Gregg", "Marin Alexe"]
+  venue: "arXiv preprint (cond-mat.mtrl-sci; no journal reference or comment in the arXiv record at query time)"
+  arxiv_id: "2612.37576"
+  doi: "10.48550/arXiv.2612.37576 (arXiv-assigned; not separately resolved by me, arxiv.org/abs/2612.37576 is the stable URL)"
+  stable_url: https://arxiv.org/abs/2612.37576
+  publication_date: "2026-12-22 (arXiv v1 published 2026-12-22T17:47Z = 2026-12-23 02:47 KST)"
+  online_date: "2026-12-22 UTC / 2026-12-23 KST; inside the window in both. OpenAlex publication_date 2026-12-22, 6 authorships."
+  date_note: "v1 only at query time. Author name 'Fahler-Munzer' is written without the diaeresis here (arXiv record has 'Fahler-Munzer' with u-umlaut; not checked byte for byte)."
+  selection_class: new_this_week
+  source_access: full_text
+  access_detail: "arXiv PDF v1 downloaded with curl into quarantine/w52-s4 (HTTP 200, application/pdf, ~1.9 MB) and extracted with pdftotext -layout (about 113k characters)."
+  read_ranges: "Abstract, Sec. 1 introduction, section headings, Sec. 3.5 (PUND passage headings) and Sec. 5.3 checklist (items a-d and start of e). Landau-Ginzburg derivation (Sec. 2.2), Sec. 3-4 detail, real-ferroelectric and non-ferroelectric measurement sections (5.1-5.2) and Supplementary Notes NOT read in detail; figures not viewed."
+  resolve_evidence:
+    - "arXiv API: title and 6 authors match; OpenAlex 6 authorships, publication_date 2026-12-22"
+    - "doi.org/10.48550/arXiv.2612.37576 was not tested (only 2612.37929 was resolved); the arXiv abs URL is the stable identifier"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract; Sec. 1", fact: "The paper is an accessible tutorial on interpreting polarization-field P(E) loops: leaky dielectrics, electrets (charge-trapping) and measurement artifacts can produce hysteresis and an apparent remanent polarization, so hysteresis plus remanence are necessary but not sufficient to confirm ferroelectricity; the more discriminating feature is a self-limiting switching step with a switching-current peak near the coercive field and its frequency dependence."}
+    - {label: SOURCE_REPORTED, location: "Sec. 5.3 checklist", fact: "The checklist recommends measuring the switching current (not only the integrated loop), covering about three frequency decades and several field amplitudes, using PUND or double-wave pulses when a loop is ambiguous, testing the setup on a known ferroelectric and on a resistor-capacitor circuit, and treating polarization that keeps rising after the maximum field, loops whose size scales roughly as 1/frequency, current steps instead of peaks, or slower switching on larger electrodes as warning signs."}
+    - {label: AUTHOR_INTERPRETATION, location: "Sec. 1; 5", fact: "Misidentification of ferroelectricity is described as frequent in the literature and the guide is aimed at students and early-career researchers; PUND is a powerful but not infallible test."}
+    - {label: UNKNOWN, location: "n/a", fact: "The paper is about bulk and thin-film ferroelectric materials in general; it contains no FeFET, endurance, retention or wake-up data of its own that I read, and its hafnia content is limited to introductory mentions."}
+  key_conditions: "General P(E)-loop measurement theory and practice (Sawyer-Tower, switching current, PUND); examples on real ferroelectrics and non-ferroelectrics (including a circuit)."
+  why_fits: "Gives a falsification checklist for separating polarization switching from leakage and charge trapping in a 'memory window', directly useful for FeFET/FE-memory reliability claims (T01/T10), and companion to the W50 s2 polarization-versus-charge-injection discussion."
+  vnand_directness: "None (ferroelectric metrology tutorial). Indirect: charge-trapping versus polarization discrimination relevant to ferroelectric 3D NAND claims."
+  extrapolation_warnings:
+    - "No numerical device result is claimed from this paper; do not cite it for endurance, retention or wake-up values."
+    - "Preprint; a tutorial rather than an experiment-driven result; figures not viewed."
+  overlap_check: "No match for 2612.37576 in used_sources.md or work\\w4*, w50, w51."
+  adoption_reason: "In window, readable full text, FeFET/memory-device measurement-validity topic that gives a concrete falsification checklist; declared as a tutorial, not a reliability data paper."
+
+- id: w52-s5
+  title: "A Three-Dimensional Level-Set Framework for Stress-Coupled Thermal Oxidation of Silicon"
+  authors: ["Lado Filipovic"]
+  venue: "arXiv preprint (physics.comp-ph primary; comment: 38 pages, 15 figures, 4 tables incl. 11 pages supplementary; no journal reference)"
+  arxiv_id: "2612.40772"
+  doi: "10.48550/arXiv.2612.40772 (arXiv-assigned; not separately resolved by me, arxiv.org/abs/2612.40772 is the stable URL)"
+  stable_url: https://arxiv.org/abs/2612.40772
+  publication_date: "2026-12-24 (arXiv v1 published 2026-12-24T11:03:45Z = 2026-12-24 20:03 KST)"
+  online_date: "2026-12-24 in both UTC and KST; inside the window. OpenAlex publication_date 2026-12-24, 1 authorship."
+  date_note: "v1 only at query time. A Crossref title search found no journal version."
+  selection_class: new_this_week
+  source_access: full_text
+  access_detail: "arXiv PDF v1 downloaded with curl into quarantine/w52-s5 (HTTP 200, application/pdf, ~5.5 MB) and extracted with pdftotext -layout (about 152k characters)."
+  read_ranges: "Abstract, Sec. 1 introduction and Sec. 7 conclusion. Model derivation (Sec. 2-3), verification and calibration sections (4-6), the supplementary material and all figure images NOT read or viewed."
+  resolve_evidence:
+    - "arXiv API: title and 1 author match; OpenAlex 1 authorship, publication_date 2026-12-24"
+    - "doi.org/10.48550/arXiv.2612.40772 was not tested; the arXiv abs URL is the stable identifier"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract; Sec. 7", fact: "An open-source ViennaPS model couples oxidant diffusion with oxide flow (Maxwell fluid with Eyring viscosity) and a Si3N4 mask or permeable film on a Cartesian level-set grid in 2D and 3D; compressive stress lowers the Si/SiO2 reaction rate and the oxidant diffusivity. Parts are verified against exact solutions and planar runs follow Deal-Grove and Massoud growth laws within 0.5%."}
+    - {label: SOURCE_REPORTED, location: "Sec. 7", fact: "Stress laws are calibrated on third-party silicon cylinder and hole oxidation data at 800-1200 C (101 normalized thicknesses, rms deviation 0.046), and with no LOCOS calibration the computed interface lies 20 nm and 14 nm rms from two measured LOCOS cross-sections (versus 33 and 18 nm for a published LOCOS-calibrated model); oxide under a nitride island corner is thicker (113 nm vs 80 nm at 10 nm inside a straight edge) and compressed field oxide in narrow windows grows 5.5% thinner than planar oxide."}
+    - {label: AUTHOR_INTERPRETATION, location: "Sec. 1", fact: "The curvature- and corner-dependent oxide shape is said to matter for breakdown voltage and leakage of isolation and trench structures in memory cells; this link is asserted in the introduction, not tested in the paper's results that I read."}
+    - {label: UNKNOWN, location: "n/a", fact: "Applicability to thin SiN radical oxidation (T08), to non-thermal oxidation, or to channel-hole geometry is not shown; validation is against cylinder, hole and LOCOS data, not NAND or any radical-oxidation process."}
+  key_conditions: "Thermal oxidation of silicon (wet and dry, 800-1200 C), cylinders, holes, LOCOS and nitride-island geometries; process TCAD (ViennaPS), GPU-accelerated 3D solves."
+  why_fits: "Process-TCAD for curvature- and stress-dependent oxide growth in nonplanar (cylinder/hole) geometry with explicit verification-then-calibration-then-independent-validation sequence; a method analogue for T08/T09 (oxide thickness non-uniformity in curved geometry that later controls breakdown and leakage)."
+  vnand_directness: "None (silicon thermal oxidation process model). Indirect: concave/convex curvature-dependent oxide thickness."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: thickness, stress and speed-up figures belong to thermal oxidation of silicon at 800-1200 C and must not be carried to radical oxidation of SiN or to NAND films."
+    - "Not a reliability paper; oxide-quality or breakdown consequences are not computed."
+    - "Preprint; only the introduction and conclusion were read."
+  overlap_check: "No match for 2612.40772 in used_sources.md or work\\w4*, w50, w51."
+  adoption_reason: "In window, readable full text, TCAD (process) topic with a clear verification and validation chain in curved geometry; chosen over weaker items for TCAD topic coverage, declared as not reliability and not NAND."
+
+withdrawn_candidates:
+  - {doi_or_id: "arXiv:2612.41289 (IEEE WiPDA 10.1109/WiPDA68519.2026.11815299)", title: "Surface-Potential-Based Modeling of MOS Capacitors Including Non-Ideal Effects for SiC CMOS Processes", reason: "Date conflict. arXiv v1 was posted 2026-12-24 (in window), but the arXiv comment says it was published in IEEE WiPDA 2026 and Crossref lists the proceedings record with issued date 2026-10 (created 2026-12-03). The first public date therefore is probably October 2026, not the window. PDF was read (quarantine/w52-r2) but not used; the exact IEEE online date was not verified."}
+  - {doi_or_id: "10.3390/mi0004709781", title: "Interface Defect Evolution and Hot-Carrier Injection Mechanisms in 4H-SiC MOSFETs Under High-Power Microwave Excitation (Micromachines)", reason: "Topic fits (HCI, TCAD) and Crossref says online 2026-12-25 with CC BY, but www.mdpi.com returned HTTP 403 (landing), the publisher date could not be read, and Crossref created is 2026-12-28 (after the stated online date). Only Crossref abstract would be available; not bypassed. Weak reserve if the page becomes readable."}

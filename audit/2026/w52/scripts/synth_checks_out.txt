@@ -1,0 +1,70 @@
+sympy 1.14.0
+[1] 2026-12-21 2026-12-27 ok ; items 3, 4, 5 in KST: 2026-12-23 2026-12-23 2026-12-24 ; search, synthesis after end (days): 1 2 ok
+[2] C' = 2 pi eps r_lm/t: ok ; E(r) = (V/t)(r_lm/r): ok
+[2] shorted layer, uniform radial P: Q' = 2 pi P r_lm: ok ; planar limit r_lm/r_in: 1 ok
+[2] r_lm/r_in, r_lm/r_out at 4/3 and 3/2: [(1.1587, 0.869), (1.2332, 0.8221)] ok
+[2] item 2 borrowed: C2/C1 coaxial 0.992 planar 1.976 ratio 0.502 ; log-mean radii back 21.03 front (effective) 41.89 ratio 0.502 ok
+[2] unit of Q'/eps: volt ok
+[3] ranks (one observation, with the second): {'item 1': (1, 3), 'item 2': (1, 2), 'item 3': (1, 2), 'item 4': (1, 2), 'item 5': (1, 2)} ok
+[3] item 5: t = X^2/B + X A/B solves dX/dt = B/(A + 2X): ok ; item 4: half the leakage charge of a triangular half cycle: ok
+[4] s g_tot = g_f: ok ; s at alpha g_b = g_f: 1/2 ok ; linear diffusion closure (1 - f) + f = 1
+[4][5] {'i1 s=1': 0.211, 'i1 s=1/2': 0.422, 'i1 s=1/4': 0.844, 'i1 vertical +10 %': 0.522, 'i1 decades 1 y': 5.499, 'i1 decades 10 y': 6.499, 'i3 channel': 38.3, 'i3 1.5 nm': 22.86, 'i3 20 nm': 214.5, 'i3 top': 94.12, 'i3 diagonal': 14.55, 'i3 top ratio': 1.941, 'i3 thinned': 4.182, 'i3 maps': 5.381, 'i3 valence': 1.64, 'i3 2 nm min': 0.8528, 'i3 2 nm max': 1.159, 'i3 BDI top': 4.545, 'i4 10 % (t_d/tau)': 0.1054, 'i4 tau/t_d': 9.491, 'i5 De': 218400.0, 'i5 thinning 5 nm': 2.288, 'i5 thinning 0.625 nm': 4.778} off: [] ok
+[6] quoted strings: 160 missing: []
+[6] archive references: [('W49 item 1', '5'), ('W49 item 2', '4'), ('W49 item 4', '2'), ('W50 item 2', '4'), ('W50 item 5', '3'), ('W51 item 1', '1'), ('W51 item 1', '5'), ('W51 item 2', '5')] ok
+[6b] i1 i1 21.1 MISSING ['TCAD|모사|simulat|초록|abstract', '85 °C|of item 1|항목 1의 21|even complete|완전한 억제'] |  경쟁 사슬 (ENGINEERING_INFERENCE). 같은 21.1%가 lateral 이동의 억제 없이도 나올 수 있습니다. 
+[6b] i1 i1 21.1 MISSING ['TCAD|모사|simulat|초록|abstract', '85 °C|of item 1|항목 1의 21|even complete|완전한 억제'] |  Competing chain (ENGINEERING_INFERENCE). The same 21.1% can arise without suppressed lateral migration. 
+[6b] i1 i1 21.1 MISSING ['85 °C|of item 1|항목 1의 21|even complete|완전한 억제'] |  변수: R V_th 이동의 상대 감소(초록 값), s 기존 구조의 이동 가운데 lateral 성분의 비율, r_L·r_V lateral 성분과 수직(터널 산화막 쪽) 성분의 상대 감소. 가정: 두
+[6b] i1 i1 21.1 MISSING ['85 °C|of item 1|항목 1의 21|even complete|완전한 억제'] |  Variables: R relative reduction of the V_th shift (abstract value); s lateral share of the shift in the conve
+[6b] i1 i1 21.1 MISSING ['85 °C|of item 1|항목 1의 21|even complete|완전한 억제'] |  모든 값은 spacer가 비었을 때 program cell의 손실을 1로 둔 비율입니다. 21.1%만 초록의 값이고 이동 법칙과 f는 본 보고서의 가정입니다. 기존 구조에도 spacer 전자가 f
+[6b] i1 i1 21.1 MISSING ['85 °C|of item 1|항목 1의 21|even complete|완전한 억제'] |  All values are ratios to the programmed-cell loss with an empty spacer. Only 21.1% comes from the abstract; t
+[6b] i1 i1 diffusion MISSING ['uniform|고르게|closure'] |  Critical boundary (기호; 초록에는 경계값이 없음). (a) spacer 전하가 program cell에서 아끼는 양과 erase cell에 보태는 양이 같아지는 f. 선형 확산에서
+[6b] i1 i1 diffusion MISSING ['uniform|고르게|closure'] |  Critical boundary (symbolic; the abstract gives no boundary value). (a) The f at which what spacer charge sav
+[6b] i1 i1 21.1 MISSING ['85 °C|of item 1|항목 1의 21|even complete|완전한 억제'] |  Controls와 통계. 대조군은 같은 초기 V_th의 기존 구조이며, 전체 program과 지우기를 똑같이 거친 것과 거치지 않은 것을 모두 둡니다. 실측의 반복 단위는 die이고 한 strin
+[6b] i1 i1 21.1 MISSING ['85 °C|of item 1|항목 1의 21|even complete|완전한 억제'] |  Controls and statistics. The control is a conventional structure with equal initial V_th, both with and witho
+[6b] i1 i1 21.1 MISSING ['85 °C|of item 1|항목 1의 21|even complete|완전한 억제'] |  Falsification. (a) 기존 구조에 같은 program과 지우기를 했을 때도 이동이 비슷하게 줄면, 이득은 볼록 구조가 아니라 절차에서 온 것입니다. (b) 볼록 구조에서 spacer 
+[6b] i1 i1 21.1 MISSING ['85 °C|of item 1|항목 1의 21|even complete|완전한 억제'] |  Falsification. (a) If the conventional structure, given the same program and erase, shows a similar reduction
+[6b] i1 i1 21.1 MISSING ['TCAD|모사|simulat|초록|abstract', '85 °C|of item 1|항목 1의 21|even complete|완전한 억제'] |  Transport law at the two edges Programmed loss Erased gain f for −21.1% Erased gain at that f Window closure 
+[6b] i1 i1 diffusion MISSING ['vertical|수직|closure', 'uniform|고르게|closure'] |  Linear diffusion 1 − f f 0.211 0.211 1.00 1.00 (any f) 
+[6b] i1 i1 21.1 MISSING ['TCAD|모사|simulat|초록|abstract', '85 °C|of item 1|항목 1의 21|even complete|완전한 억제'] |  A: shape × sequence (core, 2 × 2) hole {conventional, convex} × history {no conditioning, all-WL program + si
+[6b] i1 i1 diffusion MISSING ['vertical|수직|closure', 'uniform|고르게|closure'] |  MODEL 논문: 보정한 TCAD. 포획과 이동 모델은 UNKNOWN. 본 보고서 추가분(ENGINEERING_INFERENCE): 축방향 곡률을 넣은 전계식, 감소율의 성분 분해, 선형 확산의 
+[6b] i1 i1 diffusion MISSING ['vertical|수직|closure', 'uniform|고르게|closure'] |  CONTRADICTING DATA 상반되는 측정 자료는 확인하지 못했습니다(독립 문헌은 찾아보지 않음, UNKNOWN). 해석상 긴장(추론): spacer 전자는 program cell에는 장벽이
+[6b] i2 i2 100 % MISSING ['poly-Si'] |  CLAIM SDGB는 최대 transconductance를 100% 넘게 높이지만 V_TH의 저장 전하 감도를 낮추어 program 전압을 높인다. ADGB의 α가 이 trade-off를 주로 정
+[6b] i3 i3 radius MISSING ['read back|되읽|figure|그림|color map|색 지도'] |  F1 (the track radius is not stated and reads as about 1.1–1.2 nm). The text says only that the spatial profil
+[6b] i3 i3 5.4 MISSING ['not stated|적혀 있지'] |  F3 (지도와 임계 LET이 맞지 않는 곳이 있음). 같은 반경이면 최대 밀도는 LET에 비례해야 합니다. 같은 폭 6 nm, 같은 깊이 20 nm인 그림 14의 두 지도에서 최댓값은 얇은 GAA
+[6b] i3 i3 5.4 MISSING ['not stated|적혀 있지'] |  F3 (some maps do not match the threshold LET). At equal radius the peak density should scale with LET. In the
+[6b] i3 coax MISSING ['borrowed|빌린', 'planar|평판'] |  C13 point-sampled Gaussian, w 1.15 nm, square grid 2 nm: 0.85–1.16; 1.5 nm: 0.99–1.01; 1 nm: 1.00 ENGINEERING
+[6b] i4 i4 ten times MISSING ['one kind|한 종류', 'first-order|1차'] |  F1 (지연을 바꾼 PUND도 느린 trap은 걸러내지 못함). 원문은 전하가 pulse 사이에 풀리지 않으면 PUND가 가짜 분극을 보고한다고 경고하고, 지연을 바꾸는 것을 간단한 점검으로 권합
+[6b] i4 coax MISSING ['borrowed|빌린', 'planar|평판'] |  C4 F − F(1 − Fθ), θ = exp(−t_d/τ) F²θ; θ = 0.99, 0.90, 0.37, 0.05 at t_d/τ = 0.01, 0.1, 1, 3; −10 % at 0.105τ
+[6b] i4 coax MISSING ['borrowed|빌린', 'planar|평판'] |  C5 n = −Δln|P(E = 0)|/Δln f overall 0.06 (TGS), 0.18 (PZT), 0.64 (banana), 0.95 (diode circuit; the 505 Hz cu
+[6b] i5 i5 corner MISSING ['5 nm|grid|격자'] |  SOURCE_REPORTED (보정과 비교). 파라미터 7개를 다른 그룹이 1987년에 발표한 실리콘 기둥(볼록)과 구멍(오목)의 산화 두께 101점(습식 800–1200 °C, 건식 900–12
+[6b] i5 i5 corner MISSING ['5 nm|grid|격자'] |  SOURCE_REPORTED (calibration and comparison). Seven parameters are fitted to 101 oxide thicknesses on silicon
+[6b] i5 i5 De MISSING ['same rate|같은 속도|78'] |  C16 (η_0/G)/t_ox, dry 900 °C, 350 nm and 10 nm (from 2 nm, no thin-regime term) 2.8×10^3; 2.2×10^5 EXTRAPOLAT
+[6b] claim occurrences examined: 105
+[7] page 400 pairs; p without lang: 0 ok
+[7] head 28 pairs; p without lang: 0 ok
+[7] tail 177 pairs; p without lang: 0 ok
+[7] numbers: 400 pairs compared; unexplained: head 2 tail 1 items 7
+[7]    (' 사후 작성과 출처 선정. W52 창은 2026-12-21(월)–12-27(일), Asia', 'ko only', {}, 'en only', {'2026': 1})
+[7]    ('요약하면 다음과 같습니다. (1) 항목 1의 21.1%는 보정했다고 적힌 TCAD에서 85', 'ko only', {'4': 1}, 'en only', {})
+[7]    ('비분극 기준에서 0이 아닌 값이 시험한 지연 전체에서 평평함', 'ko only', {'0': 1}, 'en only', {})
+[8] nesting [] [] ; duplicate ids [] ; contents 14 ok
+[8] tables with uneven rows: []
+[8] bare '<' in head+tail: ok ; macro remains: ok
+[8] supplementary headings ['1', '2', '3', '4', '5', '6'] ; references inside items {1: ['1'], 2: ['2'], 3: ['3'], 4: ['4'], 5: ['5']}
+[9] head+tail {}
+[9] i1 {}
+[9] i2 {'2026-12-3\\d': 2}
+[9] i3 {}
+[9] i4 {}
+[9] i5 {}
+[9] status KO/EN 6 6 ; PDF KO/EN 5 5 ; issued dates ['2026-12-28'] ok
+[10] 5 ['10.35848/1347-4065/aecc54', '10.35848/1347-4065/aed232', '10.48550/arXiv.2612.37576', '10.48550/arXiv.2612.37929', '10.48550/arXiv.2612.40772'] ok
+[10] head+tail ['10.35848/1347-4065/aecc54', '10.35848/1347-4065/aed232', '10.48550/arXiv.2612.37576', '10.48550/arXiv.2612.37929', '10.48550/arXiv.2612.40772'] odd: []
+[10] i1 ['10.35848/1347-4065/aed232'] odd: []
+[10] i2 ['10.35848/1347-4065/aecc54'] odd: []
+[10] i3 ['10.48550/arXiv.2612.37929'] odd: []
+[10] i4 ['10.48550/arXiv.2612.37576'] odd: []
+[10] i5 ['10.48550/arXiv.2612.40772'] odd: []
+OPEN (item files, for the editor):
+   i2: {'2026-12-3\\d': 2}
+FAILED: none

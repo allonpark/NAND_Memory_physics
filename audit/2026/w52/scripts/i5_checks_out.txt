@@ -1,0 +1,45 @@
+sympy 1.14.0
+labels = check numbers of the supplementary table of item 5; C6-C8 are in the model-run output; aux = not in the table
+C1 dX/dt - B/(A+2X) = 0
+C1 rate with k' minus [k/(1+eps) + k*E] = 0
+C2 convex: P = -2*K*eta/b**2 ; sigma_nn(a) = 2*K*eta*(a - b)*(a + b)/(a**2*b**2) | concave: P = 2*K*eta/b**2 ; sigma_nn(a) = -2*K*eta*(a - b)*(a + b)/(a**2*b**2)
+C2 constant shear stress: sigma_nn(a) convex = log((a/b)**(2*tau_0)) ; C19 coaxial dV = Qp*(-log(a) + log(b))/(2*pi*epsilon)
+C3 wet 1000 C: D=0.1577 um2/h, ks=0.744 um/h (source 0.157, 0.74)
+C3 dry 900 C, 2 nm -> 350 nm: 67.2 h (source 67, 19.5)
+C3 dry 1000 C, 2 nm -> 350 nm: 19.5 h (source 67, 19.5)
+C4 planar wet 1000 C 0.25 h from 15 nm: 148.6 nm (source 149)
+C4 planar C_i/C* at 141 nm: 0.600 (source 0.60)
+C5 critical shear stress 1000 C 0.117 GPa; exp(-P VD/kT) wet, 0.3 GPa: 0.488
+aux 920 C, mean beak pressure 0.23 GPa: factor 0.556
+aux 1000 C, mean beak pressure 0.18 GPa: factor 0.650
+C16 wet 800 C: eta0/G = 1e+03 h, t_ox(500 nm) = 24.8 h, ratio 40.6; t_ox(10 nm, no thin-regime term) = 0.351 h, ratio 2.86e+03 (71x)
+C16 wet 900 C: eta0/G = 13.7 h, t_ox(500 nm) = 4.75 h, ratio 2.89; t_ox(10 nm, no thin-regime term) = 0.0535 h, ratio 256 (89x)
+C16 wet 1000 C: eta0/G = 0.367 h, t_ox(500 nm) = 1.47 h, ratio 0.25; t_ox(10 nm, no thin-regime term) = 0.0111 h, ratio 32.9 (132x)
+C16 wet 1100 C: eta0/G = 0.0166 h, t_ox(500 nm) = 0.649 h, ratio 0.0256; t_ox(10 nm, no thin-regime term) = 0.00302 h, ratio 5.51 (215x)
+C16 wet 1200 C: eta0/G = 0.00115 h, t_ox(500 nm) = 0.36 h, ratio 0.00319; t_ox(10 nm, no thin-regime term) = 0.00105 h, ratio 1.1 (344x)
+C16 dry 900 C: eta0/G = 1.87e+05 h, t_ox(350 nm) = 67.2 h, ratio 2.78e+03; t_ox(10 nm, no thin-regime term) = 0.867 h, ratio 2.15e+05 (78x)
+C16 dry 1000 C: eta0/G = 1e+03 h, t_ox(350 nm) = 19.5 h, ratio 51.3; t_ox(10 nm, no thin-regime term) = 0.187 h, ratio 5.34e+03 (104x)
+C16 dry 1100 C: eta0/G = 11.5 h, t_ox(350 nm) = 7.24 h, ratio 1.58; t_ox(10 nm, no thin-regime term) = 0.0514 h, ratio 223 (141x)
+C16 dry 1200 C: eta0/G = 0.242 h, t_ox(350 nm) = 3.22 h, ratio 0.0751; t_ox(10 nm, no thin-regime term) = 0.0171 h, ratio 14.1 (188x)
+aux viscosity ratio dry/wet at 1000 C 2727; VD ratio 1.65; nitride eta/mu at 1000 C from 1.3 h: eta_N = 5e+14 Pa s
+C17 elastic estimate, critical shear at X/a = tau_c/(2G(1-1/alpha)) = 0.0035 (1000 C)
+C13 A_c=2.586 um, gamma=109.2; forward: under film 15.4 nm, open planar 155.1 nm
+aux transition (text F4): 128/46 = 2.78, 75/45 = 1.67, 48.4/30.9 = 1.57
+C14 decay length 57.04 nm (source 57.08 with rounded inputs), thin-pad estimate 56.38 nm
+C14 with D=0.157, ks=0.74: 57.08 nm
+C18 window thinning 1-141/149 = 0.054; lift ratio 1.56; corner/edge 1.42
+C15 2-D field oxide 0.25 h, thinning vs planar ['0.023', '0.035', '0.043', '0.048'] orders ['0.79', '0.65'] Richardson limit 140.3 nm
+C18 wall-time ratios: 1.43 1.83 0.95; steps 3.15 1.56 4.76; time shares 0.56 0.56 0.18
+C12 LOCOS shift per standard error of wet VD (linear): 5.3 to 11.2 nm
+C9 Fig. 5: 101 points (outside curve: 0); rms 0.0458, mean -0.0069 (source 0.046, -0.007)
+C9 ('dry', 'concave'): n=21 rms 0.0360; spread (sd) of data 0.1559; share explained 0.95; radius >= 0.71 um
+C9 ('dry', 'convex'): n=13 rms 0.0624; spread (sd) of data 0.1413; share explained 0.81; radius >= 0.14 um
+C9 ('wet', 'concave'): n=43 rms 0.0369; spread (sd) of data 0.1497; share explained 0.94; radius >= 0.66 um
+C9 ('wet', 'convex'): n=24 rms 0.0561; spread (sd) of data 0.1516; share explained 0.86; radius >= 0.13 um
+aux largest: [(('dry', 'concave'), 1000, 'r=4.96 um', 'model 0.74 measured 0.85'), (('wet', 'convex'), 800, 'r=1.00 um', 'model 0.79 measured 0.91'), (('wet', 'convex'), 900, 'r=0.27 um', 'model 0.69 measured 0.55')]
+aux points (text F2) above 1.015: 11 model there 0.95-1.00
+C10 L920: n=18 rms 20.4 nm, mean -4.9 nm; {'x<=0.25': '-5', '0.3-0.65': '-21', '>=0.7': '+21'} max 36
+C11 L920: lateral offset measured - computed at fixed depth {'-0.10': '+56 nm', '-0.13': '+42 nm', '-0.16': '+60 nm', '-0.19': '+71 nm', '-0.22': '+52 nm'}
+C10 L1000: n=19 rms 14.6 nm, mean -5.3 nm; {'x<=0.25': '+11', '0.3-0.65': '-14', '>=0.7': '-10'} max 30
+C11 L1000: lateral offset measured - computed at fixed depth {'-0.10': '+1 nm', '-0.13': '+40 nm', '-0.16': '+35 nm', '-0.19': '+42 nm', '-0.22': '+31 nm'}
+aux steepest point, source text: 575-480 = 95 nm; 525-443 = 82 nm

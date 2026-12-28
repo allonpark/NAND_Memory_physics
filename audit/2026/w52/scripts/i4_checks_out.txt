@@ -1,0 +1,41 @@
+sympy 1.14.0
+C1 half-cycle charge: triangle E_m*sigma/(4*f)  sine E_m*sigma/(pi*f)  apparent P_r (half of it): E_m*sigma/(8*f) E_m*sigma/(2*pi*f)
+C2 E(Ps)= 0  Ec= 2*sqrt(3)*alpha**(3/2)/(9*sqrt(b))  Ec/(alpha*Ps)= 2*sqrt(3)/9  dE/dP at Ps= 2*alpha
+   => Ec = Ps/(3*sqrt(3)*eps0*chi): 0
+   chi needed for Ec = 1 kV/cm with Ps = 3 uC/cm2: 6521
+C3 [(P-U)-(N-D)]/2 with P=2Pr+ns,U=ns,N=-(2Pr+ns),D=-ns : 2*P_r
+C4 trap only (P-U)/Q_T = F**2*theta ; F=1: theta
+    t_d/tau=0.01  theta=0.990
+    t_d/tau=0.1  theta=0.905
+    t_d/tau=1  theta=0.368
+    t_d/tau=3  theta=0.050
+    fall by 10 % needs t_d = 0.105 tau; by 90 % needs 2.30 tau
+C5 TGS [2.9337, 2.561, 1.9613] n = [0.03, 0.12] overall 0.06  ratio 1.5 over f ratio 1000.0
+C5 PZT [28.4471, 16.1189, 13.1956] n = [0.3, 0.08] overall 0.18  ratio 2.2 over f ratio 70.7
+C5 banana [0.1007, 0.0284, 0.0081] n = [0.78, 0.55] overall 0.64  ratio 12.4 over f ratio 50.0
+C5 diode circuit [10.2605, 5.1127, 1.8729] n = [1.02, 0.91] overall 0.95  ratio 5.5 over f ratio 5.9
+   banana: implied sigma_eff ratio 3 kHz/60 Hz = 4.0
+   diode circuit with 11 nC/cm2 (by eye) at 505 Hz: n = 0.99
+C6 ln ratio 1.414; triangle dt 0.1060 s tau 0.0750 s; sine dt 0.0996 s tau 0.0704 s
+   5.73 Hz, by eye: E 2->0, tau 0.074 s
+   26.6 Hz, by eye: E 2->0, tau 0.055 s
+   R = tau/470 nF = 0.12 MOhm; droop in half period: 123 Hz 7.1 %, 1230 Hz 0.74 %
+   R = tau/470 nF = 0.16 MOhm; droop in half period: 123 Hz 5.3 %, 1230 Hz 0.54 %
+   1 MOhm would give tau 0.47 s
+   Ec S-T: 123 Hz 1.65, 1230 Hz 2.80; from current loop 1.22, 1.23; ratio 1.35, 2.27
+C7 505 Hz: 47 nF would carry 1.14 mA; measured at +6 V up 0.32 / down 0.13 uA; half difference = 3.9 pF; mean 0.22 uA
+C7 1000 Hz: 47 nF would carry 2.26 mA; measured at +6 V up 0.43 / down 0.02 uA; half difference = 4.3 pF; mean 0.23 uA
+C7 3000 Hz: 47 nF would carry 6.77 mA; measured at +6 V up 0.78 / down -0.26 uA; half difference = 3.6 pF; mean 0.26 uA
+   RC = 4.7 s; |Z| of 47 nF at 505 Hz = 6.7 kOhm vs 100 MOhm
+C8 TGS peak |E| 123->1230 Hz: 1.00 -> 1.17 (x1.17)
+   PZT negative side 100->1060 Hz: -153 -> -245 (x1.60); positive side: max at 188 -> 394 (end of sweep)
+   volts: PZT 500 nm, 150-200 kV/cm = 7.5-10.0 V; TGS 0.5-1 mm at 1 kV/cm = 50-100 V
+C9 W50 ratio 5, 0.1-1000 Hz: n = 0.25
+C9 W50 ratio 5, 0.1-1 Hz: n = 0.63
+C9 W50 ratio 5, 10-1000 Hz: n = 0.03
+C10 dV = log((r_o/r_i)**(Qp/(2*pi*epsilon)))
+   shorted shell, uniform radial P, no free charge inside: Q'/(2 pi P) = (r_i - r_o)/log(r_i/r_o) (log-mean radius)
+   limit kappa->1 of r_lm/r_i: 1
+   kappa 1.2: r_lm/r_i 1.097, r_lm/r_o 0.914; field ratio inner/outer 1.2
+   kappa 1.5: r_lm/r_i 1.233, r_lm/r_o 0.822; field ratio inner/outer 1.5
+   kappa 2.0: r_lm/r_i 1.443, r_lm/r_o 0.721; field ratio inner/outer 2.0

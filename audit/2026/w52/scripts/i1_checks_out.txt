@@ -1,0 +1,49 @@
+sympy 1.14.0
+[0] abstract phrases matched: 14 ; four page dates matched
+    in abstract? 'cylind' False
+    in abstract? 'erased' False
+    in abstract? 'programmed' False
+    in abstract? 'neighbo' False
+    in abstract? 'pattern' False
+    in abstract? 'cycl' False
+    in abstract? 'vertical' False
+    in abstract? 'activation' False
+    in abstract? 'nm' False
+    in abstract? ' V ' False
+    in abstract? 'ms' False
+    in abstract? 'fabricat' False
+    in abstract? 'hole' True
+    in abstract? 'nitride' False
+
+[1] coaxial dV = Q'/(2 pi eps) ln(b/a): verified
+    limits: R2->oo gives R1 ln(1+t/R1): R_1*log((R_1 + t)/R_1) ; R2=R1 gives t/(1+t/R1): R_1*t/(R_1 + t)
+    t/a = 1/3: field at channel surface in units of V/t, and ratio to the straight coaxial hole
+     straight  1.1587  ratio 1.0000
+     R2=+3a    1.2188  ratio 1.0519
+     R2=+a     1.3333  ratio 1.1507
+     R2=-3a    1.0961  ratio 0.9460
+     R2=-a     0.9618  ratio 0.8301
+    J ~ exp(-B/E): factor in J for the ratios +5 %, +10 % at B/E = 20, 30: 2.6, 4.2, 6.2, 15.3
+
+[2] linear diffusion, 12 cells, L_WL = L_spacer = 20 grid points
+    sqrt(Dt)/L_WL = 0.25: all programmed: loss(f=0) = 0.2808 ; loss(f)/loss(0) = 0.7890 (f=.211), 0.5000 (f=.5) ; all erased: gain(f)/loss(0) = 0.2110, 0.5000
+      random 4-level pattern: offset added by f=.5 per cell: min 0.140406 max 0.140406
+    sqrt(Dt)/L_WL = 0.50: all programmed: loss(f=0) = 0.4656 ; loss(f)/loss(0) = 0.7890 (f=.211), 0.5000 (f=.5) ; all erased: gain(f)/loss(0) = 0.2110, 0.5000
+      random 4-level pattern: offset added by f=.5 per cell: min 0.232823 max 0.232823
+    sqrt(Dt)/L_WL = 1.00: all programmed: loss(f=0) = 0.5000 ; loss(f)/loss(0) = 0.7890 (f=.211), 0.5000 (f=.5) ; all erased: gain(f)/loss(0) = 0.2110, 0.5000
+      random 4-level pattern: offset added by f=.5 per cell: min 0.249990 max 0.249990
+
+[3] R = s*r_L = 0.211 ; pairs (s, r_L): [('1', '0.211'), ('3/4', '0.281'), ('1/2', '0.422'), ('1/4', '0.844'), ('211/1000', '1.00')]
+    if the vertical loss rises by 10 % in the new shape, needed r_L at s = 0.5: 0.522
+    with residual spacer filling f0 in the reference (linear, s=1): f = f0 + R(1-f0): [('0', '0.211'), ('1/10', '0.290'), ('3/10', '0.448')]
+
+[4] law: f that gives 0.211 ; gain of an erased cell ; window closure (P loss + E gain), all relative to an empty spacer
+    diffusion  (1-f), f      f = 0.2110 ; P loss 0.7890 ; E gain 0.2110 ; closure 1.0000 ; stationary f [] closure [] ; E gain at f=1/2 1/2
+    drift      (1-f), f^2    f = 0.2110 ; P loss 0.7890 ; E gain 0.0445 ; closure 0.8335 ; stationary f [1/2] closure [3/4] ; E gain at f=1/2 1/4
+    step^2     (1-f)^2, f^2  f = 0.1117 ; P loss 0.7890 ; E gain 0.0125 ; closure 0.8015 ; stationary f [1/2] closure [1/2] ; E gain at f=1/2 1/4
+
+[5] kT/q at 85 C = 30.86 mV
+    Ea = 0.5 eV: 85 C -> 40 C factor 10.3 ; 100 s -> 1.03e+03 s = 0.28 h
+    Ea = 1.0 eV: 85 C -> 40 C factor 105.2 ; 100 s -> 1.05e+04 s = 2.92 h
+    Ea = 1.5 eV: 85 C -> 40 C factor 1079.4 ; 100 s -> 1.08e+05 s = 29.98 h
+    decades from 100 s to 1 year 5.50 ; to 10 years 6.50
