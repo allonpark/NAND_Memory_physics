@@ -1,0 +1,61 @@
+sympy 1.14.0
+[1] 2026-12-14 2026-12-20 ok ; items 3, 4 in KST: 2026-12-17 2026-12-16 ; item 2 Crossref record before window start (days): 7 ; search, writing after end: 5 8 ok
+[2] w from the integral: ok ; w(r_g) = 0
+[2] C' = Theta/w(r_c): ok ; full ring 2 pi/w(r_c): ok ; sheet at r: Q w(r)/(2 pi): ok
+[2] one layer, gate at b, item 1 formula: ok
+[2] radius x0.8, films fixed, t/R 0.5: C' x 0.8351 , shift at channel x 1.1974 ok
+[2] outer half of the 8 nm layer: volume 0.5213 weight 0.2573 (same as i1_checks [5]) ok
+[2] unit of Q'/eps: volt ok
+[3] ranks (one observation, with the second; item 4: rank, unknowns): {'item 1': (1, 2), 'item 3': (1, 2), 'item 4': (3, 4), 'item 5': (1, 2)} ok
+[3] item 2: AND window = log((2/(r_ + 1))**(v_T/eta)) ; feedback coefficient k in it: False ok
+[3] item 1: equal oxide charge in both states, k = 0: difference 0 ; item 4: common function cancels: 0
+[4] item 4 bound: P >= 0 and P - N = -s  =>  N = P + s >= s ; ok
+[4][5] {'i1 channel/in place': 2.702, 'i2 ln2 vT (mV)': 17.92, 'i3 k 1.89': 0.1578, 'i3 k 2.22': 0.1968, 'i5 2^-1/b .7': 0.3715, 'i5 1.3': 0.5867, 'i5 3.6': 0.8249, 'i1 63 krad': 63.25, 'i1 200': 200.0, 'i1 431': 430.9, 'i1 1.8 Mrad': 1.8, 'i1 200/80': 2.5, 'i3 -9.1 %': -9.091, 'i4 263': 263.0, 'i4 107': 107.0, 'i3 9.09*0.158': 1.435, 'i3 9.09*.197': 1.789, 'i4 HfOx': 3.983, 'i4 AlOx': 2.083, 'i4 NbOx': 4.051, 'i4 decade': 0.1761, 'i4 stress h': 3.75, 'i4 swap 1.39': 1.39, 'i4 9.0': 9.043, 'i5 MTTF 6 V (y)': 12020000000.0, 'i5 B+1 %': 2.79, 'i5 shape': 0.6911, 'i5 per point': 2.512, 'i5 h': 3333.0, 'i5 110': 109.6, 'i5 3.7e10': 37260000000.0, 'i5 80': 80.31, 'i5 0/231': 1.288, 'i5 V 2000 h': 8.674} off: [] ok
+[6] quoted strings: 181 missing: []
+[6] archive references: [('W48 item 1', '5'), ('W48 item 2', '4'), ('W48 item 3', '1'), ('W48 item 3', '4'), ('W48 item 5', '3'), ('W49 item 2', '3'), ('W49 item 4', '1'), ('W49 item 4', '2'), ('W49 item 5', '2'), ('W50 item 4', '5'), ('W50 item 5', '1'), ('W50 item 5', '2')] ok
+[6b] i1 i1 dose limit MISSING ['borrowed|빌린'] |  ENGINEERING_INFERENCE (두 경로로 검산함). 이 논문의 치수를 모르므로, W49 항목 4의 프리프린트에 인쇄된 BE-SONOS 치수(channel 바깥 반경 33 nm, 산화막 
+[6b] i1 i5 B MISSING ['6 V', '\\bB\\b|constant|상수'] |  ENGINEERING_INFERENCE (검산함). 두 값의 비는 2.5입니다. "약"을 ±5%로 보면 2.3~2.8입니다. 초록에 증강 계수는 없으며, 2.5는 이 비에서 거꾸로 얻은 값입니다.
+[6b] i1 i5 point MISSING ['logarithmic|로그', 'criterion|기준'] |  ENGINEERING_INFERENCE (검산함). 두 값의 비는 2.5입니다. "약"을 ±5%로 보면 2.3~2.8입니다. 초록에 증강 계수는 없으며, 2.5는 이 비에서 거꾸로 얻은 값입니다.
+[6b] i1 i5 B MISSING ['6 V', '\\bB\\b|constant|상수'] |  ENGINEERING_INFERENCE (checked). The ratio of the two values is 2.5, or 2.3 to 2.8 if "about" means ±5%. The 
+[6b] i2 i2 window MISSING ['300 K|v_T'] |  급격한 SS는 이 창을 넓히지 않습니다. SS는 한 상태의 곡선이 얼마나 가파른지를 말하고, 창은 두 상태의 trigger 전압이 얼마나 떨어져 있는지를 말합니다. 핵심 질문 은 WL의 progr
+[6b] i2 i2 window MISSING ['300 K|v_T', 'only add|merely add|only adds|더하기만|더한다|더하는|additive|덧셈'] |  A steep SS does not widen this window. SS describes how steep the curve of one state is; the window describes
+[6b] i2 i2 window MISSING ['300 K|v_T', 'only add|merely add|only adds|더하기만|더한다|더하는|additive|덧셈'] |  B: input states × CG WL pair {neither, one, other, both} × fine CG sweep, step well below 18 mV measure ΔV_AN
+[6b] i2 i2 window MISSING ['only add|merely add|only adds|더하기만|더한다|더하는|additive|덧셈'] |  (b) Latch delay from an empty well, 300 K 0.26 mV/η 2.5 mV/η 9.0 mV/η 17.9 mV/η 59.5 mV/η 
+[6b] i3 i3 1.5–1.9 MISSING ['mix|혼합|섞인'] |  F2 (두 논거는 더해지지 않고 서로 약하게 만듦). 둘째 논거의 9 %는 "A/B가 N/Sc를 그대로 반영한다 해도"라는 전제 위의 값이며 저자도 그렇게 적었습니다. 첫째 논거대로 봉우리가 섞여
+[6b] i3 i5 B MISSING ['6 V', '\\bB\\b|constant|상수'] |  C7 maxima in Fig. 1 Sc metal 402.2, 407.0; Sc_2O_3 402.8 (shoulder), 404.4, 407.0, 408.6; AlN 400.6, 403.6, 4
+[6b] i4 i3 0.16 MISSING ['mix|혼합', 'reference|기준'] |  F5 (120 °C의 분해가 제안된 메커니즘과 어긋나 보임). 발표된 양의 항은 RT에서 9.0 : 3.3 : 1(AlO_x : HfO_x : NbO_x)로 적층에 따라 크게 다르지만, 120 °
+[6b] i4 i3 0.16 MISSING ['mix|혼합', 'reference|기준'] |  F5 (the split at 120 °C sits uneasily with the proposed mechanism). The published positive term differs stron
+[6b] i4 i3 0.16 MISSING ['mix|혼합', 'reference|기준'] |  C10 k_B ln(N_2/N_1)/(1/T_1 − 1/T_2), RT taken as 25 °C published N: 0.16 and 0.38 eV; other solution: 0.14 an
+[6b] i5 i5 shape MISSING ['6 V', '25 °C'] |  C4 temperature term of Eq. 1 factor 0.70, 1, 1.48, 2.86, 5.33 and apparent E_a −0.02, −0.05, −0.10, −0.25, −0
+[6b] claim occurrences examined: 98
+[7] page 398 pairs; p without lang: 0 ok
+[7] head 28 pairs; p without lang: 0 ok
+[7] tail 177 pairs; p without lang: 0 ok
+[7] numbers: 398 pairs compared; unexplained: head 2 tail 4 items 8
+[7]    (' 사후 작성과 출처 선정. W51 창은 2026-12-14(월)–12-20(일), Asia', 'ko only', {}, 'en only', {'2026': 1})
+[7]    ('cell 기하와 치수, 상태별 이동의 크기, "10%"가 어느 양의 10%인지, 저장 전하', 'ko only', {'10': 1}, 'en only', {})
+[7]    ('항목 1: 산화막 전하가 두 상태에서 같고 기여가 더해지면 이동의 차이가 0이라는 등식. ', 'ko only', {'0': 1}, 'en only', {})
+[7]    ('항목 5: 식 1은 상수 1 %에 6 V의 MTTF가 2.8배, 로그 drift는 기준 1', 'ko only', {'1': 1}, 'en only', {})
+[7]    ('수명 값에는 기준 1 %p와 상수 오차에 대한 배율, 시험 전압과의 거리, 백분위를 함께 ', 'ko only', {'1': 1}, 'en only', {})
+[7]    (' 수명 값에는 민감도를 붙임. 항목 5의 두 식은 상수 1 %와 판정 기준 1 %p에 수명', 'ko only', {'1': 1}, 'en only', {})
+[8] nesting [] [] ; duplicate ids [] ; contents 14 ok
+[8] tables with uneven rows: []
+[8] bare '<' in head+tail: ok ; macro remains: ok
+[8] supplementary headings ['1', '2', '3', '4', '5', '6'] ; references inside items {1: ['1'], 2: ['2'], 3: ['3'], 4: ['4'], 5: ['5']}
+[9] head+tail {}
+[9] i1 {}
+[9] i2 {}
+[9] i3 {}
+[9] i4 {}
+[9] i5 {}
+[9] status KO/EN 5 6 ; PDF KO/EN 4 5 ; issued dates ['2026-12-28'] ok
+[10] 5 ['10.3390/electronics15245969', '10.35848/1347-4065/aecadf', '10.48550/arXiv.2612.26161', '10.48550/arXiv.2612.27518', '10.7498/aps.76.20260931'] ok
+[10] head+tail ['10.3390/electronics15245969', '10.35848/1347-4065/aecadf', '10.48550/arXiv.2612.26161', '10.48550/arXiv.2612.27518', '10.7498/aps.76.20260931'] odd: []
+[10] i1 ['10.7498/aps.76.20260931'] odd: []
+[10] i2 ['10.35848/1347-4065/aecadf'] odd: []
+[10] i3 ['10.48550/arXiv.2612.27518'] odd: []
+[10] i4 ['10.48550/arXiv.2612.26161'] odd: []
+[10] i5 ['10.3390/electronics15245969'] odd: []
+OPEN (item files, for the editor):
+   none
+FAILED: none

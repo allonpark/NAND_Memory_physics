@@ -1,0 +1,21 @@
+sympy 1.14.0
+C1 invariance (P+h)-(N+h)-(P-N) = 0 ; (P1-N)-(P2-N) = P1(t) - P2(t)
+C2 B->B c^n, tau_n->c tau_n leaves N unchanged: 1
+C3 SE for u=(t/tau)^beta<<1: A*( u - u**2/2 + O(u**3) ) -> power law with exponent beta
+C4 printed: P-N at RT 1000 s {'HfOx': -102, 'AlOx': 161, 'NbOx': -209} measured (Fig SI-7) HfOx -101, AlOx 169, NbOx -216; differences 416-153 = 263 , 153-46 = 107 measured 269, 115
+C5 lower bound of a negative term if P>=0 (NbOx stack): 216, 528, 1037 mV
+C6 apparent energy published N (254, 663, 2376) RT(298.15 K assumed)-80C 0.16 eV; 80-120C 0.38 eV; ratio 120C/RT 9.4
+C6 apparent energy alternative N of equal or better fit (225, 530, 1050) RT(298.15 K assumed)-80C 0.14 eV; 80-120C 0.2 eV; ratio 120C/RT 4.7
+C6 apparent energy published P, HfOx (153, 341, 1484) RT(298.15 K assumed)-80C 0.13 eV; 80-120C 0.44 eV; ratio 120C/RT 9.7
+C6 apparent energy published P, NbOx (46, 153, 1369) RT(298.15 K assumed)-80C 0.2 eV; 80-120C 0.66 eV; ratio 120C/RT 29.8
+C6 apparent energy published P, AlOx (416, 571, 1903) RT(298.15 K assumed)-80C 0.05 eV; 80-120C 0.36 eV; ratio 120C/RT 4.6
+C7 on-off 8.5 pF C/A=0.53 uF/cm2; {416: '1.4e+12 cm-2', 1050: '3.5e+12 cm-2', 1903: '6.3e+12 cm-2', 2376: '7.9e+12 cm-2'}
+C7 total 32 pF C/A=2.00 uF/cm2; {416: '5.2e+12 cm-2', 1050: '1.3e+13 cm-2', 1903: '2.4e+13 cm-2', 2376: '3.0e+13 cm-2'}
+C8 time: 1-2.5/8 = 0.6875 ; 1-1.6/51 = 0.969 ; 1-0.8/48 = 0.983 ; 1-1510/10148 = 0.851 ; stress only 9 x 1500 s = 3.75 h; edges 214/1007 = 0.213
+C9 holdout window: log10(1500/1000) = 0.176 decade of 8.18 decades
+C10 pooled RMSE HfOx: fit 6.0 holdout 23.9
+C11 ln[1/(2 pi f tau0)], tau0 1 ns: {10: 16.58, 20000: 8.98, 100000: 7.37}
+C12 quadrature 9.13 uS -> 14.5 pF; 5.20 uS -> 8.3 pF
+C13 units N_OT: (C/V/s)/(C*cm*cm^2/s) = V^-1 cm^-3 (consistent with cm^-3 eV^-1)
+C14 coaxial: Delta V = log((r_o/r_i)**(Q/(2*pi*epsilon)))
+C15 I at Vth criterion: 30 uA * L/W = 15.0 uA; Vth0 0.49-0.66 V

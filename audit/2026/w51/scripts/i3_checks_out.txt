@@ -1,0 +1,22 @@
+sympy 1.14.0
+C1 N/Sc 0.20 -> 5 ; 0.22 -> 4.545454545454546 ; change % -9.090909090909092
+   Sc fraction for -10 % / +10 % at y=1: 0.2222222222222222 0.18181818181818182
+   occupancy for the same -9.09 % at x=0.20: 0.9090909090909091  ; for -10 %: 0.9
+   peaks: B-A = 4.4 eV ; elemental Sc (text) 406-402 = 4 eV ; EDS lines 395-392 = 3 eV
+C2 rank with N/Sc only: 1  of 2 ; with Al/Sc added: 2  det 1/(x*y*(x - 1))
+   x = 1/(1+R_A); y = R_N/(1+R_A); dln y/dln R_N = 1 ; dln y/dln R_A = -R_A/(R_A + 1) => at x=0.2: -4/5
+   u(y)/y = sqrt(u_N^2+0.64 u_A^2); equal u: factor 1.2806248474865698 ; u per ratio to see 10 % at 3 sigma: one region vs exact reference 2.6028960314767677 % ; difference of two regions 1.8405254345807758 %
+C3 dln(A/B)/dln n - (f_A-f_B) = 0 ; dln(A/B)/dln s + (f_A-f_B) = 0
+   maximum at odds [1/sqrt(k)] ; f_A-f_B max - target = 0 ; k for 0.5: [9]
+C4 heights above pre-edge, Fig. 1 references (reading, px)
+   window +-0: AlN A/B 1.34, Sc A/B 0.71, k 1.89, max sensitivity 0.158; 9.09 % N/Sc -> at most 1.5 % in A/B; -10 % in A/B needs N/Sc down by at least 49 %
+   window +-0: AlN A/B 1.34, Sc2O3 A/B 0.60, k 2.22, max sensitivity 0.197; 9.09 % N/Sc -> at most 1.9 % in A/B; -10 % in A/B needs N/Sc down by at least 41 %
+   window +-0.5: AlN A/B 1.29, Sc A/B 0.72, k 1.80, max sensitivity 0.146; 9.09 % N/Sc -> at most 1.4 % in A/B; -10 % in A/B needs N/Sc down by at least 51 %
+   window +-0.5: AlN A/B 1.29, Sc2O3 A/B 0.58, k 2.22, max sensitivity 0.197; 9.09 % N/Sc -> at most 1.9 % in A/B; -10 % in A/B needs N/Sc down by at least 41 %
+   window +-1.0: AlN A/B 1.24, Sc A/B 0.75, k 1.66, max sensitivity 0.125; 9.09 % N/Sc -> at most 1.2 % in A/B; -10 % in A/B needs N/Sc down by at least 57 %
+   window +-1.0: AlN A/B 1.24, Sc2O3 A/B 0.58, k 2.13, max sensitivity 0.187; 9.09 % N/Sc -> at most 1.8 % in A/B; -10 % in A/B needs N/Sc down by at least 43 %
+   energy-scale test: each reference shifted independently by -1..+1 eV (0.25 eV steps)
+   Sc: max sensitivity 0.004 .. 0.288 (k 0.71 .. 3.27); largest at shifts AlN -1.0, Sc 0.25; there -10 % needs N/Sc down by at least 31 % and 9.09 % gives at most 2.7 %
+   Sc2O3: max sensitivity 0.012 .. 0.365 (k 1.05 .. 4.61); largest at shifts AlN -1.0, Sc2O3 1.0; there -10 % needs N/Sc down by at least 25 % and 9.09 % gives at most 3.4 %
+C5 projected occupancy phi*y_l - phi + 1 ; phi for 10 % deficit with y_l=0: [1/10] ; with y_l=1/2: [1/5]
+C6 0

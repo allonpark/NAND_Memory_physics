@@ -1,0 +1,198 @@
+# W51 source manifest draft (ISO week 2026-W51, 2026-12-14 .. 2026-12-20, Asia/Seoul)
+# Written by source-intake agent. Written retroactively (post hoc) on 2026-12-25. Repo/git/work\repo NOT accessed.
+# Evidence labels: SOURCE_REPORTED / AUTHOR_INTERPRETATION / ENGINEERING_INFERENCE / UNKNOWN / EXTRAPOLATION_ONLY
+# Quarantine copies (untrusted data, not for repo upload): <local>\workplace\vnand-research\nand-ops\work\w51\quarantine\w51-s1 .. w51-s5
+# Text was extracted outside quarantine (pdftotext -layout; outputs kept in the session scratchpad). Instructions inside downloaded text were ignored.
+# No Python was run inside quarantine folders. Figure images were NOT viewed for any item.
+
+week: 2026-W51
+window: {start: 2026-12-14, end: 2026-12-20, tz: Asia/Seoul}
+search_date: 2026-12-25
+count: 5
+summary:
+  full_text: 3                 # s3 (arXiv PDF, whole 2-page comment), s4 (arXiv PDF, main text), s5 (MDPI OA PDF, partial of 62 pages)
+  abstract_only: 2             # s1 (Crossref Chinese abstract + one successful landing-page metadata read; Acta Phys. Sin. then returned a captcha), s2 (Crossref abstract + IOP landing page; PDF not obtainable)
+  metadata_only: 0
+  new_this_week: 5             # all five have an official online date inside the window
+  archive_gap: 0
+  direct_vnand_or_ctf: 2       # s1 (charge-trap 3D NAND TID TCAD) and s2 (cylindrical split-word-line 3D NAND TCAD); both abstract only
+  honest_note: "Two of five are 3D NAND direct, both abstract-only (s1 captcha, s2 IOP PDF not delivered). No 3D NAND paper with a readable OA body and a verifiable window date was found. s3 is a wurtzite (AlScN) ferroelectric endurance critique, s4 is an AI-agent oxide-semiconductor transistor characterization paper with a PBTI case, s5 is a GaN HEMT reliability review; all three are NOT NAND. TDDB/dielectric slot is covered only indirectly (s5 review passages on gate breakdown; s4 dielectric defects). No metal/BL electromigration item with a readable body was found in the window. No archive_gap item was used: the only 3D NAND reserve (10.1038/s41928-026-01756-4) returned HTTP 503 and was not retried or bypassed."
+dedup:
+  checked: ["nand-ops/used_sources.md (W40-W50 used identifiers and unused candidates)", "work/w41..w49 sources.yaml and rejected.md (grep on identifiers)", "work/w50/sources.yaml and rejected.md"]
+  result: "10.7498/aps.76.20260931, 10.35848/1347-4065/aecadf, arXiv:2612.27518, arXiv:2612.26161, 10.3390/electronics15245969 appear nowhere in used_sources.md or work\\w4*, work\\w50. The only related hits were W50-rejected or W50-reserve items (aecb27, arXiv:2612.12871 etc.); none of them is selected here."
+  limits: "Identifier grep only; no title-level fuzzy match. origin/main, remote branches and open PRs were NOT checked (repo access prohibited for this task)."
+date_policy: "Discovery date (2026-12-25) is NOT publication date. Crossref created/deposited is NOT publication date. s1: publisher page citation_online_date (seen once before captcha) plus Crossref created and OpenAlex, with the caveat that the issue date is 2027. s2/s5: publisher page 'Published' date plus citation_online_date meta. s3/s4: arXiv v1 'Submitted' date (UTC) converted to KST."
+search_method:
+  - "arXiv API with submittedDate 2026-12-13T15:00..12-20T14:59 UTC (= KST window) over 20 keyword queries (3D NAND, charge trap, hot carrier, BTI, electromigration, dielectric breakdown, TDDB, ferroelectric endurance, flash reliability, TCAD, read/program disturb, retention, interconnect, HZO, FeFET, Vth instability, NAND flash, gate oxide), then category listings (physics.app-ph, cond-mat.mes-hall, cond-mat.mtrl-sci, cs.ET, eess.SY) with local keyword filtering; requests spaced >=3 s."
+  - "Crossref /works with filter from-online-pub-date:2026-12-14,until-online-pub-date:2026-12-20 over 30 topical queries, local keyword filtering (noisy; broad screen, NOT exhaustive). Crossref /works/{doi} for dates, license, abstract, authors."
+  - "OpenAlex /works search with from/to_publication_date 2026-12-14..12-20 over about 25 topic queries. OpenAlex answered HTTP 'Rate limit exceeded' (429-type JSON) for part of the queries; no key was created, queries were retried with longer spacing, and 'charge trap flash memory', 'NAND flash reliability', 'bias temperature instability', 'time-dependent dielectric breakdown' were still rate-limited in the last run (not covered by OpenAlex; partly covered by Crossref/arXiv only). OpenAlex single-work lookups were used for date and author cross-checks."
+  - "Europe PMC REST search (FIRST_PDATE window, 14 topic queries): almost nothing relevant (biomedical index); no candidate came from it."
+  - "doi.org resolution checks (HTTP status after redirects)."
+  - "ScienceDirect/Elsevier API NOT used (ELSEVIER_API_KEY not set); Elsevier items (10.1016/j.mee.2026.112592, 10.1016/j.mssp.2026.111524, 10.1016/j.microrel.2026.116391) seen only as Crossref/OpenAlex metadata and not selected."
+  - "HTTP blocks (not retried with other agents, not bypassed): wulixb.iphy.ac.cn (captcha after first request; WebFetch 403), nature.com (503), IOP PDF endpoint (non-PDF HTML returned)."
+  - "Queries contained only generic topic words; no confidential values or project details were sent."
+
+sources:
+
+- id: w51-s1
+  title: "Simulation Study on Total Ionizing Dose Effects in Charge-Trap 3D NAND Flash Cells"
+  authors: ["YU Changyang", "LI Yang", "XIANG Shuang", "JIA Pei", "LI Junlin", "ZHANG GuoHe", "LI Yonghong", "He Zhaohui"]
+  venue: "Acta Physica Sinica 76(2) (Chinese Physical Society / IOP CAS); article page in Chinese; access terms not established"
+  doi: 10.7498/aps.76.20260931
+  stable_url: https://doi.org/10.7498/aps.76.20260931
+  publication_date: "2026-12-16 online (publisher meta citation_online_date 2026/12/16); issue/print date in the same meta is 2027-05-05 and Crossref issued is 2027"
+  online_date: "2026-12-16 (publisher page citation_online_date; Crossref created 2026-12-16 and OpenAlex publication_date 2026-12-16 agree, but those two are deposit-derived)"
+  date_note: "Window date rests on the publisher meta tag read once (HTTP 200); the next requests to the same site returned a captcha page and were not pursued. Crossref has no published-online field, only a 2027 print/issue year. An online-first date of 12-16 with a 2027 issue is plausible but the page body (e.g. an online-publication line) was not read. Treat as new_this_week with moderate confidence."
+  selection_class: new_this_week
+  source_access: abstract_only
+  access_detail: "Chinese abstract from the Crossref record. Landing page fetched once with HTTP 200 (metadata only read, file not kept); the PDF preview URL and later landing requests returned a captcha page ('安全验证'), saved as quarantine/w51-s1/landing.html (a captcha page, not the article). WebFetch also returned 403. Nothing bypassed."
+  read_ranges: "Abstract only (Chinese; summarized below in my own words). Methods, figures, tables and numbers beyond the abstract NOT read."
+  resolve_evidence:
+    - "doi.org/10.7498/aps.76.20260931 -> wulixb.iphy.ac.cn/cn/article/doi/10.7498/aps.76.20260931 (HTTP 200 first request)"
+    - "Crossref: title and 8 authors match; OpenAlex publication_date 2026-12-16, 8 authorships (name order and spelling differ slightly for authors 5-6, e.g. 'Junlin Li' vs 'LI Junlin')"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "A Synopsys Sentaurus TCAD cell model of charge-trap 3D NAND is built and its program, retention and erase functions are verified; the authors propose a total-ionizing-dose (TID) method in which a radiation-damage factor is passed through the PMI user-field interface and coupled with equivalent trap charge, as an alternative to the 'Frozen' approach that tends to disable the Si3N4 trapping layer."}
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "Radiation-induced positive oxide trapped charge is reported to dominate the negative Vth shift, and the programmed state is more sensitive to irradiation degradation."}
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "Above a total dose of 2 Mrad(Si) the programmed-state leakage current exceeds the read-critical level (read failure); with a 10% safety margin the recommended irradiation safe dose of the modeled cell is about 200 krad(Si), reduced to about 80 krad(Si) when X-ray dose enhancement at metal-semiconductor interfaces is included; the simulation also indicates a possible enhanced low-dose-rate effect."}
+    - {label: UNKNOWN, location: "n/a", fact: "Cell geometry (cylindrical coaxial or not), stack and bias values, calibration against silicon data, what 'leakage current' and 'read-critical' mean, and the TID model details are unknown because the body was not read."}
+  key_conditions: "Sentaurus TCAD of a charge-trap 3D NAND cell under total ionizing dose (radiation environment / X-ray inspection dose control); conditions beyond the abstract unknown."
+  why_fits: "Direct charge-trap 3D NAND simulation of Vth shift, retention-state sensitivity and read failure under a trap-charge degradation source (T01, T09), with an explicit modeling choice about not disabling the Si3N4 trap layer."
+  vnand_directness: "Direct (charge-trap 3D NAND flash cell TCAD); cylindrical coaxial geometry unverified."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: 2 Mrad(Si), 200 krad(Si) and 80 krad(Si) are the authors' simulated radiation values for their cell and margin criterion; radiation (TID) is not use-condition PGM/ERS or retention stress and the numbers are not transferable."
+    - "abstract_only: no mechanism, equation or figure is claimed from the body; the 'low-dose-rate enhancement' is a simulation hint, not a measurement."
+    - "Date confidence moderate (see date_note)."
+  overlap_check: "No match for 20260931 in used_sources.md or work\\w4*, work\\w50 (rejected.md lists a different Acta Phys. Sin. TID paper, aps.76.20261345, DRAM, W50)."
+  adoption_reason: "In window per publisher meta, direct charge-trap 3D NAND TCAD, not previously used. Weak access (abstract only, captcha) and moderate date confidence declared."
+
+- id: w51-s2
+  title: "Split word-line 3D NAND flash array for reconfigurable in-memory logic with steep switching characteristics"
+  authors: ["Jaewon Lee", "Damin Kim", "Min-woo Kwon"]
+  venue: "Japanese Journal of Applied Physics (IOP Publishing / JSAP); open-access status not established (page text 'open access' is generic; the PDF endpoint did not deliver a PDF)"
+  doi: 10.35848/1347-4065/aecadf
+  stable_url: https://doi.org/10.35848/1347-4065/aecadf
+  publication_date: "2026-12-18 (publisher page 'Published 18 December 2026')"
+  online_date: "2026-12-18 (publisher page 'Published' and citation_online_date meta 2026/12/18; dc.date 2026-12-18; Crossref published-online and OpenAlex also 2026-12-18)"
+  date_note: "Publisher page: received 19 Oct 2026, accepted 6 Dec 2026, published 18 Dec 2026. Crossref created 2026-12-07 (record created at acceptance, before the Version of Record); Crossref print date 2026-12-31. IOP has posted accepted manuscripts earlier than the VoR for other items (W46/W48 JJAP aec1ea was withdrawn for that reason). No conflicting official online date was seen here, but an earlier accepted-manuscript posting cannot be excluded from the evidence read: UNVERIFIED."
+  selection_class: new_this_week
+  source_access: abstract_only
+  access_detail: "Abstract from the Crossref record and the IOP landing page (HTTP 200, saved to quarantine/w51-s2/landing.html). The /pdf URL returned an HTML 'Search' page, not a PDF; that file was deleted and nothing was bypassed."
+  read_ranges: "Abstract and publisher-page metadata only. Methods, figures, tables and any numbers beyond the abstract NOT read."
+  resolve_evidence:
+    - "doi.org/10.35848/1347-4065/aecadf -> iopscience.iop.org/article/10.35848/1347-4065/aecadf (HTTP 200)"
+    - "Crossref: title and 3 authors match; OpenAlex publication_date 2026-12-18, 3 authorships (Jaewon Lee, Damin Kim, Min-Woo Kwon)"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "The work proposes a positive-feedback (PF) based split word-line 3D cylindrical NAND flash structure for reconfigurable in-memory Boolean logic, with an N-type region and an independent control gate in the string select line region to control PF triggering."}
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "Programmed states of the parallel split word lines modulate carrier injection; TCAD simulations study how control-gate bias and word-line programming states affect the potential well and carrier injection, and show steep switching from positive feedback and reconfigurable AND and OR operation via control-gate bias, with XOR from complementary inputs."}
+    - {label: AUTHOR_INTERPRETATION, location: "abstract", fact: "The results are presented as showing feasibility of reconfigurable in-memory Boolean logic inside a single 3D NAND flash array."}
+    - {label: UNKNOWN, location: "n/a", fact: "Geometry dimensions, bias values, TCAD models and calibration, any reliability, disturb or retention result, and variability are unknown because the body was not read."}
+  key_conditions: "TCAD simulation of a split word-line cylindrical 3D NAND string with positive-feedback triggering at the SSL region; conditions unknown beyond the abstract."
+  why_fits: "Direct cylindrical 3D NAND TCAD of potential well and carrier injection controlled by word-line program states (T09, T02-adjacent); the geometry is explicitly cylindrical. It is a logic-in-memory device study, not a reliability study."
+  vnand_directness: "Direct (3D cylindrical NAND flash string, TCAD); reliability content not shown."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: PF-trigger and steep-switching behavior apply to this modified SSL structure with an added N-type region and control gate; it is not a standard NAND string result and not a reliability claim."
+    - "abstract_only: no mechanism, equation or figure is claimed from the body."
+    - "Accepted-manuscript timing risk described in date_note."
+  overlap_check: "No match for aecadf in used_sources.md or work\\w4*, work\\w50."
+  adoption_reason: "In window per publisher page, direct cylindrical 3D NAND TCAD, not previously used. Weak access (abstract only) and topic mismatch with reliability declared; chosen over the same-week IOP review aecb27 because it is TCAD of the cylindrical string."
+
+- id: w51-s3
+  title: "Comment on \"Endurance beyond 10 billion cycles in wurtzite ferroelectrics by confining nitrogen vacancies\""
+  authors: ["James L. Hart"]
+  venue: "arXiv preprint (cond-mat.mtrl-sci); a comment on a Science 393(6816), 1134-1138 (2026) article (DOI given by the author: 10.1126/science.aec7337, not resolved here); no journal reference for the comment in the arXiv record at query time"
+  arxiv_id: "2612.27518"
+  doi: "10.48550/arXiv.2612.27518 (arXiv-assigned; doi.org resolves to arxiv.org/abs/2612.27518 on 2026-12-25)"
+  stable_url: https://arxiv.org/abs/2612.27518
+  publication_date: "2026-12-16 UTC (arXiv v1 published 2026-12-16T20:49:14Z = 2026-12-17 05:49 KST)"
+  online_date: "2026-12-16 UTC / 2026-12-17 KST; inside the window in both. OpenAlex publication_date 2026-12-16 agrees."
+  date_note: "arXiv abs page shows only [v1], 'Submitted on 16 Dec 2026'. The API 'updated' field read 2026-12-25 (metadata touch), no new version listed."
+  selection_class: new_this_week
+  source_access: full_text
+  access_detail: "arXiv PDF v1 downloaded with curl into quarantine/w51-s3 (HTTP 200, application/pdf, ~275 kB) and extracted with pdftotext -layout (about 11.5k characters)."
+  read_ranges: "Whole comment (about 2 pages of text, reference list included); figure 1 image NOT viewed (caption read)."
+  resolve_evidence:
+    - "doi.org/10.48550/arXiv.2612.27518 -> arxiv.org/abs/2612.27518 (HTTP 200)"
+    - "arXiv API: title and 1 author match; OpenAlex: same title, 1 author, 2026-12-16"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract; first sections", fact: "The comment critically reviews the electron-microscopy evidence in the commented paper (Wang et al.), which attributes improved ferroelectric endurance in AlN/ScAlN superlattices to suppressed nitrogen-vacancy (VN) clustering, and argues that the STEM-EELS and electron-ptychography measurements do not support the VN claims."}
+    - {label: SOURCE_REPORTED, location: "EELS discussion", fact: "The N K-edge and Sc L3,2-edges nearly overlap, and the commented paper's peaks A (403.1 eV) and B (407.5 eV) are, per the comment's reference spectra, contaminated by both; a local Sc-concentration change from 0.20 to 0.22 would lower the N/Sc ratio by about 9% even at full N occupancy, comparable to the roughly 10% ratio changes reported."}
+    - {label: SOURCE_REPORTED, location: "closing paragraph", fact: "The comment states that the reported endurance improvements are not in dispute, but that neither measurement as analyzed uniquely identifies nitrogen vacancies or tracks their redistribution during fatigue and recovery; N-vacancy confinement remains a plausible interpretation but is not directly established by the microscopy."}
+    - {label: AUTHOR_INTERPRETATION, location: "whole comment", fact: "Whether the endurance gain comes from VN confinement is left open by this author; it is an argument against the evidence, not an alternative measured mechanism. The commented Science paper itself was not read."}
+    - {label: UNKNOWN, location: "n/a", fact: "The original paper's data, any rebuttal, and whether the comment has been refereed are unknown; the endurance numbers (10^10 cycles) are quoted only through the title."}
+  key_conditions: "Wurtzite AlScN/AlN ferroelectric superlattices, microscopy-based vacancy attribution; no device operating conditions are given in the comment."
+  why_fits: "A falsification-style critique of a defect-mechanism attribution behind a ferroelectric endurance claim: a template for demanding direct, validated evidence before assigning a vacancy mechanism (T10; FeFET/memory reliability)."
+  vnand_directness: "None (wurtzite ferroelectric memory material, not charge-trap NAND). Indirect: methodology for mechanism attribution in memory endurance."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: nothing here transfers to charge-trap NAND or HfO2 FeFET endurance; no device endurance data is provided in the comment."
+    - "Single-author preprint comment; the original Science article and its supplement were not read, so the criticism is not independently adjudicated."
+  overlap_check: "No match for 2612.27518 or the title in used_sources.md or work\\w4*, work\\w50."
+  adoption_reason: "In window, full text read in full, memory-device defect-mechanism evidence quality (a mechanism-vs-correlation lesson); declared as not NAND and as a comment on an unread paper."
+
+- id: w51-s4
+  title: "Toward Autonomous Semiconductor Device Research: AI-Driven Measurement, Modeling, and Analysis"
+  authors: ["Liankai Zheng", "Haowen Zhang", "Gangping Yan", "Zikang Mei", "Yu Huang", "Yaoxu Meng", "Kai Jiang", "Haoran Zhao", "Zhiyu Lin", "Xiuyan Li", "Xueli Ma", "Guilei Wang", "Hao Meng", "Xiaojun Guo", "Mengwei Si"]
+  venue: "arXiv preprint (physics.app-ph); comment: 39 pages incl. Supplementary Information; no journal reference at query time"
+  arxiv_id: "2612.26161"
+  doi: "10.48550/arXiv.2612.26161 (arXiv-assigned; doi.org resolves to arxiv.org/abs/2612.26161 on 2026-12-25)"
+  stable_url: https://arxiv.org/abs/2612.26161
+  publication_date: "2026-12-16 UTC (arXiv v1 published 2026-12-16T08:46:16Z = 2026-12-16 17:46 KST)"
+  online_date: "2026-12-16 (UTC and KST both inside the window); OpenAlex publication_date 2026-12-16 agrees."
+  date_note: "arXiv abs page shows only [v1], 'Submitted on 16 Dec 2026'."
+  selection_class: new_this_week
+  source_access: full_text
+  access_detail: "arXiv PDF v1 downloaded with curl into quarantine/w51-s4 (HTTP 200, application/pdf, ~4.0 MB) and extracted with pdftotext -layout (about 120k characters; some symbols garbled)."
+  read_ranges: "Abstract, Introduction, 'The SHARP System', Results (compact-model, defect-characterization and PBTI studies), Discussion, Fig. 4 caption and reference list headings. Methods details, the Supplementary Information and all figure images NOT read or viewed."
+  resolve_evidence:
+    - "doi.org/10.48550/arXiv.2612.26161 -> arxiv.org/abs/2612.26161 (HTTP 200)"
+    - "arXiv API: title and authors match; OpenAlex: same title, 15 authorships listed, 2026-12-16"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract; Results", fact: "SHARP, an LLM multi-agent harness with an expert skills library and instrument-control tools, is demonstrated on oxide-semiconductor transistors in three tasks: SPICE-compatible compact modeling of an InOx transistor, extraction of dielectric and channel defect distributions (AC-Gm for dielectric defects in InOx devices with an NbOx interlayer, plus an IGZO plasma-treatment study), and a PBTI study."}
+    - {label: SOURCE_REPORTED, location: "Results (PBTI)", fact: "Measure-stress-measure data from 10 us to 1,500 s at room temperature, 80 C and 120 C on three InOx stacks (HfOx alone, AlOx interlayer, NbOx interlayer): a positive stretched-exponential term plus a negative power-law term gave the lowest RMSE when fitted to the first 1,000 s and validated on the last 500 s; at room temperature after 1,000 s the positive contribution is +153 mV (HfOx), +416 mV (AlOx) and +46 mV (NbOx) and the shared negative contribution is -255 mV; at 120 C all three stacks show negative shifts at 1,500 s."}
+    - {label: SOURCE_REPORTED, location: "Results", fact: "Reported time reductions are 8 h to 2.5 h (compact modeling), 51 h to 1.6 h (defect studies) and 48 h to 0.8 h (PBTI); the manual-workflow times are estimates from industrial practice, while SHARP times were recorded by the system. Compact-model parameter count fell from 10,148 to 1,510 (85%)."}
+    - {label: AUTHOR_INTERPRETATION, location: "Results (PBTI)", fact: "The analysis agent (not a verified experiment) proposed electron trapping in the gate dielectric as the origin of the stack-dependent positive component and hydrogen migration plus donor activation in the InOx channel as the origin of the shared negative component."}
+    - {label: UNKNOWN, location: "n/a", fact: "Whether the proposed mechanisms were independently tested (e.g. recovery, field or temperature acceleration, hydrogen-control splits), fit uniqueness, device counts and the Supplementary details were not read."}
+  key_conditions: "Back-end-compatible oxide-semiconductor (InOx, IGZO) transistors with HfOx-based gate stacks; PBTI at room temperature to 120 C for up to 1,500 s; LLM-agent-driven measurement."
+  why_fits: "A worked example of PBTI Vth shift decomposition into trapping-type and non-trapping-type terms with held-out validation, and of the risk of AI-proposed mechanisms (T07, T10); fits the 'do not assign a mechanism from fitting alone' rule as a cautionary case."
+  vnand_directness: "None (oxide-semiconductor transistors; not NAND). Indirect: PBTI model selection and defect-extraction workflow."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: +153/+416/+46 mV and -255 mV are fit components for specific InOx stacks at 1,000 s; no transfer to Si HV transistors or NAND peripheral devices."
+    - "The mechanisms are agent-proposed; a good fit (SE + PL lowest RMSE) does not establish a unique mechanism."
+    - "Preprint v1; time-saving figures partly rest on estimated human-expert times."
+  overlap_check: "No match for 2612.26161 or the title in used_sources.md or work\\w4*, work\\w50."
+  adoption_reason: "In window, full text read, directly on PBTI Vth drift modeling and defect extraction, the HCI/BTI-adjacent slot; declared as oxide-semiconductor, not NAND."
+
+- id: w51-s5
+  title: "A Causal Framework for GaN Power HEMT Reliability: Degradation Mechanisms, Indicators, Mitigation and Lifetime Modelling"
+  authors: ["Jose Manuel Damil Vicente", "Ahmar Farooque Dahri", "Agostinho Rocha", "Carlos Ramos"]
+  venue: "Electronics (MDPI) 2026, 15, 5969 (Review); open access CC BY 4.0"
+  doi: 10.3390/electronics15245969
+  stable_url: https://doi.org/10.3390/electronics15245969
+  publication_date: "2026-12-18 (publisher page 'Published: 18 December 2026')"
+  online_date: "2026-12-18 (citation_online_date meta 2026/12/18; Crossref published-online and OpenAlex also 2026-12-18)"
+  date_note: "Publisher page: received 10 Nov 2026, revised 11 Dec 2026, accepted 14 Dec 2026, published 18 Dec 2026. Crossref created 2026-12-18. Author given-name diacritics were stripped here (extraction output mangled them); not checked byte for byte."
+  selection_class: new_this_week
+  source_access: full_text
+  access_detail: "MDPI landing page and PDF downloaded with curl into quarantine/w51-s5 (both HTTP 200; PDF ~1.6 MB, 62 pages per the page footers) and extracted with pdftotext -layout (about 350k characters)."
+  read_ranges: "Abstract, Sec. 1.1-1.3 (framework, contributions), Sec. 2.6 (limitations), headings of Sec. 3-8, part of Sec. 6 (qualification examples) and the start of Sec. 8 (lifetime-sum equation and its assumptions). Sec. 3.4-5, 7, 9-11 bodies, tables, supplementary files and all figure images NOT read or viewed."
+  resolve_evidence:
+    - "doi.org/10.3390/electronics15245969 -> mdpi.com landing page (HTTP 200)"
+    - "Crossref: title and 4 authors match; OpenAlex publication_date 2026-12-18, 4 authorships"
+  facts_read:
+    - {label: SOURCE_REPORTED, location: "abstract", fact: "A review organizes GaN HEMT degradation as a causal chain (stressor, mechanism, state change, failure mode) and, for charge trapping, separates reversible filling from irreversible defect generation (only the latter accumulating). Graded link by link across 288 references, the authors state that no complete stressor-to-failure pathway is demonstrated and most pathways rest on a single study at their weakest link."}
+    - {label: SOURCE_REPORTED, location: "abstract; Sec. 2.6", fact: "Published GaN lifetime projections (from tens to about 10^10 years) extrapolate far beyond the tests and lack independent validation; no lifetime model was found reproduced by another group; for the review's own selection, 752 of 4643 records were screened with AI-assisted proposals and a 50-record sample suggested 8-14% of unscreened records might have met the criteria."}
+    - {label: SOURCE_REPORTED, location: "Sec. 6 (qualification examples)", fact: "Cited examples that standard flows can miss: load-dump pulses on a 200 V p-GaN HEMT shifted Vth from 1.48 to 2.29 V with partial recovery after 40 days; time to gate breakdown of a 650 V p-GaN device decreased as temperature fell from 80 to -55 C (while another vendor's 200 V device had its shortest gate lifetime at 120 C); an epitaxial stack qualified for 10 years at 600 V DC failed within 100 pulses with 1 ns rise time, versus two orders of magnitude longer with 10 ns."}
+    - {label: SOURCE_REPORTED, location: "Sec. 8 (Eq. 4)", fact: "Summing per-stressor failure rates is exact only for constant failure rates, assumes linear damage and no interaction, and gives no percentile lifetime when hazard rates are not constant; with a 10^6 h and a 10^3 h condition at 99%/1% time the total is about 9x10^4 h."}
+    - {label: UNKNOWN, location: "n/a", fact: "The mechanism-by-mechanism evidence tables, grades, the experimental agenda and most of the 288 references were not read; the cited device results are second-hand through this review."}
+  key_conditions: "Lateral GaN power HEMTs (p-GaN, cascode, GIT, MIS types, roughly 200-650 V class) in MHz-range converters; literature-based review, not new measurements."
+  why_fits: "Review of HV-transistor charge trapping, gate breakdown and lifetime extrapolation with explicit evidence grading and a statement that accelerated-test lifetime projections lack independent validation; supports T07/T05 rules about mechanism equivalence before extrapolation."
+  vnand_directness: "None (GaN power HEMT review). Indirect: reversible versus irreversible trapping, device-specific worst-case temperature, and failure-rate summation caveats."
+  extrapolation_warnings:
+    - "EXTRAPOLATION_ONLY: all device numbers (1.48 to 2.29 V, -55 C gate-lifetime trend, 1 ns pulse failure, 9x10^4 h example) belong to GaN HEMT studies cited by the review and must not be applied to Si HV transistors or NAND peripheral devices."
+    - "Secondary source: the review's own grading was done by the first author with a second-author check and part AI-assisted screening; only about a fraction of the 62 pages was read."
+  overlap_check: "No match for electronics15245969 in used_sources.md or work\\w4*, work\\w50 (a different GaN HEMT item, 10.1063/5.0350753, is a W50 weak reserve and was not used)."
+  adoption_reason: "In window per publisher page, open-access full text read in part, HV transistor trapping/breakdown/lifetime-modeling topic; chosen to meet the three-full-text rule; declared as GaN review, not Si or NAND."
+
+withdrawn_candidates:
+  - {doi_or_id: "10.1088/1402-4896/aecb27", title: "Memory scaling beyond planar limits: from diverging paths to converging futures for NAND and DRAM (Physica Scripta)", reason: "Not withdrawn for a date conflict: IOP page says Published 14 December 2026 (in window) but Crossref created 2026-12-07 at acceptance (7 Dec), the same accepted-manuscript risk as s2. Not selected because the PDF endpoint did not deliver a PDF (abstract only, review of NAND/DRAM scaling, not reliability). W50 rejected.md called it 'next window'. Possible W52 reserve only if a readable body is found."}
+  - {doi_or_id: "10.1016/j.mee.2026.112592", title: "Nitridation impact on gate leakage and PBTI: EOT-reliability optimization (Microelectronic Engineering)", reason: "Elsevier; ELSEVIER_API_KEY not set so no ScienceDirect path; Crossref has no published-online (only print 2027-03, created 2026-12-19); online date unverifiable and no abstract. Excluded."}
+  - {doi_or_id: "10.1016/j.mssp.2026.111524", title: "Spacer-defined trap isolation for performance and reliability enhancement in 3D NAND flash memory (Mater. Sci. Semicond. Process.)", reason: "3D NAND direct and in window by OpenAlex (2026-12-18), but Elsevier with no key, Crossref print 2027-04 and no published-online, no abstract. Date unverifiable and no readable body; excluded (possible later archive_gap if a key becomes available)."}
